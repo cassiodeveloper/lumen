@@ -224,18 +224,18 @@
 .end button { font: inherit; color: inherit; border: 0; background: transparent; text-decoration: underline; cursor: pointer; }
 .end { flex-wrap: wrap; gap: 1rem; }
 
-/* ===== Jornada de cor: escuridão → impacto → luz (2026-12-21) ===== */
+/* ===== Color journey: darkness → impact → light (2026-12-21) ===== */
 .scene{border-top:0}
 
-/* Escuridão: o problema. Fica preto e, no fim do tempo gasto, começa a sangrar em vermelho */
+/* Darkness: the problem. Stays black and, at the end of the time-spent part, starts bleeding into red */
 #gravidade,#reach{background:radial-gradient(ellipse at 15% 100%,#1a0b0c,transparent 60%),#090909}
 #gravidade + .scene,#reach + .scene{background:linear-gradient(180deg,#090909 0 38%,#1d0809 58%,#4a0c12 76%,#7d1019 90%,#a11320 100%)}
 
-/* Impacto: o vermelho aprofunda à medida que a história pesa */
+/* Impact: the red deepens as the story gets heavier */
 .red{background:linear-gradient(180deg,#a11320 0,#940f1e 100%)}
 .red.deep{background:linear-gradient(180deg,#940f1e 0,#810e1c 55%,#6f0c18 100%)}
 
-/* Luz: o amanhecer. A seção "Da escuridão à luz" nasce do vermelho e clareia */
+/* Light: the dawn. The "From darkness to light" section rises from the red and brightens */
 #agir,#act{
   --dawn:min(46svh,26rem);
   justify-content:flex-start;
@@ -247,7 +247,7 @@
 #agir + .white,#act + .white{background:linear-gradient(180deg,#faf9f5 0,#fff 100%)}
 .end{background:#fff;border-top:1px solid #e4e2dc}
 
-/* O header acompanha a jornada */
+/* The header follows the journey */
 header{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
 header:after{transition:background-color .6s ease}
 body[data-phase="red"] header{background:#7d0f1a;border-bottom-color:#a8323c}
@@ -257,7 +257,7 @@ body[data-phase="light"] header:after{background:#a11320}
 @media(max-width:720px){#agir,#act{--dawn:38svh}}
 @media(prefers-reduced-motion:reduce){header,header:after{transition:none}}
 
-/* ===== Idioma + LUMEN DNS (2026-12-21) ===== */
+/* ===== Language + LUMEN DNS (2026-12-21) ===== */
 .tools{display:flex;align-items:center;gap:1.1rem;font-size:.82rem}
 .device-link{padding:.38rem .85rem;border:1px solid currentColor;border-radius:2rem;letter-spacing:.02em;font-weight:700}
 .device-link:hover{color:inherit;background:#ffffff1f}
@@ -274,7 +274,7 @@ body[data-phase="light"] .device-link:hover{background:#1616160f}
 .btn-solid:hover{background:#a11320;border-color:#a11320;color:#fff}
 @media(max-width:600px){.tools{margin-left:auto}.nav{order:2}.device-link{padding:.3rem .65rem}}
 
-/* ===== Seções de conteúdo: cérebro, recomeçar, infância, aprofundar (2026-12-21) ===== */
+/* ===== Content sections: brain, restart, childhood, learn more (2026-12-21) ===== */
 #cerebro,#brain{background:#940f1e}
 #agir ~ .white ~ .white,#act ~ .white ~ .white{background:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;width:min(100%,72rem);margin-top:1rem}

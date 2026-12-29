@@ -1,5 +1,5 @@
-/* O filme do LUMEN: uma cena 3D em tempo real, guiada pela rolagem.
-   Um valor só (s, em telas roladas) move câmera, luz, aparelho e textos. */
+/* The LUMEN film: one real-time 3D scene, driven by scrolling.
+   A single value (s, in screens scrolled) moves camera, light, device and text. */
 (async () => {
 const root = document.body, stage = document.getElementById('stage'), film = document.getElementById('topo');
 let THREE, RoomEnvironment, BGU;
@@ -33,7 +33,7 @@ sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.bias = -.0
 Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 18 });
 scene.add(sun, sun.target);
 
-/* ---------- luz: noite calculada no shader, manhã que se espalha a partir do aparelho ---------- */
+/* ---------- light: night computed in the shader, morning spreading out from the device ---------- */
 const SHELF = .62, HOME = V(1.16, SHELF, -3.48), YAW = -.6, DS = .2;
 const U = {
   uR: { value: 0 }, uO: { value: HOME.clone().setY(SHELF + .1) }, uTime: { value: 0 },
@@ -84,13 +84,13 @@ function rr(w, h, r) {
   s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
   s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s;
 }
-/* bloco arredondado: base em y=0, planta w x d, altura h */
+/* rounded block: base at y=0, footprint w x d, height h */
 function slab(w, h, d, r, b) {
   const g = new THREE.ExtrudeGeometry(rr(w - 2 * b, d - 2 * b, r - b), { depth: h - 2 * b, bevelThickness: b, bevelSize: b, bevelSegments: 6, curveSegments: 20 });
   g.rotateX(-Math.PI / 2); g.translate(0, b, 0); g.deleteAttribute('uv');
   return BGU.toCreasedNormals(BGU.mergeVertices(g, 1e-4), .7);
 }
-function flat(w, h, r) { // face frontal com UV 0..1
+function flat(w, h, r) { // front face with UV 0..1
   const g = new THREE.ShapeGeometry(rr(w, h, r), 12), p = g.attributes.position, u = g.attributes.uv;
   for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5);
   return g;
@@ -102,7 +102,7 @@ function tex(w, h, draw) {
   t.redraw = (...a) => { g.clearRect(0, 0, w, h); draw(g, w, h, ...a); t.needsUpdate = true; }; t.redraw(); return t;
 }
 
-/* ---------- a casa ---------- */
+/* ---------- the house ---------- */
 {
   const s = new THREE.Shape([[-5, 0], [5, 0], [5, 3], [0, 6], [-5, 3]].map(p => new THREE.Vector2(...p)));
   const hole = (x0, y0, x1, y1) => s.holes.push(new THREE.Path([[x0, y0], [x0, y1], [x1, y1], [x1, y0]].map(p => new THREE.Vector2(...p))));
@@ -123,12 +123,12 @@ function tex(w, h, draw) {
   for (const [x, z, r] of [[-4.3, 5, .55], [-3.4, 5.2, .42], [3.2, 5, .5], [4.2, 5.3, .68]]) { const b = add(new THREE.SphereGeometry(r, 28, 20), M.leaf, x, r * .7, z, room, false); b.scale.y = .9; }
 }
 const door = room.getObjectByName('door');
-/* céu: fica no infinito (acompanha a câmera); some quando a câmera entra na casa */
+/* sky: sits at infinity (follows the camera); gone once the camera enters the house */
 const sky = new THREE.Group(), skyT = { value: 0 }, starPx = { value: 1 }; scene.add(sky);
 {
   let r = 20261; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, N = 1500, p = [], a = [];
   for (let i = 0; i < N; i++) {
-    const az = (rnd() - .5) * 2.9, y = .015 + rnd() * .93, h = Math.sqrt(1 - y * y), m = rnd() ** 7; // m: poucas estrelas fortes, muitas fracas
+    const az = (rnd() - .5) * 2.9, y = .015 + rnd() * .93, h = Math.sqrt(1 - y * y), m = rnd() ** 7; // m: a few bright stars, many faint ones
     p.push(Math.sin(az) * h * 70, y * 70, -Math.cos(az) * h * 70); a.push(1.3 + m * 2.4, .3 + .28 * rnd() + m * .5, rnd() * 6.283, .5 + rnd() * 1.3);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('a', new THREE.Float32BufferAttribute(a, 4));
@@ -144,31 +144,31 @@ const moon = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMater
     float n(vec2 v){ vec2 i=floor(v),f=fract(v); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
     float fb(vec2 v){ return n(v)*.5+n(v*2.1+3.)*.27+n(v*4.3+7.)*.15+n(v*9.+1.)*.08; }
     void main(){
-      vec2 q=p*6.; float d=length(q); // disco com raio 1, halo até 6
+      vec2 q=p*6.; float d=length(q); // disc of radius 1, halo up to 6
       float gl=.17*exp(-max(d-1.,0.)*1.25)+.075*exp(-max(d-1.,0.)*.55); gl*=1.-smoothstep(4.,6.,d);
       vec3 nn=vec3(q,sqrt(max(0.,1.-d*d))); vec2 m=q/(1.+nn.z*.55)*2.6;
       float mar=smoothstep(.44,.62,fb(m+vec2(4.3,1.2))); float c=.93-.3*mar+.12*(fb(m*3.6)-.5);
       for(int i=0;i<9;i++){ float k=float(i); vec2 o=vec2(h(vec2(k,2.)),h(vec2(k,5.)))*1.5-.75; float R=.05+.09*h(vec2(k,9.)); float e=length(q-o)/R; c+=.03*(smoothstep(1.35,1.,e)-smoothstep(1.,.75,e))-.035*(1.-smoothstep(.3,1.,e)); }
-      float l=smoothstep(-.12,.5,dot(nn,normalize(vec3(.62,.34,.62)))); // quase cheia
+      float l=smoothstep(-.12,.5,dot(nn,normalize(vec3(.62,.34,.62)))); // almost full
       vec3 body=vec3(.955,.96,.95)*c*(.07+.93*l)*(.82+.18*nn.z);
       float a=1.-smoothstep(.975,1.012,d);
       gl_FragColor=vec4(mix(vec3(.86,.9,.94),body,a),max(a,gl));
     }` }));
 moon.renderOrder = -2; sky.add(moon);
-/* sala */
+/* living room */
 add(slab(3.9, .03, 2.7, .1, .01), M.cloth2, -1.4, 0, -.75);
 add(slab(4.5, .06, .55, .05, .015), M.wood, -.3, SHELF - .06, -3.6);
 add(slab(4.4, .4, .5, .04, .015), M.white, -.3, SHELF - .46, -3.6);
 for (const x of [-1.42, -.3, .8]) add(box(.008, .36, .01), M.mid, x, SHELF - .26, -3.345);
 for (const x of [-2.3, 1.7]) add(box(.05, .17, .4), M.dark, x, .08, -3.6);
-{ // sofá
+{ // sofa
   const g = new THREE.Group(); g.position.set(-1.5, 0, .95); room.add(g);
   add(slab(2.5, .34, .95, .12, .06), M.cloth, 0, .1, 0, g); add(slab(2.5, .74, .26, .12, .08), M.cloth, 0, .12, .42, g);
   for (const k of [-1, 1]) { add(slab(.24, .56, .95, .1, .07), M.cloth, k * 1.2, .1, 0, g); add(slab(1.02, .17, .72, .1, .06), M.cloth2, k * .53, .42, -.08, g); }
 }
 add(slab(1.5, .045, .72, .2, .015), M.wood, -1.5, .39, -1.05);
 for (const [x, z] of [[-2.05, -1.25], [-.95, -1.25], [-2.05, -.85], [-.95, -.85]]) add(new THREE.CylinderGeometry(.022, .016, .39, 12), M.dark, x, .195, z);
-{ // planta e luminária
+{ // plant and lamp
   const p = new THREE.Group(); p.position.set(-3.6, 0, -3.2); room.add(p);
   add(new THREE.CylinderGeometry(.24, .18, .42, 32), M.white, 0, .21, 0, p);
   for (let i = 0; i < 13; i++) { const l = add(new THREE.SphereGeometry(.5, 16, 12), M.leaf, 0, .42, 0, p), a = i * 2.4, t = .25 + (i % 4) * .17; l.geometry = l.geometry.clone().scale(.17, 1, .03).translate(0, .48, 0); l.rotation.set(0, a, 0); l.rotateX(t); l.scale.setScalar(1.15 - (i % 3) * .2); }
@@ -177,7 +177,7 @@ for (const [x, z] of [[-2.05, -1.25], [-.95, -1.25], [-2.05, -.85], [-.95, -.85]
   add(box(.72, .95, .03), M.white, 2.85, 1.65, -3.98); add(box(.5, .7, .02), M.cloth2, 2.85, 1.65, -3.96);
 }
 
-{ // crucifixo na parede do fundo, entre a TV e o quadro
+{ // crucifix on the back wall, between the TV and the picture
   const g = new THREE.Group(); g.position.set(-.13, 1.86, -3.989); room.add(g);
   const lenho = mat('#75675A', .75), corpo = mat('#DEDBD3', .55);
   add(slab(.034, .46, .02, .004, .002), lenho, 0, -.27, 0, g);
@@ -189,7 +189,7 @@ for (const [x, z] of [[-2.05, -1.25], [-.95, -1.25], [-2.05, -.85], [-.95, -.85]
   { const c = add(new THREE.SphereGeometry(.0145, 20, 16), corpo, .007, .073, .026, g); c.scale.set(.88, 1.15, .95); c.rotation.z = -.35; }
 }
 
-/* ---------- telas ---------- */
+/* ---------- screens ---------- */
 const calm = tex(640, 360, (g, w, h) => {
   g.fillStyle = '#E9EAE7'; g.fillRect(0, 0, w, h); g.strokeStyle = '#141414'; g.lineWidth = 9; g.beginPath(); g.arc(w / 2, h / 2, 46, 0, 7); g.stroke(); g.fillStyle = '#141414'; g.beginPath(); g.arc(w / 2, h / 2, 17, 0, 7); g.fill();
 });
@@ -218,7 +218,7 @@ function screen(w, h, r, cols, sd, px, py, pz, parent) {
 const anchors = [];
 const mark = (name, x, y, z) => anchors.push({ name, p: V(x, y, z) });
 add(box(1.72, 1, .05), M.dark, -1.5, 1.62, -3.93); screen(1.66, .94, .015, 6, 1, -1.5, 1.62, -3.9, room); mark('LUMEN', 1.17, SHELF + .06, -3.48); anchors[0].lift = 8; mark('TV', -1.9, 2.12, -3.9);
-{ // notebook, tablet, celular na mesa
+{ // laptop, tablet and phone on the table
   const g = new THREE.Group(); g.position.set(-1.85, .437, -1.08); g.rotation.y = .22; room.add(g);
   add(slab(.44, .018, .3, .02, .006), M.mid, 0, 0, 0, g); const l = new THREE.Group(); l.position.set(0, .018, .15); g.add(l);
   const lid = new THREE.Group(); lid.position.set(0, .015, -.145); lid.rotation.x = -.3; g.add(lid);
@@ -231,7 +231,7 @@ add(box(1.72, 1, .05), M.dark, -1.5, 1.62, -3.93); screen(1.66, .94, .015, 6, 1,
 }
 add(slab(.34, .065, .26, .03, .01), M.dark, -.42, SHELF, -3.55); add(box(.05, .008, .005), M.white, -.42, SHELF + .035, -3.418); mark('Videogame', -.42, SHELF + .08, -3.5);
 add(new THREE.CylinderGeometry(.075, .085, .2, 40), M.cloth, -2.3, SHELF + .1, -3.55); add(new THREE.CylinderGeometry(.07, .075, .015, 40), M.dark, -2.3, SHELF + .205, -3.55); mark('Caixa de som', -2.3, SHELF + .24, -3.5);
-{ // roteador
+{ // router
   const g = new THREE.Group(); g.position.set(1.52, SHELF, -3.52); room.add(g);
   g.scale.setScalar(.84); add(slab(.27, .045, .18, .03, .01), M.dark, 0, 0, 0, g);
   for (const x of [-.1, .1]) add(new THREE.CylinderGeometry(.007, .009, .2, 12), M.dark, x, .13, -.07, g);
@@ -241,18 +241,18 @@ add(slab(.09, .13, .012, .006, .004), M.white, 1.24, .8, -3.99);
 const cable = (pts, r, m) => { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, r, 10); const o = add(g, m, 0, 0, 0); o.full = g.index.count; return o; };
 const eth = cable([V(1.46, SHELF + .025, -3.6), V(1.4, SHELF + .014, -3.6), V(1.365, SHELF + .007, -3.5), V(1.34, SHELF + .007, -3.41), V(1.305, SHELF + .018, -3.385), V(1.25, SHELF + .0235, -3.418)], .0055, M.mid);
 const pwr = cable([V(1.24, .86, -3.97), V(1.24, .85, -3.93), V(1.25, .73, -3.88), V(1.3, SHELF + .01, -3.72), V(1.345, SHELF + .008, -3.52), V(1.32, SHELF + .035, -3.4), V(1.25, SHELF + .0525, -3.418)], .0042, M.mid);
-/* conectores: chegam e entram na face das portas */
+/* connectors: arrive and plug into the port side */
 const PORT = V(Math.cos(YAW), 0, -Math.sin(YAW));
 const plug = (l, h, w, y) => { const o = add(slab(l, h, w, Math.min(h, w) * .3, .0015), M.mid, 0, 0, 0); o.rotation.y = YAW; o.base = HOME.clone().addScaledVector(PORT, .5 * DS + l / 2 - .004).setY(SHELF + y - h / 2); return o; };
 const plugE = plug(.034, .022, .028, .0235), plugU = plug(.028, .012, .022, .0525);
 
-/* ---------- o aparelho: case v1, 84 x 44 x 25 mm, modelado em mm; 1 unidade = 84 mm ---------- */
+/* ---------- the device: case v1, 84 x 44 x 25 mm, modelled in mm; 1 unit = 84 mm ---------- */
 const dev = new THREE.Group(), body = new THREE.Group(), mm = new THREE.Group(); mm.scale.setScalar(1 / 84); body.add(mm); dev.add(body); scene.add(dev);
 const dm = (c, r, o, h) => { const m = mat(c, r, o, h); m.envMap = scene.environment; m.envMapIntensity = .55; return m; };
 const P = {};
 const part = n => { const g = new THREE.Group(); mm.add(g); return P[n] = g; };
 const dadd = (g, m, x, y, z, p) => { const o = add(g, m, x, y, z, p, false); o.receiveShadow = false; return o; };
-/* furos do corpo, em mm: x = comprimento (portas em +x), z = largura */
+/* holes in the body, in mm: x = length (ports at +x), z = width */
 const chipTx = [];
 function chipTex(a, b) { return tex(256, 256, (g, w) => { g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '500 42px "JetBrains Mono",monospace'; g.fillText(a, w / 2, 122); g.font = '400 28px "JetBrains Mono",monospace'; g.fillText(b, w / 2, 166); }); }
 const HOLES = `
@@ -269,7 +269,7 @@ const HOLES = `
   diffuseColor.rgb*=mix(.6,1.,smoothstep(0.,.4,hd));
   if(!gl_FrontFacing) diffuseColor.rgb*=.1;`;
 const WHITE = '#F8F8F6', GRAPH = '#232524';
-/* gravação em baixo relevo: só sombra, sem cor */
+/* engraving: shadow only, no color */
 function engrave(txt, w, h, px, sp) {
   const t = tex(Math.round(w * px), Math.round(h * px), (g, W, H) => {
     g.font = `600 ${H * .8}px "Inter Tight",Inter,sans-serif`; g.letterSpacing = H * sp + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -287,7 +287,7 @@ part('light'); P.light.position.set(28, 19.2, 0);
 const ringM = new THREE.MeshBasicMaterial({ color: '#101511', toneMapped: false }), OFF = new THREE.Color('#2a2f2c'), LO = new THREE.Color('#3FBF82'), HI = new THREE.Color('#5BE3A0');
 P.light.add(new THREE.Mesh(slab(16, 5.95, 3, 1.5, .25), ringM));
 { const f = new THREE.Mesh(slab(19, 1.1, 5.6, 2, .3), dm('#E3EEE7', .5, { transparent: true, opacity: .8 })); f.position.y = 1; P.light.add(f); }
-/* placa Waveshare ESP32-S3-ETH, 73 x 21 mm: RJ45 por baixo, USB-C por cima, na mesma ponta */
+/* Waveshare ESP32-S3-ETH board, 73 x 21 mm: RJ45 below, USB-C above, at the same end */
 function makeBoard() {
   const g = new THREE.Group(), T = 17.3, metal = dm('#C9CBC8', .32, { metalness: .75 }), black = dm('#111211', .5), gold = dm('#B9A878', .4, { metalness: .5 });
   dadd(slab(73, 1.6, 21, 1.2, .2), dm('#1A573C', .55), 4.5, 15.7, 0, g);
@@ -304,7 +304,7 @@ function makeBoard() {
   return g;
 }
 part('board'); P.board.add(makeBoard());
-/* base grafite com berço e garras */
+/* graphite base with cradle and clips */
 part('base');
 { const m = dm(GRAPH, .75); dadd(slab(80, 2.3, 40, 6.5, .5), m, 0, 0, 0, P.base);
   for (const k of [-1, 1]) {
@@ -324,19 +324,19 @@ const mkShadow = () => { const o = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1
 const shTex = radial([[0, 'rgba(20,20,20,.5)'], [.4, 'rgba(20,20,20,.28)'], [1, 'rgba(20,20,20,0)']]);
 const devSh = mkShadow(); devSh.position.y = .003; devSh.scale.y = .85; body.add(devSh);
 
-/* placa avulsa e plano, na vitrine */
+/* loose board and plan, in the showcase */
 const solo = new THREE.Group(); { const b = makeBoard(); b.scale.setScalar(1 / 84); b.position.set(-4.5 / 84, -.12, 0); solo.add(b); } { const s = mkShadow(); s.position.y = -.1; s.scale.set(.62, .4, 1); solo.add(s); } scene.add(solo);
 const plan = new THREE.Group(); scene.add(plan);
 { const g = new THREE.Group(); g.rotation.x = -.16; plan.add(g); dadd(slab(.62, .03, .82, .06, .01).rotateX(Math.PI / 2), dm('#FBFBFA', .5), 0, .41, 0, g);
   const t = tex(560, 760, (g, w, h) => { g.fillStyle = '#141414'; g.font = '600 52px "Inter Tight",Inter,sans-serif'; g.fillText(LUMEN.t('Sua semana'), 44, 92); g.strokeStyle = '#D9D9D5'; g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(44, 190 + i * 84); g.lineTo(w - 44, 190 + i * 84); g.stroke(); } [.5, .72, .44, .6, .34, .26, .18].forEach((v, i) => { g.beginPath(); g.roundRect(56 + i * 66, 442 - v * 300, 40, v * 300, 8); g.fill(); }); g.fillStyle = '#C4C4BF'; [[1, 540], [.72, 590], [.86, 640]].forEach(([a, y]) => { g.beginPath(); g.roundRect(44, y, (w - 88) * a, 16, 8); g.fill(); }); });
   chipTx.push(t); const o = new THREE.Mesh(new THREE.PlaneGeometry(.56, .76), new THREE.MeshBasicMaterial({ map: t, transparent: true })); o.position.set(0, .41, .032); o.renderOrder = 4; g.add(o); const s = mkShadow(); s.position.y = -.01; s.scale.set(.6, .5, 1); plan.add(s); }
 
-/* celular que lê o QR */
+/* phone that scans the QR code */
 const fone = new THREE.Group(); scene.add(fone);
 dadd(slab(.086, .009, .176, .014, .003).rotateX(Math.PI / 2), dm('#151615', .3), 0, 0, 0, fone);
 let foneScan = true;
 const foneT = tex(320, 672, (g, w, h) => {
-  if (foneScan) { // câmera do celular mirando a etiqueta embaixo da base
+  if (foneScan) { // phone camera aimed at the label under the base
     g.fillStyle = '#0F1010'; g.fillRect(0, 0, w, h); g.fillStyle = '#343735'; g.beginPath(); g.roundRect(-70, 150, 460, 330, 54); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.roundRect(68, 222, 184, 184, 12); g.fill(); LUMEN.qr(g, 82, 236, 156);
     g.strokeStyle = '#fff'; g.lineWidth = 6; g.lineCap = 'round'; for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const x = 160 - a * 116, y = 314 - b * 116; g.beginPath(); g.moveTo(x, y + b * 40); g.lineTo(x, y); g.lineTo(x + a * 40, y); g.stroke(); }
@@ -345,13 +345,13 @@ const foneT = tex(320, 672, (g, w, h) => {
   g.fillStyle = '#F4F4F2'; g.fillRect(0, 0, w, h); g.fillStyle = '#141414'; g.textAlign = 'center'; g.font = '600 38px "Inter Tight",Inter,sans-serif'; g.fillText(LUMEN.t('Crie seu PIN'), w / 2, 150); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(85 + i * 50, 214, 10, 0, 7); i < 3 ? g.fill() : (g.lineWidth = 3, g.stroke()); } g.font = '500 34px Inter,sans-serif'; '123456789'.split('').forEach((n, i) => g.fillText(n, 80 + (i % 3) * 80, 330 + Math.floor(i / 3) * 84)); });
 chipTx.push(foneT); { const o = new THREE.Mesh(flat(.079, .166, .011), new THREE.MeshBasicMaterial({ map: foneT, toneMapped: false, color: '#dcdcda' })); o.position.set(0, 0, .0098); fone.add(o); }
 
-/* véu: a sala vira estúdio claro atrás do aparelho */
+/* veil: the room turns into a bright studio behind the device */
 const veil = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ color: DAY, transparent: true, toneMapped: false, depthWrite: false })); veil.renderOrder = 1; scene.add(veil);
 
 document.fonts.ready.then(async () => { await Promise.all(['500 40px "JetBrains Mono"', '600 40px "Inter Tight"'].map(f => document.fonts.load(f))).catch(() => {}); chipTx.forEach(t => t.redraw()); });
 
-/* ---------- câmera: um plano só ---------- */
-const WIDE = [ // posição, alvo, fov
+/* ---------- camera: a single take ---------- */
+const WIDE = [ // position, target, fov
   [[-4.4, 1.3, 16.5], [-3.6, 2.4, 4], 42], [[1.2, 1.5, 6.6], [.9, 1.4, 0], 46], [[1.75, 1.6, 2.7], [.1, 1.12, -3], 50],
   [[1.0, 1.13, -2.46], [1.0, .665, -3.45], 35], [[3.4, 2.3, 3.2], [-1.75, .95, -2.2], 50], [[1.16, 1.1, -2.3], [1.16, .74, -3.5], 38]];
 const TALL = [
@@ -359,12 +359,12 @@ const TALL = [
   [[1.32, 1.3, -2.12], [1.32, .57, -3.45], 52], [[1.6, 2.6, 3.75], [-1.05, 1.25, -2.6], 66], [[1.16, 1.1, -2.3], [1.16, .74, -3.5], 42]];
 let path;
 function buildPath(tall) { const K = tall ? TALL : WIDE; path = { p: new THREE.CatmullRomCurve3(K.map(k => V(...k[0]))), l: new THREE.CatmullRomCurve3(K.map(k => V(...k[1]))), f: K.map(k => k[2]), n: K.length - 1 }; }
-/* tempo da câmera por tela rolada; quase parado onde se lê */
+/* camera time per screen scrolled; almost still where there is text to read */
 const T = [[0, 0], [.55, .06], [1.75, 1], [2.45, 1.95], [3.15, 2.05], [4, 2.96], [5.6, 3.04], [6.7, 3.96], [7.6, 4.04], [8.6, 5], [13, 5]];
 const slope = (() => { const n = T.length, d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((T[i + 1][1] - T[i][1]) / (T[i + 1][0] - T[i][0])); m[0] = d[0]; m[n - 1] = 0; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]); return m; })();
 function camT(s) { let i = 0; while (i < T.length - 2 && s > T[i + 1][0]) i++; const h = T[i + 1][0] - T[i][0], t = clamp((s - T[i][0]) / h), a = t * t, b = a * t; return (2 * b - 3 * a + 1) * T[i][1] + (b - 2 * a + t) * h * slope[i] + (3 * a - 2 * b) * T[i + 1][1] + (b - a) * h * slope[i + 1]; }
 
-/* ---------- textos ---------- */
+/* ---------- text ---------- */
 const scs = [...document.querySelectorAll('.sc')].map(el => ({ el, w: el.dataset.w.split(' ').map(Number) }));
 const show = (el, o) => { el.style.opacity = o.toFixed(3); el.style.visibility = o > .01 ? 'visible' : 'hidden'; };
 const steps = [...document.querySelectorAll('#steps li')], shade = document.getElementById('shade');
@@ -382,7 +382,7 @@ function size() {
   W = stage.clientWidth; H = stage.clientHeight; tall = W <= 820 || W / H < .95;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, W < 820 ? 1.75 : 2)); renderer.setSize(W, H, false);
   cam.aspect = W / H; buildPath(tall); starPx.value = renderer.getPixelRatio();
-  { // a lua nasce num ponto do primeiro quadro, longe do título e do telhado
+  { // the moon rises at a point of the first frame away from the title and the roof
     const K = (tall ? TALL : WIDE)[0], c = new THREE.PerspectiveCamera(K[2], W / H, .1, 90); c.position.set(...K[0]); c.lookAt(...K[1]); c.updateMatrixWorld();
     const d = V((tall ? .79 : .285) * 2 - 1, 1 - 2 * (tall ? .175 : .27), .5).unproject(c).sub(c.position).normalize(), px = tall ? 58 : clamp(H * .125, 70, 130);
     moon.position.copy(d).multiplyScalar(60); moon.lookAt(0, 0, 0); moon.scale.setScalar(6 * px * 2 * 60 * Math.tan(K[2] * Math.PI / 360) / H);
@@ -392,7 +392,7 @@ new ResizeObserver(size).observe(stage); size();
 
 const fw = V(), rt = V(), up = V(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), e3 = new THREE.Euler(), a3 = V(), look = V();
 const DIST = .85;
-/* põe um objeto num ponto da tela, com largura em px */
+/* places an object at a point on the screen, with its width in px */
 function onScreen(px, py, wpx, out) { const k = 2 * DIST * Math.tan(cam.fov * Math.PI / 360) / H; out.pos.copy(cam.position).addScaledVector(fw, DIST).addScaledVector(rt, (px - W / 2) * k).addScaledVector(up, (H / 2 - py) * k); out.s = wpx * k; }
 const proj = (v) => { a3.copy(v).project(cam); return [(a3.x + 1) / 2 * W, (1 - a3.y) / 2 * H, a3.z]; };
 const A = { pos: V(), s: 1 }, B = { pos: V(), s: 1 };
@@ -408,7 +408,7 @@ function frame(now) {
   const time = reduce.matches ? 3 : now / 1000, breath = reduce.matches ? 1 : .5 + .5 * Math.sin(time * 1.55);
   U.uTime.value = time;
 
-  // câmera
+  // camera
   const t = camT(s), i = Math.min(path.n - 1, Math.floor(t));
   path.p.getPoint(t / path.n, cam.position); path.l.getPoint(t / path.n, look);
   cam.fov = lerp(path.f[i], path.f[i + 1], sm(clamp(t - i))); cam.updateProjectionMatrix(); cam.lookAt(look); cam.updateMatrixWorld();
@@ -416,7 +416,7 @@ function frame(now) {
   sky.visible = s < 2; sky.position.copy(cam.position); skyT.value = time;
   door.rotation.y = ss(s, .7, 1.5) * 1.75;
 
-  // energia, cabos, manhã
+  // power, cables, morning
   const on = ss(s, 4.75, 4.95), dawn = seg(s, 5.6, 6.9), R = dawn <= 0 ? 0 : dawn * dawn * 13 + dawn * 1.2;
   U.uR.value = s > 7.95 ? 99 : R;
   const cut = (c, k) => c.geometry.setDrawRange(0, Math.floor(c.full * k / 60) * 60);
@@ -427,9 +427,9 @@ function frame(now) {
   ringM.color.copy(OFF).lerp(HI.clone().lerp(LO, 1 - breath), on);
   halo.material.opacity = on * (1 - ss(s, 10.85, 11.1)) * (.6 + .4 * breath) * (1 - ss(s, 8.9, 9.1) * (1 - ss(s, 10.85, 11.05)));
 
-  // estúdio
+  // studio
   const k = ss(s, 7.95, 8.6), blow = ss(s, 8.9, 9.45) * (1 - ss(s, 10.5, 11)), land = ss(s, 10.75, 11.45), v = ss(s, 8.35, 8.8);
-  const vao = ss(s, 11, 11.45), abre = Math.max(blow, vao * .24); // na vitrine é só o case: entreaberto, apagado e sem a placa
+  const vao = ss(s, 11, 11.45), abre = Math.max(blow, vao * .24); // the showcase has only the case: ajar, light off, no board
   veil.visible = v > .001; veil.material.opacity = v; veil.position.copy(cam.position).addScaledVector(fw, 1.32); veil.quaternion.copy(cam.quaternion);
   room.visible = v < .999;
   dev.position.copy(HOME); dev.quaternion.setFromAxisAngle(a3.set(0, 1, 0), YAW); let ds = DS;
@@ -448,14 +448,14 @@ function frame(now) {
 
   core.visible = blow > .2 || vao > .05;
 
-  // vitrine
+  // showcase
   solo.visible = plan.visible = land > .01;
   if (land > .01) for (const [o, n, w, cy, yaw, pit, rat] of [[solo, 'board', .87, 0, -.5, .7, 1.5], [plan, 'plan', .62, .41, -.3, .1, .72]]) {
     const r = slotRect(n), wpx = Math.min(r[2] * .72, r[3] * rat); onScreen(r[0] + (1 - land) * (o === solo ? -.4 : .4) * W, r[1], wpx, B);
     q2.setFromEuler(e3.set(pit, yaw, 0)).premultiply(cam.quaternion); o.quaternion.copy(q2); o.scale.setScalar(B.s / w);
     o.position.copy(B.pos).addScaledVector(a3.set(0, 1, 0).applyQuaternion(q2), -cy * B.s / w);
   }
-  // celular
+  // phone
   if (foneScan !== s < 5.3) { foneScan = !foneScan; foneT.redraw(); }
   const fk = ss(s, 4.95, 5.2) * (1 - ss(s, 5.5, 5.8)); fone.visible = fk > .001;
   if (tall) fone.position.set(1.47, SHELF - .43 + .3 * fk, -3.1); else fone.position.set(.9, SHELF - .22 + .3 * fk, -3.22);
@@ -463,7 +463,7 @@ function frame(now) {
 
   renderer.render(scene, cam);
 
-  // textos
+  // text
   const lit = s > 6.35; root.classList.toggle('night', s < 6.52 && !root.classList.contains('past'));
   for (const { el, w } of scs) { const o = ss(s, w[0], w[1]) * (1 - ss(s, w[2], w[3])); show(el, o); el.style.transform = `translateY(${((1 - ss(s, w[0], w[1])) * 26 - ss(s, w[2], w[3]) * 26).toFixed(1)}px)`; el.classList.toggle('lit', lit); }
   [4, 4.4, 4.95].forEach((a, i) => steps[i].classList.toggle('on', s > a));
@@ -472,7 +472,7 @@ function frame(now) {
     : s4 > 0 ? (tall ? `linear-gradient(rgba(244,244,242,${.9 * s4}) 22%,transparent 46%)` : `linear-gradient(90deg,rgba(244,244,242,${.88 * s4}),transparent 48%)`) : 'none';
   const top = ss(s, 5.6, 5.9) * (1 - ss(s, 6.45, 6.62)), bg = shade.style.background;
   if (top > 0) shade.style.background = `linear-gradient(rgba(12,13,12,${.88 * top}),rgba(12,13,12,${.6 * top}) 72px,transparent 190px)` + (bg && !bg.startsWith('none') ? ',' + bg : '');
-  const teto = tall && s > 6.7 && s < 7.9 ? txt4.offsetTop + txt4.offsetHeight + 4 : 0; // no celular, etiqueta não cobre o texto
+  const teto = tall && s > 6.7 && s < 7.9 ? txt4.offsetTop + txt4.offsetHeight + 4 : 0; // on phones, labels do not cover the text
   anchors.forEach((a, i) => { const o = ss(s, 6.75 + i * .05, 6.9 + i * .05) * (1 - ss(s, 7.6, 7.85)); const [x, y] = proj(a.p); show(a.el, x > 24 && x < W - 24 && y - (a.lift || 0) - 40 > teto ? o : 0); if (o > 0) { a.el.style.setProperty('--l', (tall ? 12 : 18) + (a.lift || 0) + 'px'); a.el.style.transform = `translate(${x.toFixed(1)}px,${(y - (tall ? 12 : 18) - (a.lift || 0)).toFixed(1)}px) translate(-50%,-100%)`; } });
   const col = tall ? .62 * W : .695 * W;
   parts.forEach((p, i) => { const o = ss(s, 9.15 + i * .07, 9.4 + i * .07) * (1 - ss(s, 10.35, 10.55)); show(p.el, o); if (o > 0) { const [x, y] = proj(P[p.k].localToWorld(look.copy(p.at))); const l = Math.max(8, col - x); p.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateY(-50%)`; p.el.firstChild.style.width = l + 'px'; p.el.firstChild.style.transform = `scaleX(${o})`; } });

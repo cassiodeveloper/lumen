@@ -1,4 +1,4 @@
-/* /extra/: usa as cores e a letra do site.css. Gerado por gerador/extra.css */
+/* /extra/: uses the colors and type from site.css. Source: the generator's extra.css */
 html,body{background:var(--bg)}
 .extra{padding-top:72px}
 .extra .wrap{padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px)}

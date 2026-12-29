@@ -1,60 +1,60 @@
-name: "Encontrei um bug"
-description: "Algo no LUMEN, no app ou no site não funciona como deveria"
+name: "I found a bug"
+description: "Something in LUMEN, the app or the site does not work as it should"
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "**Este texto fica público.** Não coloque PIN, código de recuperação, QR, nomes de sites bloqueados nem o nome do seu Wi-Fi. O passo a passo está no [README](https://github.com/cassiodeveloper/lumen#readme)."
+      value: "**This text is public.** Do not include your PIN, recovery code, QR codes, names of blocked sites or your Wi-Fi name. The steps are in the [README](https://github.com/cassiodeveloper/lumen#readme)."
   - type: dropdown
     id: where
     attributes:
-      label: "Onde aconteceu?"
-      options: ["LUMEN (aparelho ou painel)", "App do Windows", "iPhone", "Android", "Site ou documentação", "Outro"]
+      label: "Where did it happen?"
+      options: ["LUMEN (device or panel)", "Windows app", "iPhone", "Android", "Site or documentation", "Other"]
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: "Versão"
-      description: "No painel, em Aparelho. Se for no site, escreva \"site\"."
+      label: "Version"
+      description: "In the panel, under Device. If it is about the site, write \"site\"."
     validations:
       required: true
   - type: dropdown
     id: light
     attributes:
-      label: "Cor da luz do LUMEN"
-      options: ["Verde", "Âmbar", "Vermelha", "Apagada", "Outra", "Não se aplica"]
+      label: "Color of the LUMEN light"
+      options: ["Green", "Amber", "Red", "Off", "Other", "Does not apply"]
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: "O que você fez, passo por passo?"
-      placeholder: "1. Abri...\n2. Cliquei em..."
+      label: "What did you do, step by step?"
+      placeholder: "1. I opened...\n2. I clicked..."
     validations:
       required: true
   - type: textarea
     id: got
     attributes:
-      label: "O que aconteceu?"
+      label: "What happened?"
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: "O que você esperava?"
+      label: "What did you expect?"
     validations:
       required: true
   - type: textarea
     id: extra
     attributes:
-      label: "Mais alguma coisa? (imagem, modelo do roteador, navegador)"
+      label: "Anything else? (image, router model, browser)"
     validations:
       required: false
   - type: checkboxes
     id: private
     attributes:
-      label: "Privacidade"
+      label: "Privacy"
       options:
-        - label: "Conferi que não há PIN, códigos, nomes de sites nem dados pessoais aqui."
+        - label: "I checked that there is no PIN, code, site name or personal data here."
           required: true

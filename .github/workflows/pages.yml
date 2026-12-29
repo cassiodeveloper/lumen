@@ -1,4 +1,4 @@
-name: Publicar site
+name: Publish site
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  publish:
     runs-on: ubuntu-latest
     environment:
       name: github-pages

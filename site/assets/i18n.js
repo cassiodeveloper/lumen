@@ -1,5 +1,5 @@
-/* Idiomas. O português mora no HTML; aqui fica a versão em inglês, texto por texto.
-   Mudou uma frase em português? Mude a chave igual aqui e gere o /en/ de novo (gerador/site.py). */
+/* Languages. Portuguese lives in the HTML; this is the English version, text by text.
+   Changed a sentence in Portuguese? Change the matching key here and generate /en/ again (site.py). */
 (() => {
   const EN = {
      'Docs': 'Docs',
@@ -163,7 +163,7 @@
      'Não deu para enviar. Confira a internet e tente de novo.': 'Could not send it. Check your connection and try again.',
      'Crie seu PIN': 'Create your PIN', 'Aponte para o QR': 'Point at the QR', 'Sua semana': 'Your week',
   };
-  // iguais nos dois idiomas
+  // same in both languages
   const SAME = /^(LUMEN|PT|EN|Firmware|SafeSearch|lumen\.local|ESP32-S3.*|USB-C|84 x 44 x 25 mm|TV|Tablet|[\d\s.,R$:+]*)$/;
   const API = window.LUMEN = { lang: 'pt', missing: new Set(), on: [] };
   const norm = s => s.replace(/\s+/g, ' ').trim();
@@ -174,6 +174,6 @@
     while (w.nextNode()) { const n = w.currentNode; put(n, '__pt', () => n.data, v => { if (n.data !== v) n.data = v; }); }
     root.querySelectorAll('[aria-label],meta[name=description]').forEach(e => { const a = e.matches('meta') ? 'content' : 'aria-label'; put(e, '__pt', () => e.getAttribute(a), v => e.setAttribute(a, v)); });
   };
-  // Cada idioma tem a sua página: / em português, /en/ em inglês. Aqui só se traduz o que o JavaScript cria na tela (film.js chama apply).
+  // Each language has its own page: / in Portuguese, /en/ in English. This only translates what JavaScript draws on screen (film.js calls apply).
   API.lang = document.documentElement.lang.startsWith('en') ? 'en' : 'pt';
 })();

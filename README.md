@@ -1,56 +1,56 @@
 # LUMEN
 
-Filtro de DNS que bloqueia pornografia na casa inteira. Site: [projetolumen.org](https://projetolumen.org) · Documentação: [projetolumen.org/pt/docs](https://projetolumen.org/pt/docs/)
+A DNS filter that blocks pornography across the whole home. Site: [projetolumen.org](https://projetolumen.org/en/) · Documentation: [projetolumen.org/docs](https://projetolumen.org/docs/)
 
-*[Read this in English](README.en.md)*
+*[Leia em português](README.pt-BR.md)*
 
-## Encontrou um bug? Reporte aqui
+## Found a bug? Report it here
 
-Leva uns 5 minutos. Cada bug contado aqui vira uma casa a mais protegida.
+It takes about 5 minutes. Every bug reported here helps protect one more home.
 
-### 1. Veja se já tem solução
+### 1. Check if there is already a fix
 
-Abra [Resolver problemas](https://projetolumen.org/pt/docs/troubleshooting/). Os casos mais comuns estão lá, com o passo a passo.
+Open [Troubleshooting](https://projetolumen.org/docs/troubleshooting/). The most common cases are there, step by step.
 
-Alguns casos se resolvem em outro lugar:
+Some cases are solved elsewhere:
 
-- **Um site adulto abriu:** siga [este passo a passo](https://projetolumen.org/pt/docs/troubleshooting/#leak). Quase sempre o aparelho estava fora do LUMEN, ou o site ainda não entrou nas listas públicas.
-- **Um site bom foi bloqueado:** a correção é [na lista pública](https://projetolumen.org/pt/docs/troubleshooting/#false-positive) que bloqueou.
+- **An adult site opened:** follow [these steps](https://projetolumen.org/docs/troubleshooting/#leak). Most of the time the device was not using LUMEN, or the site is not in the public lists yet.
+- **A good site got blocked:** the fix belongs in [the public list](https://projetolumen.org/docs/troubleshooting/#false-positive) that blocked it.
 
-### 2. Veja se alguém já reportou
+### 2. Check if someone already reported it
 
-Procure nos [bugs abertos](https://github.com/cassiodeveloper/lumen/issues). Achou o seu? Comente lá o que acontece na sua casa.
+Search the [open bugs](https://github.com/cassiodeveloper/lumen/issues). Found yours? Comment there with what happens in your home.
 
-### 3. Anote quatro coisas
+### 3. Write down four things
 
-1. **A versão.** No painel do LUMEN (`http://lumen.local`), abra **Aparelho**. A versão do firmware está lá, e a do app do Windows também.
-2. **A cor da luz** do LUMEN na hora do problema.
-3. **O que você fez**, passo por passo, até o problema aparecer.
-4. **O que apareceu** e o que você esperava ver. Se deu mensagem de erro, copie o texto.
+1. **The version.** In the LUMEN panel (`http://lumen.local`), open **Device**. It shows the firmware version and the Windows app version.
+2. **The color of the light** on LUMEN when the problem happened.
+3. **What you did**, step by step, until the problem showed up.
+4. **What appeared** and what you expected to see. If there was an error message, copy the text.
 
-### 4. Apague o que é seu
+### 4. Remove what is private
 
-**Tudo o que você escrever aqui é público, junto com o seu nome de usuário do GitHub.** Antes de enviar, tire do texto e das imagens:
+**Everything you write here is public, along with your GitHub username.** Before sending, remove from the text and images:
 
-- o PIN e o código de recuperação;
-- o código e o QR de ligar computador ou celular;
-- nomes de sites bloqueados e o seu histórico;
-- nome da rede Wi-Fi, nomes de pessoas e de computadores.
+- your PIN and recovery code;
+- the code and QR used to connect a computer or phone;
+- names of blocked sites and your history;
+- your Wi-Fi name, and names of people and computers.
 
-A tela **Início** do painel mostra os últimos sites bloqueados. Corte essa parte da imagem.
+The panel's **Home** screen shows the most recently blocked sites. Crop that part out.
 
-### 5. Envie
+### 5. Send it
 
-1. Entre no GitHub. Não tem conta? [Crie uma grátis](https://github.com/signup). Pode usar um apelido.
-2. Abra o [formulário de bug](https://github.com/cassiodeveloper/lumen/issues/new?template=bug.yml).
-3. Preencha e clique no botão verde para enviar.
+1. Sign in to GitHub. No account? [Create one for free](https://github.com/signup). A nickname is fine.
+2. Open the [bug form](https://github.com/cassiodeveloper/lumen/issues/new?template=bug.yml).
+3. Fill it in and click the green button to send.
 
-Se faltar alguma informação, a pergunta chega pela própria página do bug. O GitHub avisa por e-mail.
+If something is missing, the question comes on the bug page itself. GitHub notifies you by email.
 
-## Achou uma falha de segurança?
+## Found a security flaw?
 
-Se dá para burlar o filtro, descobrir o PIN ou entrar no LUMEN de outra pessoa, **não abra um bug público**. Use o [aviso privado](https://github.com/cassiodeveloper/lumen/security/advisories/new), que só quem mantém o projeto consegue ler.
+If there is a way to bypass the filter, find out the PIN or get into someone else's LUMEN, **do not open a public bug**. Use the [private report](https://github.com/cassiodeveloper/lumen/security/advisories/new), which only the project maintainers can read.
 
-## O que tem neste repositório
+## What is in this repository
 
-A pasta `site/` é o que está no ar em projetolumen.org. Toda mudança nela publica o site de novo.
+The `site/` folder is what is live at projetolumen.org. Every change to it publishes the site again.

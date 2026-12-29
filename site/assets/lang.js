@@ -1,6 +1,6 @@
-/* Idioma de todas as páginas. A escolha fica em localStorage "lumen.lang" e vale no site, na campanha, em /extra e nos docs.
-   Navegador em português que chega numa página em inglês vai para a versão em português. O contrário não acontece,
-   para os buscadores conseguirem ler as páginas em português. */
+/* Language for every page. The choice is kept in localStorage "lumen.lang" and applies to the site, the campaign, /extra and the docs.
+   A Portuguese browser landing on an English page goes to the Portuguese version. The opposite does not happen,
+   so that search engines can read the Portuguese pages. */
 (function () {
   var K = 'lumen.lang', d = document, me = d.currentScript, cur = d.documentElement.lang.slice(0, 2), saved = null;
   var q = (/[?&]lang=(pt|en)/.exec(location.search) || [])[1];
@@ -8,7 +8,7 @@
   var want = q || saved || (cur === 'en' && /^pt\b/i.test(navigator.language || '') ? 'pt' : cur);
   var file = location.protocol === 'file:', fix = function (h) { return file && /(^|\/)$/.test(h.split('#')[0]) ? h.replace(/(#.*)?$/, 'index.html$1') : h; };
   if (want !== cur && me.dataset[want]) location.replace(fix(me.dataset[want]) + location.hash);
-  // aberto direto do computador, sem servidor: pasta não abre index.html sozinha
+  // opened from disk, without a server: a folder does not open its index.html by itself
   if (file) d.addEventListener('DOMContentLoaded', function () {
     d.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (!/^([a-z]+:|#)/i.test(h)) a.setAttribute('href', fix(h)); });
   });

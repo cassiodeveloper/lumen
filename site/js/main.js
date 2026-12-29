@@ -29,7 +29,7 @@ addEventListener('scroll', updateNavigation, { passive: true });
 addEventListener('resize', updateNavigation);
 updateNavigation();
 
-// Jornada de cor: o header muda de fase conforme a seção sob ele
+// Color journey: the header changes phase with the section under it
 const headerEl = document.querySelector('header');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const themeColors = { dark: '#090909', red: '#7d0f1a', light: '#faf9f5' };
@@ -41,7 +41,7 @@ function updatePhase() {
     if (r.top <= probe && r.bottom > probe) {
       if (section.classList.contains('red')) phase = 'red';
       else if (section.classList.contains('white')) {
-        // no amanhecer, só vira "luz" depois que o degradê clareou
+        // at dawn, it only turns to "light" after the gradient has brightened
         const dawn = (section.id === 'agir' || section.id === 'act') ? parseFloat(getComputedStyle(section).paddingTop) * 0.6 : 0;
         phase = probe - r.top > dawn ? 'light' : 'red';
       }

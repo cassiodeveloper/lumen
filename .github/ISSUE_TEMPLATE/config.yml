@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Falha de segurança / Security flaw
+  - name: Security flaw / Falha de segurança
     url: https://github.com/cassiodeveloper/lumen/security/advisories/new
-    about: Aviso privado, fora da lista pública. / Private report, not on the public list.
-  - name: Resolver problemas / Troubleshooting
+    about: Private report, not on the public list. / Aviso privado, fora da lista pública.
+  - name: Troubleshooting / Resolver problemas
     url: https://projetolumen.org/docs/troubleshooting/
-    about: Os casos mais comuns, passo a passo. / The most common cases, step by step.
+    about: The most common cases, step by step. / Os casos mais comuns, passo a passo.

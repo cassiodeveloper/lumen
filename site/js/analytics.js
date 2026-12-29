@@ -1,4 +1,4 @@
-// Preencha com o ID do fluxo Web da campanha (G-…).
+// Fill in with the campaign's web stream ID (G-…).
 const measurementId = '';
 if (/^G-[A-Z0-9]+$/.test(measurementId) && /^https?:$/.test(location.protocol)) {
   const button = document.getElementById('analytics-choice');
@@ -7,7 +7,7 @@ if (/^G-[A-Z0-9]+$/.test(measurementId) && /^https?:$/.test(location.protocol)) 
   try {
     enabled = localStorage.getItem(preference) === 'yes';
   } catch {
-    // Com armazenamento indisponível, a escolha vale para esta página.
+    // With storage unavailable, the choice applies to this page.
   }
   let loaded = false;
   window.dataLayer = window.dataLayer || [];
@@ -36,7 +36,7 @@ if (/^G-[A-Z0-9]+$/.test(measurementId) && /^https?:$/.test(location.protocol)) 
     enabled = !enabled;
     try {
       localStorage.setItem(preference, enabled ? 'yes' : 'no');
-    } catch { /* A preferência continua válida nesta página. */ }
+    } catch { /* The preference still applies on this page. */ }
     applyChoice();
   });
   applyChoice();
