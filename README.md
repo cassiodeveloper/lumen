@@ -49,7 +49,7 @@ If something is missing, the question comes on the bug page itself. GitHub notif
 
 ## Found a security flaw?
 
-If there is a way to bypass the filter, find out the PIN or get into someone else's LUMEN, **do not open a public bug**. Use the [private report](https://github.com/cassiodeveloper/lumen/security/advisories/new), which only the project maintainers can read.
+If there is a way to bypass the filter, find out the PIN or get into someone else's LUMEN, **do not open a public bug**. Use the [private report](https://github.com/cassiodeveloper/lumen/security/advisories/new), which only the project maintainers can read. GitHub asks for at least one CWE, the code for the type of flaw. Not sure which? Use **CWE-693** if the filter was bypassed, or **CWE-287** if it involves the PIN or access to the panel. We correct it later if needed.
 
 ## What is in this repository
 

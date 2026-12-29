@@ -49,7 +49,7 @@ Se faltar alguma informação, a pergunta chega pela própria página do bug. O 
 
 ## Achou uma falha de segurança?
 
-Se dá para burlar o filtro, descobrir o PIN ou entrar no LUMEN de outra pessoa, **não abra um bug público**. Use o [aviso privado](https://github.com/cassiodeveloper/lumen/security/advisories/new), que só quem mantém o projeto consegue ler.
+Se dá para burlar o filtro, descobrir o PIN ou entrar no LUMEN de outra pessoa, **não abra um bug público**. Use o [aviso privado](https://github.com/cassiodeveloper/lumen/security/advisories/new), que só quem mantém o projeto consegue ler. O GitHub pede ao menos um CWE, o código do tipo de falha. Na dúvida, use **CWE-693** se o filtro foi burlado, ou **CWE-287** se envolve o PIN ou o acesso ao painel. Se precisar, a gente corrige depois.
 
 ## O que tem neste repositório
 
