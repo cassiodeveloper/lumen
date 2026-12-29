@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- seo -->
-<title>Bloquear pornografia no Wi-Fi da casa inteira | LUMEN</title>
-<meta name="description" content="LUMEN é um filtro DNS que bloqueia pornografia em todas as telas da casa: celular, TV, PC e videogame. Firmware grátis, offline e sem mensalidade obrigatória.">
+<title>Efeitos da pornografia e como parar: dados e apoio | LUMEN</title>
+<meta name="description" content="Veja o que as pesquisas dizem sobre os efeitos da pornografia no cérebro e nas relações, e encontre caminhos para parar, buscar apoio e proteger crianças.">
+<meta name="theme-color" content="#090909">
 <link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/">
 <link rel="alternate" hreflang="en" href="https://projetolumen.org/en/">
 <link rel="alternate" hreflang="x-default" href="https://projetolumen.org/">
@@ -13,265 +14,141 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LUMEN">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Bloquear pornografia no Wi-Fi da casa inteira | LUMEN">
-<meta property="og:description" content="LUMEN é um filtro DNS que bloqueia pornografia em todas as telas da casa: celular, TV, PC e videogame. Firmware grátis, offline e sem mensalidade obrigatória.">
+<meta property="og:title" content="Efeitos da pornografia e como parar: dados e apoio | LUMEN">
+<meta property="og:description" content="Veja o que as pesquisas dizem sobre os efeitos da pornografia no cérebro e nas relações, e encontre caminhos para parar, buscar apoio e proteger crianças.">
 <link rel="canonical" href="https://projetolumen.org/">
 <meta property="og:url" content="https://projetolumen.org/">
-<meta property="og:image" content="https://projetolumen.org/assets/og-pt.png">
+<meta property="og:image" content="https://projetolumen.org/assets/og-campaign-pt.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "LUMEN", "description": "LUMEN é um filtro DNS que bloqueia pornografia em todas as telas da casa: celular, TV, PC e videogame. Firmware grátis, offline e sem mensalidade obrigatória.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "url": "https://projetolumen.org/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso entender de redes?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Para montar, você grava o firmware na placa pelo computador e encaixa tudo no case. Depois é ligar dois cabos e ler um QR code. O painel guia o ajuste do roteador passo a passo."}}, {"@type": "Question", "name": "Por que não vem a placa junto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque eletrônica montada precisa de certificação antes de ser vendida. A placa você compra em uma loja. O case chega em breve, junto com o firmware. O kit pronto fica para depois da certificação."}}, {"@type": "Question", "name": "O case serve em outra placa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ele foi desenhado só para a Waveshare ESP32-S3-ETH. A versão com pinos soldados e a versão com módulo PoE não cabem."}}, {"@type": "Question", "name": "Tenho que pagar todo mês?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A placa e o case são compras únicas e o filtro funciona sem plano. O Plano chega depois, como um extra para quem quiser relatórios, accountability e a lista curada."}}, {"@type": "Question", "name": "O firmware é grátis mesmo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Ele ainda não foi publicado. Quando sair, o código será aberto e qualquer pessoa vai poder baixar e gravar na própria placa ESP32-S3 com Ethernet. O link do GitHub entra aqui em breve."}}, {"@type": "Question", "name": "E se a LUMEN sair do ar?", "acceptedAnswer": {"@type": "Answer", "text": "Nada muda na proteção. O filtro roda dentro do aparelho, na sua casa."}}, {"@type": "Question", "name": "Preciso instalar algo na TV ou no videogame?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Eles usam o Wi-Fi da casa, então já passam pelo LUMEN."}}, {"@type": "Question", "name": "Dá para burlar com VPN?", "acceptedAnswer": {"@type": "Answer", "text": "O LUMEN bloqueia VPNs e DNS criptografado, que são os atalhos comuns. Nenhum filtro é impossível de contornar, mas esse caminho fica bem mais difícil."}}, {"@type": "Question", "name": "Protege o celular na rua?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, desde que o perfil de DNS esteja instalado no celular. Sem ele, a proteção vale só no Wi-Fi de casa."}}, {"@type": "Question", "name": "Dá para filtrar só parte de uma rede social?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O DNS vê o endereço da plataforma, não o conteúdo de cada post. Você pode bloquear a plataforma inteira. Veja também como ligar o filtro de cada uma."}}, {"@type": "Question", "name": "E se eu esquecer o PIN?", "acceptedAnswer": {"@type": "Answer", "text": "Use o código de recuperação criado na instalação. Outra saída é segurar um clipe de papel por 10 segundos no furo PIN, na lateral, para criar um novo. O filtro adulto continua ligado o tempo todo."}}, {"@type": "Question", "name": "Dá para liberar um site adulto?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O LUMEN não tem essa opção, nem com o PIN. Ele foi feito para que ninguém precise resistir a um botão de desligar."}}, {"@type": "Question", "name": "Encontrei um bug. Onde aviso?", "acceptedAnswer": {"@type": "Answer", "text": "No GitHub do projeto. Veja o passo a passo para reportar."}}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "LUMEN", "description": "Veja o que as pesquisas dizem sobre os efeitos da pornografia no cérebro e nas relações, e encontre caminhos para parar, buscar apoio e proteger crianças.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "url": "https://projetolumen.org/"}</script>
 <!-- /seo -->
-<meta name="theme-color" content="#0C0D0C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<script type="importmap">
-{"imports":{
-"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-}}
-</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/analytics.js"></script>
 </head>
-<body class="night">
-<a class="skip" href="#como">Pular para o conteúdo</a>
-
-<header class="nav" id="nav">
-  <a class="logo" href="#topo" aria-label="LUMEN, voltar ao início">
-    <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="currentColor"/></svg>
-    LUMEN
-  </a>
-  <nav aria-label="Principal">
-    <a href="#como">Como funciona</a><a href="#instalar">Instalação</a><a href="#recursos">Recursos</a><a href="#specs">Especificações</a><a href="#duvidas">Dúvidas</a><a href="pt/docs/">Docs</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" title="Português" data-set-lang="pt" aria-current="page">PT</a><a href="en/" lang="en" hreflang="en" title="English" data-set-lang="en">EN</a></div>
-  <button class="btn buy" type="button" data-buy="case" data-on="COMPRAR" data-dyn>Em breve</button>
+<body>
+<header><a class="logo" href="#inicio"><i aria-hidden="true"></i>LUMEN</a>
+<nav class="nav" aria-label="Seções da campanha"><a href="#gravidade">Gravidade</a><a href="#efeitos">Efeitos e causas</a><a href="#agir">O que fazer</a><a href="#infancia">Infância</a>
+</nav>
+<div class="tools"><a class="device-link" href="device/">LUMEN DNS</a><nav class="lang" aria-label="Idioma"><a href="./" lang="pt-BR" aria-current="page" data-set-lang="pt">PT</a><a href="en/" lang="en" hreflang="en" data-set-lang="en">EN</a></nav></div>
 </header>
-
-<!-- THE FILM: a single continuous take, from the street to the device -->
-<section class="film" id="topo" aria-label="Da casa sem filtro à casa protegida">
-  <div class="stage" id="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="shade" id="shade"></div>
-
-    <div class="sc s1" data-w="-1 -.5 .55 .95">
-      <h1>A internet entra<br>sem bater.</h1>
-      <p>LUMEN é um aparelho pequeno que bloqueia pornografia em todas as telas da casa. Você monta o seu e pluga no roteador.</p>
-      <div class="row"><a class="btn inv" href="#comprar">MONTE O SEU LUMEN</a><span class="price"><span>Em breve: firmware grátis e case por</span> <span class="n" data-dyn data-price="case">R$ 89</span></span></div>
-    </div>
-
-    <div class="sc s2" data-w="2.2 2.5 3.1 3.4">
-      <h2>Cada tela<br>é uma porta.</h2>
-      <p>TV, notebook, tablet, celular, videogame. Em muitas delas nem dá para instalar um app de controle.</p>
-    </div>
-
-    <div class="sc s3" data-w="3.8 4.05 5.5 5.8">
-      <h2>Plugou.<br>Protegeu.</h2>
-      <ol id="steps">
-        <li><b>Cabo no roteador</b><span>Qualquer porta livre serve.</span></li>
-        <li><b>USB-C na tomada</b><span>A barra de luz acende verde.</span></li>
-        <li><b>Leia o QR code</b><span>Na etiqueta embaixo da base. Crie seu PIN.</span></li>
-      </ol>
-    </div>
-
-    <div class="sc s4" data-w="6.5 6.85 7.6 7.9">
-      <h2>Um aparelho.<br>A casa inteira.</h2>
-      <p>Tudo que usa o Wi-Fi passa a perguntar ao LUMEN antes de abrir um site. Sem instalar nada em cada tela.</p>
-    </div>
-    <div id="tags" aria-hidden="true"></div>
-
-    <div class="sc s5" data-w="8.9 9.2 10.45 10.75">
-      <h2>O filtro mora<br>aqui dentro.</h2>
-      <p>A lista de bloqueio fica na memória do próprio aparelho. Nenhum servidor nosso no meio do caminho.</p>
-    </div>
-    <div id="parts" aria-hidden="true"></div>
-
-    <div class="sc s6" data-w="11.1 11.45 99 100">
-      <h2>Monte o seu LUMEN.</h2>
-      <div class="picks">
-        <article class="pick"><div class="slot" data-slot="board"></div><div><h3>Firmware</h3><p>Em breve, com código aberto. Você grava na placa comprada em uma loja.</p><p class="price">Grátis</p></div><a class="btn line gh" data-gh data-dyn>GitHub em breve</a></article>
-        <article class="pick main"><div class="slot" data-slot="device"></div><div><h3>Case LUMEN <em>placa não inclusa</em></h3><p>Só para a Waveshare ESP32-S3-ETH, sem pinos soldados e sem módulo PoE.</p><p class="price"><span class="n" data-dyn data-price="case">R$ 89</span> <span>uma vez</span></p></div><button class="btn" type="button" data-buy="case" data-on="Comprar o case" data-dyn>Em breve</button></article>
-        <article class="pick"><div class="slot" data-slot="plan"></div><div><h3>Plano</h3><p>Relatórios e lista curada. Opcional.</p><p class="price">Ainda não está à venda</p></div><button class="btn line" type="button" disabled>Em breve</button></article>
-      </div>
-      <div class="soon"><p><b>Kit pronto</b> <span class="em">Em breve</span> <span class="why">Kit montado, depende de certificação.</span></p><button class="btn line" type="button" data-notify data-dyn disabled>Em breve</button></div>
-    </div>
-  </div>
-</section>
-
 <main>
-<section id="como" class="wrap two">
-  <div>
-    <h2>Antes de abrir,<br>a casa pergunta.</h2>
-    <p class="lead">Todo site tem um nome. Para abrir qualquer um, seu aparelho precisa primeiro perguntar o endereço desse nome. Essa pergunta se chama DNS.</p>
-    <p>O LUMEN passa a ser quem responde. Ele confere o nome na lista guardada na própria memória. Se for pornografia, a resposta é não, e a página nem começa a carregar. O resto da internet segue normal.</p>
-  </div>
-  <div class="demo" id="demo">
-    <p class="mono">Experimente. O que alguém da casa tenta abrir?</p>
-    <div class="opts" role="group" aria-label="Exemplos de pedido">
-      <button type="button" aria-pressed="true" data-q="site-adulto.exemplo" data-ok="0" data-a="Bloqueado. O nome está na lista, a página não carrega.">Um site pornô</button>
-      <button type="button" aria-pressed="false" data-q="escola.exemplo" data-ok="1" data-a="Liberado. Não está na lista, abre normalmente.">O site da escola</button>
-      <button type="button" aria-pressed="false" data-q="busca de imagens" data-ok="1" data-a="Liberado com SafeSearch. O buscador responde só com o modo seguro ligado.">Uma busca de imagens</button>
-      <button type="button" aria-pressed="false" data-q="dns-alternativo.exemplo" data-ok="0" data-a="Bloqueado. DNS criptografado e VPNs conhecidas são atalhos para fugir do filtro.">Um DNS para burlar</button>
-    </div>
-    <div class="path" id="path">
-      <div><i class="scr"></i><span>celular</span></div>
-      <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5H100"/></svg>
-      <div><i class="mini"><b></b></i><span>LUMEN</span></div>
-      <svg class="out" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5H100"/></svg>
-      <div><i class="globe"></i><span>internet</span></div>
-    </div>
-    <p class="ans" aria-live="polite"><code id="dq" data-dyn>site-adulto.exemplo</code><span id="da" data-dyn>Bloqueado. O nome está na lista, a página não carrega.</span></p>
-  </div>
+<section class="hero" id="inicio"><div class="iris" aria-hidden="true"></div><span class="label">Campanha pela dignidade humana</span>
+<h1>Quem você vê<br><em>do outro lado</em><br>da tela?</h1>
+<p>A pornografia entra na intimidade de quem assiste, de quem aparece na imagem e de quem se relaciona com eles. Que lugar ela ocupa na sua vida?</p>
+<footer><a class="btn" href="#gravidade">Percorrer os dados</a>
+</footer>
 </section>
-
-<section id="instalar" class="wrap">
-  <h2>Três passos e um ajuste.</h2>
-  <p class="lead">Com o seu LUMEN montado, falta pouco. <a href="#comprar">Ainda não montou? Comece por aqui.</a></p>
-  <ol class="inst">
-    <li><h3>Ligue o cabo</h3><p>Um cabo de rede vai do LUMEN até uma porta livre do roteador. O aparelho fica ali do lado, parado.</p></li>
-    <li><h3>Ligue na energia</h3><p>A alimentação é USB-C, na mesma ponta do cabo de rede. A barra de luz no topo fica verde quando a proteção está ativa.</p></li>
-    <li><h3>Leia o QR code</h3><p>O código fica na etiqueta embaixo da base. O painel abre no celular, você cria o PIN e guarda o código de recuperação em lugar seguro.</p><div class="under" role="img" aria-label="Desenho da base do aparelho com a etiqueta do QR code"><canvas id="qr" width="232" height="232"></canvas></div></li>
-  </ol>
-  <div class="router">
-    <div><h3>E o roteador?</h3><p>Ele precisa saber que agora é o LUMEN quem responde. É um ajuste que você faz uma vez, com um guia na tela.</p><a class="more" href="pt/docs/router/">Ver o passo a passo do roteador</a></div>
-    <dl>
-      <div><dt>No painel</dt><dd>A tela Instalação mostra o que mudar, um passo de cada vez.</dd></div>
-      <div><dt>Nos Docs</dt><dd>Um guia para ler com calma antes de começar.</dd></div>
-    </dl>
-  </div>
+<section class="scene" id="gravidade"><span class="label">Gravidade / Alcance</span><div class="reveal"><div class="num">13,8 milhões.</div>
+<h2>Em um mês.</h2></div>
+<p>Em maio de 2024, 29% dos adultos que usavam a internet no Reino Unido acessaram algum serviço de conteúdo pornográfico. São pessoas, contadas uma vez cada, mesmo quando voltaram ao site.</p><a class="source" href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/online-research/online-nation/2024/online-nation-2024-report.pdf#page=6">Ofcom · Online Nation 2024</a>
 </section>
-
-<section id="recursos" class="dark">
-  <div class="wrap two">
-    <div class="stick">
-      <h2>Difícil de contornar.<br>Fácil de cuidar.</h2>
-      <p class="lead">Pornografia fica bloqueada sempre, sem botão para liberar. O que você ajusta fica no painel local, em <code>lumen.local</code>. Ele abre no navegador, dentro da sua rede, sem conta e sem nuvem.</p>
-      <div class="panel" role="img" aria-label="Exemplo do painel local do LUMEN, com três proteções fixas e o bloqueio de plataforma, que é opcional">
-        <div class="bar"><span>lumen.local</span><span>exemplo</span></div>
-        <p>Protegendo</p>
-        <ul><li>Conteúdo adulto<span>sempre bloqueado</span></li><li>VPN e DoH<span>sempre bloqueados</span></li><li>SafeSearch<span>sempre ligado</span></li><li>Bloquear uma plataforma inteira<i class="off"></i></li></ul>
-      </div>
-    </div>
-    <dl class="feat">
-      <div><dt>Tolerância zero</dt><dd>Nada no painel desliga o filtro adulto, o bloqueio de atalhos ou o SafeSearch. Nem com o PIN.</dd></div>
-      <div><dt>Barra os atalhos</dt><dd>DNS criptografado (DoH) e VPNs usados para fugir do filtro também são bloqueados.</dd></div>
-      <div><dt>SafeSearch forçado</dt><dd>As buscas ficam no modo seguro em qualquer aparelho, mesmo que alguém desligue a opção.</dd></div>
-      <div><dt>PIN e código de recuperação</dt><dd>O PIN protege os ajustes da casa, como bloquear uma plataforma. Esqueceu? O código criado na instalação resolve.</dd></div>
-      <div><dt>Plataforma inteira fora</dt><dd>Uma rede social virou problema? Você bloqueia ela toda, em todos os aparelhos.</dd></div>
-      <div><dt>Também no 4G</dt><dd>Um perfil de DNS no celular leva a proteção para fora de casa. Em breve: parear os aparelhos da família com o LUMEN por QR code, sem nuvem.</dd></div>
-      <div><dt>Atualização pelo painel</dt><dd>As versões novas chegam pela rede. Você clica e o LUMEN atualiza.</dd></div>
-      <div><dt>Funciona sem a gente</dt><dd>O filtro roda 100% offline. Se nossos servidores saírem do ar, sua casa continua protegida.</dd></div>
-    </dl>
-  </div>
+<section class="scene"><span class="label">Gravidade / Tempo</span><div class="reveal"><div class="num">1h33</div>
+<h2>por mês.</h2></div>
+<p>No primeiro semestre de 2024, esse foi o tempo médio mensal que os visitantes adultos no Reino Unido passaram nesses serviços. Na sua vida, que espaço você quer dar a esse hábito?</p><a class="source" href="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/online-research/online-nation/2024/online-nation-2024-report.pdf#page=6">Ofcom · Tempo médio entre visitantes adultos</a>
 </section>
-
-<section id="limites" class="wrap">
-  <h2>O que ele não faz.</h2>
-  <div class="limits">
-    <div><h3>Não filtra dentro de uma plataforma</h3><p>O DNS enxerga o endereço, não cada post ou vídeo. Se uma rede social mistura tudo, o caminho honesto é bloquear a rede inteira. O LUMEN faz isso.</p><a class="more" href="pt/extra/">Ligar também o filtro do X, Instagram, Steam e outras</a></div>
-    <div><h3>Não cobre o 4G sozinho</h3><p>Fora do Wi-Fi de casa, o celular só fica protegido com o perfil de DNS instalado. Sem o perfil, os dados móveis passam por fora.</p><a class="more" href="pt/docs/iphone/">Proteger o iPhone</a> <a class="more" href="pt/docs/android/">Proteger o Android</a></div>
-  </div>
+<section id="efeitos" class="scene red"><span class="label">Efeitos e causas / Intimidade</span>
+<h2 class="reveal">E quando a tela se apaga?</h2>
+<p>Talvez você já tenha se perguntado se está comparando alguém que ama com uma imagem. Uma revisão de pesquisas encontrou uma associação entre o consumo de pornografia e menor satisfação nos relacionamentos. Na análise por sexo, a associação foi estatisticamente significativa apenas entre os homens.</p><a class="source" href="https://doi.org/10.1111/hcre.12108">Wright e colaboradores · Human Communication Research, 2017</a>
 </section>
-
-<section id="specs" class="wrap two">
-  <div><h2>Especificações</h2><p class="lead">Valem para o LUMEN montado: placa, firmware e case.</p></div>
-  <table>
-    <tr><th scope="row">Placa compatível</th><td>Waveshare ESP32-S3-ETH, sem pinos soldados e sem módulo PoE. Comprada à parte</td></tr>
-    <tr><th scope="row">Processador</th><td>ESP32-S3 (N16R8)</td></tr>
-    <tr><th scope="row">Memória</th><td>16 MB flash e 8 MB PSRAM</td></tr>
-    <tr><th scope="row">Rede</th><td>Ethernet 10/100, controlador W5500</td></tr>
-    <tr><th scope="row">Energia</th><td>USB-C</td></tr>
-    <tr><th scope="row">Luz de status</th><td>LED RGB, visto pela barra translúcida no topo</td></tr>
-    <tr><th scope="row">Botões</th><td>PIN e RESET, em furos laterais para clipe de papel</td></tr>
-    <tr><th scope="row">Case</th><td>Impresso em 3D, em 3 peças de encaixe, sem parafuso nem cola. Corpo branco fosco, barra translúcida e base grafite</td></tr>
-    <tr><th scope="row">Etiqueta</th><td>QR code de instalação, embaixo da base</td></tr>
-    <tr><th scope="row">Painel</th><td>Web local, em lumen.local</td></tr>
-    <tr><th scope="row">Atualizações</th><td>Pela rede, no painel</td></tr>
-    <tr><th scope="row">Dimensões</th><td>84 x 44 x 25 mm</td></tr>
-  </table>
+<section class="scene red" id="cerebro"><span class="label">Efeitos e causas / Cérebro</span>
+<h2 class="reveal">O cérebro aprende o que repete.</h2>
+<p>O sistema de recompensa existe para nos levar ao que importa: comida, vínculo, conquista. Estímulos intensos, fáceis e sem fim também treinam esse sistema. Três achados ajudam a entender o caminho.</p>
+<div class="cards">
+<article class="card"><span class="card-n">01</span><h3>Recompensa</h3><p>Em 64 homens adultos, mais horas semanais de pornografia se associaram a menor volume no núcleo caudado, parte do sistema de recompensa, e a uma conexão mais fraca entre ele e o córtex pré-frontal. O estudo mostra associação, não causa, e os autores dizem isso.</p><a class="source" href="https://pubmed.ncbi.nlm.nih.gov/24871202/">Kühn e Gallinat · JAMA Psychiatry, 2014</a></article>
+<article class="card"><span class="card-n">02</span><h3>Escalada</h3><p>Num estudo com 434 homens que consumiam conteúdo sexual online, quase metade relatou buscar conteúdos que antes não despertavam interesse ou causavam aversão.</p><a class="source" href="https://doi.org/10.1016/j.chb.2015.11.046">Wéry e Billieux · Computers in Human Behavior, 2016</a></article>
+<article class="card"><span class="card-n">03</span><h3>Compulsão</h3><p>A Organização Mundial da Saúde reconhece o transtorno do comportamento sexual compulsivo. Numa amostra nacional dos Estados Unidos com 2.325 adultos, 10,3% dos homens e 7% das mulheres relataram sofrimento ou prejuízo clinicamente relevante ligado ao comportamento sexual.</p><span class="source"><a href="https://icd.who.int/browse/2024-01/mms/en#1630268048">OMS · CID-11, 6C72</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6324590/">Dickenson e colaboradores · JAMA Network Open, 2018</a></span></article>
+</div>
+<p class="coda">Se o resto do dia parece sem cor, vale perguntar: o que está ocupando esse lugar?</p>
 </section>
-
-<section id="comprar" class="wrap">
-  <h2>Como montar o seu.</h2>
-  <p class="lead">A placa vem da loja. O firmware grátis e o case chegam em breve. Sem mensalidade obrigatória.</p>
-  <ol class="inst build">
-    <li><h3>Compre a placa</h3><p>É a Waveshare ESP32-S3-ETH, vendida em lojas de eletrônica. Escolha a versão sem pinos soldados e sem módulo PoE. <b>Dica: espere o firmware sair para comprar.</b></p><a class="btn line" href="https://www.waveshare.com/esp32-s3-eth.htm" target="_blank" rel="noopener">Ver a placa na Waveshare</a></li>
-    <li><h3>Grave o firmware</h3><p>Em breve, grátis e de código aberto. Você grava na placa pelo computador, com um cabo USB-C. <a href="pt/docs/flash/">Veja como gravar.</a></p><a class="btn line gh" data-gh data-dyn>GitHub em breve</a></li>
-    <li><h3>Encaixe no Case LUMEN</h3><p>São três peças que fecham por clique, com a etiqueta do QR code embaixo da base. Sem parafuso nem cola.</p><button class="btn" type="button" data-buy="case" data-on="Comprar o case" data-dyn>Em breve</button></li>
-  </ol>
-  <p class="fit"><b>Confira antes de comprar o case.</b> Ele serve só na Waveshare ESP32-S3-ETH, sem pinos soldados e sem módulo PoE. A placa não vem junto.</p>
-  <div class="cmp-w"><table class="cmp">
-    <thead><tr><td></td><th scope="col">Firmware <em>Em breve</em></th><th scope="col">Case LUMEN</th><th scope="col">Plano <em>Em breve</em></th><th scope="col">Kit pronto <em>Em breve</em></th></tr></thead>
-    <tbody>
-    <tr><th scope="row">Para quem</th><td>Vai montar o próprio LUMEN</td><td>Quer a caixa certa para a placa</td><td>Quer acompanhar de perto</td><td>Quer tirar da caixa e ligar</td></tr>
-    <tr><th scope="row">O que vem</th><td>O código aberto e o firmware para gravar</td><td>3 peças impressas em 3D e a etiqueta do QR code. Sem eletrônica</td><td>Relatórios, accountability e lista curada</td><td>O aparelho montado, com o firmware</td></tr>
-    <tr><th scope="row">Precisa de outro item?</th><td>Da placa</td><td>Da placa, comprada em uma loja, e do firmware grátis</td><td>De um LUMEN funcionando</td><td>Não</td></tr>
-    <tr><th scope="row">Pagamento</th><td>Grátis, para sempre</td><td><span class="n" data-dyn data-price="case">R$ 89</span>, uma vez</td><td>Ainda não está à venda</td><td>Ainda não está à venda. Depende de certificação</td></tr>
-    <tr class="act"><td></td><td><a class="btn line gh" data-gh data-dyn>GitHub em breve</a></td><td><button class="btn" type="button" data-buy="case" data-on="Comprar o case" data-dyn>Em breve</button></td><td><button class="btn line" type="button" disabled>Em breve</button></td><td><button class="btn line" type="button" data-notify data-dyn disabled>Em breve</button></td></tr>
-    </tbody>
-  </table></div>
-  <p class="fine">O case, o plano e o kit ainda não estão à venda.</p>
+<section class="scene red deep"><span class="label">Efeitos e causas / História e responsabilidade</span>
+<h2 class="reveal">Quem ajudou a moldar esse debate?</h2>
+<p>Em <cite>Pornografia e Pornopatia</cite>, o Pe. Miguel Ángel Fuentes questiona como ideias sobre liberdade sexual ganharam autoridade. Duas histórias ajudam a examinar essa pergunta.</p><div class="action">
+<details>
+<summary>Alfred Kinsey e a Fundação Rockefeller</summary>
+<p>Em 1941, a equipe de Kinsey passou a pesquisar sob os auspícios de um comitê do National Research Council apoiado pela Fundação Rockefeller. Os relatórios sobre comportamento sexual saíram em 1948 e 1953. A documentação identifica o apoio à pesquisa.</p><a href="https://www.nationalacademies.org/cdn/materials/9fb91519-c71a-4d10-a383-1b7c497dd285">Consultar o registro das National Academies</a>
+</details>
+<details>
+<summary>Playboy, Penthouse e Hustler</summary>
+<p>Judith Reisman investigou como três revistas retrataram crianças em contextos sexuais ou violentos. A análise reuniu 683 edições. O levantamento começou com a primeira edição de Playboy, em 1953, e terminou em 1984.</p><a href="https://www.ojp.gov/pdffiles1/Digitization/109944NCJRS.pdf">Ler o resumo arquivado pelo Office of Justice Programs</a>
+</details></div>
 </section>
-
-<section id="duvidas" class="wrap two">
-  <h2>Dúvidas</h2>
-  <div class="faq">
-    <details><summary>Preciso entender de redes?</summary><p>Não. Para montar, você grava o firmware na placa pelo computador e encaixa tudo no case. Depois é ligar dois cabos e ler um QR code. O painel guia o ajuste do roteador passo a passo.</p></details>
-    <details><summary>Por que não vem a placa junto?</summary><p>Porque eletrônica montada precisa de certificação antes de ser vendida. A placa você compra em uma loja. O case chega em breve, junto com o firmware. O kit pronto fica para depois da certificação.</p></details>
-    <details><summary>O case serve em outra placa?</summary><p>Não. Ele foi desenhado só para a Waveshare ESP32-S3-ETH. A versão com pinos soldados e a versão com módulo PoE não cabem.</p></details>
-    <details><summary>Tenho que pagar todo mês?</summary><p>Não. A placa e o case são compras únicas e o filtro funciona sem plano. O Plano chega depois, como um extra para quem quiser relatórios, accountability e a lista curada.</p></details>
-    <details><summary>O firmware é grátis mesmo?</summary><p>Sim. Ele ainda não foi publicado. Quando sair, o código será aberto e qualquer pessoa vai poder baixar e gravar na própria placa ESP32-S3 com Ethernet. O link do GitHub entra aqui em breve.</p></details>
-    <details><summary>E se a LUMEN sair do ar?</summary><p>Nada muda na proteção. O filtro roda dentro do aparelho, na sua casa.</p></details>
-    <details><summary>Preciso instalar algo na TV ou no videogame?</summary><p>Não. Eles usam o Wi-Fi da casa, então já passam pelo LUMEN.</p></details>
-    <details><summary>Dá para burlar com VPN?</summary><p>O LUMEN bloqueia VPNs e DNS criptografado, que são os atalhos comuns. Nenhum filtro é impossível de contornar, mas esse caminho fica bem mais difícil.</p></details>
-    <details><summary>Protege o celular na rua?</summary><p>Sim, desde que o perfil de DNS esteja instalado no celular. Sem ele, a proteção vale só no Wi-Fi de casa.</p></details>
-    <details><summary>Dá para filtrar só parte de uma rede social?</summary><p>Não. O DNS vê o endereço da plataforma, não o conteúdo de cada post. Você pode bloquear a plataforma inteira. <a href="pt/extra/">Veja também como ligar o filtro de cada uma.</a></p></details>
-    <details><summary>E se eu esquecer o PIN?</summary><p>Use o código de recuperação criado na instalação. Outra saída é segurar um clipe de papel por 10 segundos no furo PIN, na lateral, para criar um novo. O filtro adulto continua ligado o tempo todo.</p></details>
-    <details><summary>Dá para liberar um site adulto?</summary><p>Não. O LUMEN não tem essa opção, nem com o PIN. Ele foi feito para que ninguém precise resistir a um botão de desligar.</p></details>
-    <details><summary>Encontrei um bug. Onde aviso?</summary><p>No GitHub do projeto. <a href="https://github.com/cassiodeveloper/lumen/blob/main/README.pt-BR.md" data-bug>Veja o passo a passo para reportar.</a></p></details>
-  </div>
+<section class="scene white" id="agir"><span class="label">O que fazer / Da escuridão à luz</span>
+<h2 class="reveal">Você pode abrir a conversa hoje.</h2>
+<p>Escolha por onde começar.</p><div class="action">
+<details open>
+<summary>Quero parar de consumir</summary>
+<p>Escolha uma situação concreta em que você costuma acessar esse conteúdo. Decida hoje o que vai mudar nessa situação e com quem pode conversar. Se as tentativas se repetem e o consumo interfere na sua vida, procure apoio profissional. Se a fé faz parte da sua caminhada, você também pode buscar acompanhamento espiritual.</p><a href="#recomecar">Ver caminhos para recomeçar</a>
+</details>
+<details>
+<summary>Quero filtrar minhas redes e jogos</summary>
+<p>X, Instagram, Discord, Steam e outras plataformas têm filtros próprios, quase sempre escondidos no menu. Reunimos o passo a passo de cada uma e o que cada filtro deixa passar.</p><a href="pt/extra/">Abrir a proteção extra</a>
+</details>
+<details>
+<summary>Isso afeta meu relacionamento</summary>
+<p>Escolha uma ocasião tranquila. Comece por uma experiência sua: “Quando isso acontece, eu me sinto distante de você.” Pergunte como a outra pessoa vive essa situação e conversem sobre os limites que cada um precisa para se sentir respeitado.</p>
+</details>
+<details>
+<summary>Quero ajudar alguém</summary>
+<p>Reserve um momento em particular. Pergunte “Como posso te ajudar esta semana?” e ouça antes de propor soluções. Combine um próximo contato que a pessoa queira receber.</p>
+</details>
+<details>
+<summary>Quero agir na minha comunidade</summary>
+<p>Organize uma conversa na paróquia, na universidade ou em outro grupo de confiança. Apresente uma pesquisa, reserve espaço para perguntas anônimas e combine com os participantes onde buscar apoio em particular.</p>
+</details></div>
 </section>
-
-<section class="end">
-  <div class="dev2d" aria-hidden="true"><b>LUMEN</b></div>
-  <h2>A porta continua aberta.<br>Agora alguém cuida dela.</h2>
-  <a class="btn" href="#comprar">MONTE O SEU LUMEN</a>
+<section class="scene white" id="recomecar"><span class="label">O que fazer / Recomeçar</span>
+<h2 class="reveal">Ninguém sai sozinho. E ninguém sai de uma vez.</h2>
+<p>Recomeçar costuma envolver o corpo, a mente e os vínculos ao mesmo tempo. Escolha um passo em cada um.</p>
+<div class="cards">
+<article class="card"><span class="card-n">Corpo</span><h3>Rotina que segura</h3><p>Durma e acorde em horários parecidos. Mexa o corpo todos os dias. À noite, deixe o celular fora do quarto. Se ajudar, instale um filtro e peça a alguém de confiança para guardar a senha.</p><a class="source" href="device/">Um filtro para a rede da casa: LUMEN DNS</a></article>
+<article class="card"><span class="card-n">Mente</span><h3>O que vem antes</h3><p>Antes de procurar, pergunte: “O que eu estava tentando não sentir?” Solidão, cansaço e tédio costumam chegar primeiro. E lembre: uma queda é algo que você fez, não quem você é.</p><a class="source" href="https://www.youtube.com/watch?v=RiLHBM2DPt0">Pergunta do terapeuta Guilherme Eduardo · Conversa Paralela</a></article>
+<article class="card"><span class="card-n">Na hora</span><h3>Volte para o agora</h3><p>Levante e mude de cômodo. Lave o rosto com água fria. Faça o 5-4-3-2-1: nomeie 5 coisas que você vê, 4 que ouve, 3 que toca, 2 cheiros e 1 gosto. A vontade sobe, chega ao pico e baixa.</p></article>
+<article class="card"><span class="card-n">Vínculos</span><h3>Peça ajuda</h3><p>Conte para alguém. Terapia funciona: num ensaio com 28 homens, a terapia de aceitação e compromisso reduziu o consumo em 92% ao fim do tratamento e em 86% três meses depois. Se a fé faz parte da sua vida, procure acompanhamento espiritual e a confissão.</p><a class="source" href="https://pubmed.ncbi.nlm.nih.gov/27157029">Crosby e Twohig · Behavior Therapy, 2016 (amostra pequena)</a></article>
+</div>
+<p class="coda">“O amor não é o prêmio de uma pessoa ser boa. Ele é a premissa.”<small>Dr. Jorge Rodrigues e Guilherme Eduardo, no Conversa Paralela</small></p>
+<p class="help">Se você estiver em sofrimento intenso ou pensando em se machucar, ligue 188 (CVV). É gratuito e funciona 24 horas.</p>
+</section>
+<section class="scene white" id="infancia"><span class="label">Proteção de crianças e adolescentes</span>
+<h2 class="reveal">Antes do primeiro clique.</h2>
+<p>A criança chega cedo à tela. Os números variam de país para país, mas apontam na mesma direção.</p>
+<ul class="facts">
+<li><b>28%</b><span>das crianças e adolescentes brasileiros entrevistados em 2025 acessaram a internet pela primeira vez até os 6 anos. Entre os usuários de 9 a 17 anos, 8% relataram contato com imagens ou vídeos sexuais online.</span><a class="source" href="https://www.cetic.br/media/docs/publicacoes/2/pt-br/20260317181001/tic_kids_online_2025_resumo_executivo.pdf.pdf">Cetic.br · TIC Kids Online Brasil 2025</a></li>
+<li><b>13 anos</b><span>foi a idade média do primeiro contato com pornografia numa pesquisa com 1.000 jovens de 16 a 21 anos. 10% já tinham visto até os 9 anos.</span><a class="source" href="https://www.childrenscommissioner.gov.uk/resource/a-lot-of-it-is-actually-just-abuse-young-people-and-pornography">Children's Commissioner for England, 2023</a></li>
+<li><b>58%</b><span>dos adolescentes de 13 a 17 anos nos Estados Unidos relataram ao menos uma exposição acidental. 15% viram pela primeira vez aos 10 anos ou antes.</span><a class="source" href="https://about.commonsensemedia.org/research/reports/teens-and-pornography">Common Sense Media · Teens and Pornography, 2022</a></li>
+</ul><div class="action">
+<details open>
+<summary>Quero proteger meus filhos</summary>
+<p>Escolha um momento tranquilo e diga com suas palavras: “Se aparecer algo sobre sexo na tela e você ficar confuso, pode fechar e vir me contar. Obrigado por confiar em mim.” Se isso já aconteceu, comece ouvindo. Depois, revisem juntos as configurações dos aparelhos e os <a href="pt/extra/">filtros de cada plataforma</a>. E antes de emprestar o seu celular, ative o modo infantil ou o filtro de conteúdo.</p><a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/talking-to-your-child-about-online-pornography-exposure/">Orientação para famílias · American Academy of Pediatrics</a>
+</details>
+<details>
+<summary>Sou adolescente e vi algo que me incomodou</summary>
+<p>Você pode fechar a página e falar com alguém em quem confia. Se for difícil começar, experimente: “Vi uma coisa na internet que me deixou desconfortável. Você pode me ouvir?” Se alguém estiver te pressionando a ver ou enviar imagens, conte isso também. Você pode pedir ajuda sem mostrar a imagem.</p>
+</details>
+<details>
+<summary>Como acolher na escola ou na paróquia?</summary>
+<p>Converse em particular, escute com calma e evite pedir que a criança repita a história para várias pessoas. Procure a pessoa responsável pela proteção infantil na instituição para combinar os próximos passos.</p>
+</details></div>
+<aside class="bridge" aria-labelledby="bridge-title"><span class="label">Antes do primeiro clique, na sua rede</span>
+<h3 id="bridge-title">A conversa vem primeiro. A rede pode ajudar.</h3>
+<p>O LUMEN DNS é um pequeno aparelho que você liga ao roteador para filtrar pornografia em todos os dispositivos conectados à rede da casa. Compra única, funciona offline.</p><a class="btn btn-solid" href="device/">Conhecer o LUMEN DNS</a>
+</aside>
+</section>
+<section class="scene white" id="aprofundar"><span class="label">Para ouvir e se aprofundar</span>
+<h2 class="reveal">Quer ir mais fundo?</h2>
+<p>Leituras e conversas para continuar, sozinho ou em grupo.</p>
+<ul class="resources">
+<li><a href="https://www.youtube.com/watch?v=RiLHBM2DPt0">Conversa Paralela · episódio sobre pornografia</a><span>Podcast da Brasil Paralelo com Dr. Jorge Rodrigues, médico de saúde mental e terapeuta de casais, e Guilherme Eduardo, terapeuta e sexólogo. Fala de cérebro, relacionamentos e caminhos de recuperação. Alguns números citados no episódio não têm fonte publicada; os dados deste site seguem as referências de cada seção.</span></li>
+<li><cite>Pornografia e Pornopatia</cite><span>Livro do Pe. Miguel Ángel Fuentes que questiona como ideias sobre liberdade sexual ganharam autoridade.</span></li>
+<li><a href="https://www.cetic.br/media/docs/publicacoes/2/pt-br/20260317181001/tic_kids_online_2025_resumo_executivo.pdf.pdf">TIC Kids Online Brasil</a><span>Pesquisa anual sobre como crianças e adolescentes brasileiros usam a internet.</span></li>
+<li><a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/talking-to-your-child-about-online-pornography-exposure/">American Academy of Pediatrics</a><span>Orientação para conversar com os filhos sobre exposição à pornografia (em inglês).</span></li>
+<li><a href="https://www.childrenscommissioner.gov.uk/resource/a-lot-of-it-is-actually-just-abuse-young-people-and-pornography">Children's Commissioner for England</a><span>Relatórios que trazem a voz de jovens sobre pornografia (em inglês).</span></li>
+</ul>
 </section>
 </main>
-<footer class="wrap"><span>LUMEN</span><nav aria-label="Mais do LUMEN"><a href="pt/docs/">Documentação</a><a href="pt/extra/">Proteção extra nas plataformas</a><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.pt-BR.md" data-bug>Encontrou um bug? Reporte aqui</a><a href="pt/">Campanha pela dignidade humana</a></nav></footer>
-
-<!-- Shown only while the product has no payment link (assets/ui.js) -->
-<dialog id="cart" aria-labelledby="cart-t">
-  <div class="cart">
-    <header><h2 id="cart-t">Seu pedido</h2><button class="x" type="button" data-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.8"/></svg></button></header>
-    <div class="body">
-      <div class="item" data-item="case"><span><b>Case LUMEN</b><small>3 peças impressas em 3D e etiqueta do QR code</small></span><em><span class="n" data-dyn data-price="case">R$ 89</span></em></div>
-      <div class="fit" data-item="case"><b>A placa não vem junto.</b> O case serve só na Waveshare ESP32-S3-ETH, sem pinos soldados e sem módulo PoE. Compre a placa em uma loja.</div>
-    </div>
-    <footer><p class="note hot">O pagamento ainda não está conectado e nada será cobrado.</p></footer>
-  </div>
-</dialog>
-
-<dialog id="fila" class="fila" aria-labelledby="fila-t">
-  <button class="x" type="button" data-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <h2 id="fila-t"><span data-fila="kit">Entre na fila do kit.</span><span data-fila="case" hidden>Entre na fila do case.</span></h2>
-  <form id="filaf">
-    <input type="hidden" name="produto" value="kit">
-    <p data-fila="kit">O kit pronto ainda depende de certificação. Deixe seu email e você recebe um aviso quando ele estiver à venda.</p>
-    <p data-fila="case" hidden>O case chega em breve, junto com o firmware. Deixe seu email e você recebe um aviso quando ele estiver à venda.</p>
-    <label class="mail"><b>Seu email</b><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
-    <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-    <label class="ok"><input type="checkbox" name="consent" value="sim" required><span data-fila="kit">Aceito receber um email quando o kit estiver disponível. Posso pedir para sair a qualquer momento.</span><span data-fila="case" hidden>Aceito receber um email quando o case estiver disponível. Posso pedir para sair a qualquer momento.</span></label>
-    <button class="btn" type="submit">Enviar</button>
-  </form>
-  <p class="note hot" id="filan" role="status" data-dyn></p>
-</dialog>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/ui.js"></script>
-<script src="assets/film.js"></script>
+<footer class="end"><b>LUMEN</b><a href="device/">LUMEN DNS</a><button type="button" id="analytics-choice" aria-pressed="false" data-on="Desativar estatísticas de visita" data-off="Permitir estatísticas de visita (Google Analytics)" hidden>Permitir estatísticas de visita (Google Analytics)</button><a href="pt/docs/">Documentação</a><a href="pt/extra/">Proteção extra</a><a href="#inicio">Voltar ao início</a>
+</footer>
 </body>
 </html>

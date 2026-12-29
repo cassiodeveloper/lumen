@@ -1,5 +1,5 @@
 /* Languages. Portuguese lives in the HTML; this is the English version, text by text.
-   Changed a sentence in Portuguese? Change the matching key here and generate /en/ again (site.py). */
+   Changed a sentence in Portuguese? Change the matching key here and generate /en/device/ again (site.py). */
 (() => {
   const EN = {
      'Docs': 'Docs',
@@ -174,6 +174,6 @@
     while (w.nextNode()) { const n = w.currentNode; put(n, '__pt', () => n.data, v => { if (n.data !== v) n.data = v; }); }
     root.querySelectorAll('[aria-label],meta[name=description]').forEach(e => { const a = e.matches('meta') ? 'content' : 'aria-label'; put(e, '__pt', () => e.getAttribute(a), v => e.setAttribute(a, v)); });
   };
-  // Each language has its own page: / in Portuguese, /en/ in English. This only translates what JavaScript draws on screen (film.js calls apply).
+  // Each language has its own page: /device/ in Portuguese, /en/device/ in English. This only translates what JavaScript draws on screen (film.js calls apply).
   API.lang = document.documentElement.lang.startsWith('en') ? 'en' : 'pt';
 })();

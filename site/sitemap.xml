@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://projetolumen.org/device/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/device/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/en/device/"/></url>
+<url><loc>https://projetolumen.org/en/device/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/device/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/en/device/"/></url>
 <url><loc>https://projetolumen.org/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/en/"/></url>
 <url><loc>https://projetolumen.org/en/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/en/"/></url>
-<url><loc>https://projetolumen.org/pt/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/en/campaign/"/></url>
-<url><loc>https://projetolumen.org/en/campaign/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/en/campaign/"/></url>
 <url><loc>https://projetolumen.org/pt/extra/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/extra/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/extra/"/></url>
 <url><loc>https://projetolumen.org/extra/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/extra/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/extra/"/></url>
 <url><loc>https://projetolumen.org/pt/docs/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/"/><xhtml:link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/"/></url>

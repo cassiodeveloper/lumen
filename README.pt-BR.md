@@ -1,6 +1,6 @@
 # LUMEN
 
-Filtro de DNS que bloqueia pornografia na casa inteira. Site: [projetolumen.org](https://projetolumen.org) · Documentação: [projetolumen.org/pt/docs](https://projetolumen.org/pt/docs/)
+Filtro de DNS que bloqueia pornografia na casa inteira. Site: [projetolumen.org/device](https://projetolumen.org/device/) · Documentação: [projetolumen.org/pt/docs](https://projetolumen.org/pt/docs/)
 
 *[Read this in English](README.md)*
 
