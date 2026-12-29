@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to flash the ESP32-S3-ETH firmware | LUMEN</title><meta name="description" content="Turn a Waveshare ESP32-S3-ETH board into a porn filter for the whole home. Flash the firmware from the browser, no soldering and nothing to install."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="How to flash the ESP32-S3-ETH firmware | LUMEN"><meta property="og:description" content="Turn a Waveshare ESP32-S3-ETH board into a porn filter for the whole home. Flash the firmware from the browser, no soldering and nothing to install."><link rel="canonical" href="https://projetolumen.org/docs/flash/"><meta property="og:url" content="https://projetolumen.org/docs/flash/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Flash the firmware", "description": "Turn a Waveshare ESP32-S3-ETH board into a porn filter for the whole home. Flash the firmware from the browser, no soldering and nothing to install.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/flash/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Flash the firmware", "item": "https://projetolumen.org/docs/flash/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/flash/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/flash/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/flash/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/flash/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/flash/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/">Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/" aria-current=page>Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/">How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/">HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/">Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/">Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Build your own</p><h1>Flash the firmware</h1><p class="lead">Turn a Waveshare ESP32-S3-ETH board into a LUMEN. No soldering and no software to install.</p><h2 id="buy">What to buy</h2>
+<ul>
+<li><strong>Waveshare ESP32-S3-ETH</strong>, the plain version, with 16 MB of flash and 8 MB of PSRAM. Choose the one <strong>without</strong> soldered pins and <strong>without</strong> the PoE module if you want to use the <a href="../../docs/case/">case</a>.</li>
+<li>A USB-C <strong>data</strong> cable. Many cables only charge.</li>
+<li>A network cable.</li>
+<li>An ordinary USB charger.</li>
+</ul>
+<p>You don't need a soldering iron or any electronics experience.</p>
+<h2 id="flash">Flash it</h2>
+<div class="admonition note">
+<p class="admonition-title">Downloads</p>
+<p>The firmware and case files aren't public yet. When they're out, the link will be here.</p>
+</div>
+<ol>
+<li>Download the file ending in <code>-esp32s3-eth-full.bin</code>.</li>
+<li>Connect the board to your computer over USB-C.</li>
+<li>In Chrome or Edge, open <a href="https://espressif.github.io/esptool-js/">espressif.github.io/esptool-js</a>.</li>
+<li>Click <strong>Connect</strong> and choose the board's port.</li>
+<li>In <strong>Flash Address</strong>, type <code>0x0</code>.</li>
+<li>Choose the file and click <strong>Program</strong>.</li>
+<li>When it finishes, unplug the USB cable, count to 3 and plug it back in.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">The full file erases everything</p>
+<p>It's for new boards. On a LUMEN that's already set up, use <code>-app-ota.bin</code> at <code>0x20000</code>, as explained in <a href="../../docs/updates/#usb">Update</a>.</p>
+</div>
+<h2 id="no-port">The port doesn't show up</h2>
+<ol>
+<li>Change the USB cable. It's the most common cause.</li>
+<li>Hold <strong>BOOT</strong>, press and release <strong>RESET</strong>, release <strong>BOOT</strong>. The board enters flashing mode.</li>
+<li>Click <strong>Connect</strong> again.</li>
+</ol>
+<h2 id="next">After flashing</h2>
+<ol>
+<li>Connect the network cable to the router and wait for the green light. The first list download takes a few minutes.</li>
+<li>Follow the <a href="../../docs/quick-start/#panel">Quick start</a>.</li>
+</ol>
+<p>Cold and dark? It's still in flashing mode. Unplug USB and plug it back in.</p><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/privacy/"><small>Previous</small>Privacy</a><a class="next" href="../../docs/case/"><small>Next</small>Print the case</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#buy">What to buy</a></li><li><a href="#flash">Flash it</a></li><li><a href="#no-port">The port doesn&#x27;t show up</a></li><li><a href="#next">After flashing</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

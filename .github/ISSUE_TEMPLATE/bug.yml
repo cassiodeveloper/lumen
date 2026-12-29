@@ -1,0 +1,60 @@
+name: "Encontrei um bug"
+description: "Algo no LUMEN, no app ou no site não funciona como deveria"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Este texto fica público.** Não coloque PIN, código de recuperação, QR, nomes de sites bloqueados nem o nome do seu Wi-Fi. O passo a passo está no [README](https://github.com/cassiodeveloper/lumen#readme)."
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Onde aconteceu?"
+      options: ["LUMEN (aparelho ou painel)", "App do Windows", "iPhone", "Android", "Site ou documentação", "Outro"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Versão"
+      description: "No painel, em Aparelho. Se for no site, escreva \"site\"."
+    validations:
+      required: true
+  - type: dropdown
+    id: light
+    attributes:
+      label: "Cor da luz do LUMEN"
+      options: ["Verde", "Âmbar", "Vermelha", "Apagada", "Outra", "Não se aplica"]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "O que você fez, passo por passo?"
+      placeholder: "1. Abri...\n2. Cliquei em..."
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: "O que aconteceu?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "O que você esperava?"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Mais alguma coisa? (imagem, modelo do roteador, navegador)"
+    validations:
+      required: false
+  - type: checkboxes
+    id: private
+    attributes:
+      label: "Privacidade"
+      options:
+        - label: "Conferi que não há PIN, códigos, nomes de sites nem dados pessoais aqui."
+          required: true

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS filter problems and how to fix them | LUMEN</title><meta name="description" content="No internet at home, a panel that won&#x27;t open, a site that won&#x27;t load or a block that doesn&#x27;t work? Start with the LUMEN light and follow the steps."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="DNS filter problems and how to fix them | LUMEN"><meta property="og:description" content="No internet at home, a panel that won&#x27;t open, a site that won&#x27;t load or a block that doesn&#x27;t work? Start with the LUMEN light and follow the steps."><link rel="canonical" href="https://projetolumen.org/docs/troubleshooting/"><meta property="og:url" content="https://projetolumen.org/docs/troubleshooting/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Troubleshooting", "description": "No internet at home, a panel that won't open, a site that won't load or a block that doesn't work? Start with the LUMEN light and follow the steps.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/troubleshooting/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting", "item": "https://projetolumen.org/docs/troubleshooting/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/troubleshooting/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/troubleshooting/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/troubleshooting/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/troubleshooting/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/troubleshooting/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/" aria-current=page>Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/">Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/">Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/">How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/">HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/">Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/">Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Help</p><h1>Troubleshooting</h1><p class="lead">Start with the light. It already gives you half the answer.</p><h2 id="no-internet">The home has no internet</h2>
+<ol>
+<li>Look at LUMEN's light.<ul>
+<li><strong>Off:</strong> no power. Try another charger or USB-C cable.</li>
+<li><strong>Red:</strong> no network. Check both ends of the cable.</li>
+<li><strong>Green:</strong> go to step 2.</li>
+</ul>
+</li>
+<li>Open <code>http://</code> + LUMEN's IP. <strong>It didn't open?</strong> The IP may have changed. Find LUMEN in the router's list of devices and <a href="../../docs/quick-start/#fix-ip">set the IP</a> that's in the router's DNS.</li>
+<li><strong>It opened?</strong> Under <strong>Device</strong>, see whether the <strong>SERVFAIL</strong> number is going up. If it is, LUMEN can't reach the internet filters: check whether your provider is up.</li>
+<li>Restart the router, wait 2 minutes and restart LUMEN.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Need the internet right now?</p>
+<p>Set the router's DNS back to what's in your photo and turn Wi-Fi off and on. The home has no filter in the meantime, so fix it today.</p>
+</div>
+<h2 id="panel">The panel won't open</h2>
+<ul>
+<li>Type <code>http://</code> before the address. With <code>https://</code> it won't open.</li>
+<li>Try all three: <code>http://lumen.local</code>, <code>http://lumen.lan</code> and the IP.</li>
+<li>Is the device on the same network? Guest Wi-Fi is usually separate.</li>
+<li>Is a VPN on? Turn it off.</li>
+<li>Do you see <strong>abra http://lumen.local</strong> (open http://lumen.local)? You used a name LUMEN doesn't recognize. Use one of the three above.</li>
+</ul>
+<h2 id="no-devices">The panel says “Connect your devices”</h2>
+<p>LUMEN is ready, but nothing has asked it anything since it turned on. It is <strong>not protecting the home yet</strong>. Change the DNS on the <a href="../../docs/router/">router</a> and turn Wi-Fi off and on on your devices. Already changed it? Check that the number on the router is the IP shown at the top of the panel.</p>
+<h2 id="leak">An adult site opened</h2>
+<p>Breathe. You can find out how it got through:</p>
+<ol>
+<li>On the same device, open <code>http://lumen.lan</code>.</li>
+<li><strong>The panel didn't open?</strong> That device isn't using LUMEN. The most common causes:<ul>
+<li>a different secondary DNS on the router;</li>
+<li>DNS handed out over IPv6;</li>
+<li>the provider's Wi-Fi still on;</li>
+<li>a VPN, Private DNS or manual DNS on the device;</li>
+<li>a phone on mobile data, without the profile.</li>
+</ul>
+</li>
+<li><strong>The panel opened?</strong> The site isn't on the lists yet. Add the address to <a href="../../docs/exceptions/#block">Always block</a> and tell the people who maintain the lists, so everyone is protected:<ul>
+<li><a href="https://github.com/hagezi/dns-blocklists/issues">HaGeZi</a></li>
+<li><a href="https://github.com/StevenBlack/hosts/issues">StevenBlack</a></li>
+<li><a href="https://oisd.nl">OISD</a></li>
+</ul>
+</li>
+</ol>
+<h2 id="false-positive">A good site got blocked</h2>
+<ol>
+<li>In the panel, under <strong>Home</strong>, check whether the name is in <strong>Recently blocked</strong>.</li>
+<li>Is it there with the <strong>Allow</strong> button? You blocked it yourself. Click and you're done.</li>
+<li>Is it there without the button? It came from a public list. Ask for a fix at the links above. Once the list is fixed, LUMEN picks up the change within 24 hours.</li>
+<li>Not there? The internet filter refused it, or the site is down. Try it on mobile data, on a phone without the profile.</li>
+</ol>
+<p>The panel doesn't unblock anything on the public lists, not even with the PIN. Here's <a href="../../docs/exceptions/#why">why</a>.</p>
+<h2 id="cache">I blocked a site and it still opens</h2>
+<p>The device kept the old answer. Wait 5 minutes, turn Wi-Fi off and on or, on Windows, run <code>ipconfig /flushdns</code>. If it's an app, it probably uses <a href="../../docs/exceptions/#block">other domains</a>.</p>
+<h2 id="lists">The lists failed</h2>
+<p>The light turns amber and the panel says which list failed. The previous version stays in use. LUMEN tries again after 1, 2, 4 hours, up to a maximum of 24. You usually don't need to do anything.</p>
+<h2 id="youtube">YouTube without comments and with missing videos</h2>
+<p>That's YouTube's restricted mode, part of forced SafeSearch. It's always on.</p>
+<h2 id="windows">Windows app</h2>
+<details>
+<summary>Option 2 shows an error instead of “Protegendo”</summary>
+<p>Restart the PC and check again. Still there? Run option <code>1</code> once more: it reinstalls over the current one.</p>
+</details>
+<details>
+<summary>The code isn't accepted</summary>
+<p>It lasts 10 minutes and works once. Get another one. Check that LUMEN is on version 0.1.12 or newer.</p>
+</details>
+<details>
+<summary>“nao li a identidade do roteador” (couldn't identify the router)</summary>
+<p>The PC and LUMEN must be on the same network, with the VPN off.</p>
+</details>
+<details>
+<summary>“porta 53 ocupada” (port 53 in use)</summary>
+<p>Another DNS program is running, such as AdGuard or a local server. Close or uninstall it and try again.</p>
+</details>
+<details>
+<summary>The hotel Wi-Fi doesn't show its login page</summary>
+<p>Those pages rely on the hotel's DNS, which LUMEN doesn't use. One way out is to share your phone's connection.</p>
+</details>
+<details>
+<summary>“limite de computadores” (computer limit) in the panel</summary>
+<p>Each LUMEN takes up to 8. Under <strong>Device</strong>, <strong>App on computers</strong>, remove one you no longer use.</p>
+</details>
+<details>
+<summary>The PC shows “No signal”</summary>
+<p>That's normal when the PC is off or away from home. In use and at home, wait a minute, turn the VPN off and run option <code>2</code>. If the app is gone, install it again.</p>
+</details>
+<h2 id="reset">Nothing worked</h2>
+<p>Hold <strong>BOOT</strong> for 10 seconds with LUMEN on. It erases the PIN and goes back to an automatic IP, without losing the lists. See <a href="../../docs/pin/#lost">I lost the PIN and the code</a>.</p>
+<h2 id="bug">Found a bug?</h2>
+<p>Did LUMEN do something different from what's written here? Follow the <a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">steps to report it</a>. They say what to send so the problem can be found quickly.</p>
+<div class="admonition warning">
+<p class="admonition-title">Don't send secrets</p>
+<p>Remove the PIN, the recovery code, the pairing code and the Wi-Fi password from your text and photos. Security flaws have <a href="../../docs/security/#report">another path</a>.</p>
+</div><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/light-and-buttons/"><small>Previous</small>Light and buttons</a><a class="next" href="../../docs/faq/"><small>Next</small>Frequently asked questions</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#no-internet">The home has no internet</a></li><li><a href="#panel">The panel won&#x27;t open</a></li><li><a href="#no-devices">The panel says “Connect your devices”</a></li><li><a href="#leak">An adult site opened</a></li><li><a href="#false-positive">A good site got blocked</a></li><li><a href="#cache">I blocked a site and it still opens</a></li><li><a href="#lists">The lists failed</a></li><li><a href="#youtube">YouTube without comments and with missing videos</a></li><li><a href="#windows">Windows app</a></li><li><a href="#reset">Nothing worked</a></li><li><a href="#bug">Found a bug?</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

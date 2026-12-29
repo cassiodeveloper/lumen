@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configurar o DNS com ajuda de IA: prompts prontos | LUMEN</title><meta name="description" content="Travou na tela do roteador ou do celular? Tire uma foto, copie o texto pronto e deixe uma IA mostrar onde tocar, um passo por vez."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Configurar o DNS com ajuda de IA: prompts prontos | LUMEN"><meta property="og:description" content="Travou na tela do roteador ou do celular? Tire uma foto, copie o texto pronto e deixe uma IA mostrar onde tocar, um passo por vez."><link rel="canonical" href="https://projetolumen.org/pt/docs/ai-prompts/"><meta property="og:url" content="https://projetolumen.org/pt/docs/ai-prompts/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Prompts para IA", "description": "Travou na tela do roteador ou do celular? Tire uma foto, copie o texto pronto e deixe uma IA mostrar onde tocar, um passo por vez.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/ai-prompts/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Prompts para IA", "item": "https://projetolumen.org/pt/docs/ai-prompts/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/ai-prompts/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/ai-prompts/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/ai-prompts/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/ai-prompts/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/ai-prompts/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/" aria-current=page>Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Celular e computador</p><h1>Prompts para IA</h1><p class="lead">Tire uma foto da tela, copie o texto certo e deixe uma IA dizer onde tocar, um passo por vez.</p><h2 id="how">Como usar</h2>
+<ol>
+<li>Deixe o <a href="../../../pt/docs/quick-start/#fix-ip">IP do LUMEN fixo</a> e anote o número.</li>
+<li>Abra o Claude, o ChatGPT ou outra IA que aceite foto.</li>
+<li>Fotografe o aparelho ou a tela de configurações dele.</li>
+<li>Copie o prompt, troque o que está entre colchetes e mande junto com a foto.</li>
+</ol>
+<p>No painel, em <strong>Instalação</strong>, os mesmos prompts já saem com o IP do seu LUMEN preenchido.</p>
+<div class="admonition warning">
+<p class="admonition-title">Cubra o que é segredo</p>
+<p>Antes de mandar a foto, tape senha do Wi-Fi, senha da etiqueta, e-mail e códigos. A IA recebe só o que você enviar. O LUMEN não manda nada para ela.</p>
+</div>
+<h2 id="router">Roteador</h2>
+<p>Comece por este. É uma vez só e protege a casa toda.</p>
+<pre><code class="language-prompt">Quero que o meu roteador entregue o DNS do filtro de internet da minha família para todos os aparelhos da casa.
+Roteador: [marca e modelo, ou &quot;veja a foto da etiqueta&quot;]
+Provedor de internet e país: [nome]
+IP do LUMEN, o meu filtro: [IP DO LUMEN]
+Consigo entrar na página de administração? [sim / não / não sei]
+
+Me guie assim:
+- Um passo por vez, em português simples. Espere minha resposta ou minha foto antes do próximo.
+- Primeiro me ajude a entrar na página do roteador. Use só a senha que é minha ou que está na etiqueta. Não tente burlar o bloqueio do provedor.
+- Antes de mudar algo, me mande fotografar a tela atual para poder voltar.
+- O que eu quero mudar é o DNS que o DHCP entrega na rede local (LAN), não o DNS da WAN ou Internet. Use os nomes exatos que aparecem na foto. Não invente menu.
+- DNS primário: o IP do LUMEN. Secundário: vazio, ou o mesmo número. Nunca 8.8.8.8, 1.1.1.1 ou outro, porque isso abre um buraco no filtro.
+- Confira se o roteador também entrega DNS por IPv6. Se sim, me ajude a desligar isso.
+- Confira se o IP do LUMEN está fora da faixa que o DHCP distribui, ou reservado para ele.
+- No fim, me mande religar o Wi-Fi de um aparelho e abrir http://lumen.lan. Se abrir o painel LUMEN, deu certo.
+- Se a internet parar, me ajude a voltar ao que estava na foto.
+
+Se eu não tiver acesso, porque o provedor travou, siga esta ordem:
+1. Veja se o app ou o site do provedor deixa mudar o DNS.
+2. Escreva uma mensagem curta para o suporte, no idioma do meu país, pedindo que o DHCP entregue o IP do LUMEN como DNS, ou acesso de administrador, ou modo bridge.
+3. Se negarem, me explique como pôr um roteador meu ligado no deles, com o mesmo nome e senha do Wi-Fi, e o Wi-Fi do provedor desligado. Antes de eu comprar, confirme que o modelo deixa mudar o DNS do DHCP.
+4. Enquanto isso, me mande proteger primeiro os computadores e celulares, com o app e o QR do LUMEN.
+</code></pre>
+<h2 id="tv">TV, videogame ou outro aparelho</h2>
+<pre><code class="language-prompt">Quero trocar o DNS deste aparelho para o filtro de internet da minha família.
+Aparelho: [marca e modelo, ou &quot;veja a foto&quot;]
+DNS que quero usar: [IP DO LUMEN]
+
+Me guie assim:
+- Um passo por vez, em português simples. Espere minha resposta ou minha foto antes do próximo.
+- Olhe a foto e use os nomes exatos dos botões que aparecem nela. Se não souber qual é o modelo, pergunte. Não invente menu.
+- Mude só o DNS. Se o aparelho obrigar a preencher IP, máscara e gateway, me mande anotar os valores atuais antes e repita os mesmos.
+- Preencha só um DNS. Se ele exigir o secundário, repita o mesmo número. Nunca use 8.8.8.8, 1.1.1.1 ou outro, porque isso desliga o filtro.
+- Se o aparelho tiver &quot;DNS privado&quot; ou &quot;DNS seguro&quot; ligado, me avise antes de mexer.
+- No fim, me peça para abrir http://lumen.lan no navegador do aparelho. Se abrir o painel LUMEN, deu certo. Se ele não tiver navegador, me peça para abrir um app que use internet.
+- Se a internet parar, me ajude a voltar o DNS para automático e tentar de novo.
+</code></pre>
+<h2 id="iphone">iPhone ou iPad</h2>
+<p>Tente antes o <a href="../../../pt/docs/iphone/#install">QR do painel</a>. Use o prompt se travar.</p>
+<pre><code class="language-prompt">Quero instalar neste iPhone um perfil de filtro de DNS chamado &quot;LUMEN: proteção no celular&quot;.
+Ele é baixado pelo Safari, no Wi-Fi de casa, em: http://[IP DO LUMEN]/celular
+
+Me guie assim:
+- Um passo por vez, em português simples. Espere minha resposta ou meu print antes do próximo.
+- Primeiro confira se a Retransmissão Privada do iCloud e qualquer VPN estão desligadas.
+- Depois me leve a abrir esse endereço no Safari, permitir o download e ir em Ajustes &gt; Perfil Baixado &gt; Instalar. O perfil baixado some em 8 minutos, então não demore entre os passos.
+- &quot;Não Assinado&quot; em vermelho é esperado. Confira comigo que o nome do perfil é exatamente o de cima. Se for outro, pare.
+- Se a Proteção de Dispositivo Roubado atrapalhar, me explique as opções.
+- No fim, me peça para abrir cleanbrowsing.org/dnsleaktest e conferir se aparece &quot;CleanBrowsing DNS detected&quot;, uma vez no Wi-Fi e outra nos dados móveis.
+</code></pre>
+<h2 id="android">Android</h2>
+<pre><code class="language-prompt">Quero ligar o DNS privado deste Android com o filtro da minha família.
+Aparelho: [marca e modelo]
+Endereço: family-filter-dns.cleanbrowsing.org
+
+Me guie assim:
+- Um passo por vez, em português simples. Espere minha resposta ou meu print antes do próximo.
+- Use o caminho de menus da minha marca. Se não souber, me mande buscar &quot;DNS privado&quot; nas configurações.
+- Escolha &quot;Nome do host do provedor de DNS privado&quot; e me faça digitar o endereço exatamente como está acima, sem https e sem espaço.
+- Se aparecer que não foi possível conectar, confira a digitação e se há VPN ligada.
+- No fim, me peça para abrir cleanbrowsing.org/dnsleaktest e conferir se aparece &quot;CleanBrowsing DNS detected&quot;, uma vez no Wi-Fi e outra nos dados móveis.
+</code></pre>
+<p>Estes prompts servem só para ligar a proteção. Não existe um para desligar.</p><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/windows/"><small>Anterior</small>Windows</a><a class="next" href="../../../pt/docs/panel/"><small>Próxima</small>Conhecer o painel</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#how">Como usar</a></li><li><a href="#router">Roteador</a></li><li><a href="#tv">TV, videogame ou outro aparelho</a></li><li><a href="#iphone">iPhone ou iPad</a></li><li><a href="#android">Android</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Código do firmware: compilar e testar | LUMEN</title><meta name="description" content="Veja como o projeto do LUMEN é organizado, como compilar o firmware para o ESP32-S3 e como testar tudo no emulador, mesmo sem ter a placa."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Código do firmware: compilar e testar | LUMEN"><meta property="og:description" content="Veja como o projeto do LUMEN é organizado, como compilar o firmware para o ESP32-S3 e como testar tudo no emulador, mesmo sem ter a placa."><link rel="canonical" href="https://projetolumen.org/pt/docs/source/"><meta property="og:url" content="https://projetolumen.org/pt/docs/source/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Código e compilação", "description": "Veja como o projeto do LUMEN é organizado, como compilar o firmware para o ESP32-S3 e como testar tudo no emulador, mesmo sem ter a placa.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/source/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Código e compilação", "item": "https://projetolumen.org/pt/docs/source/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/source/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/source/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/source/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/source/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/source/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/" aria-current=page>Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Para desenvolvedores</p><h1>Código e compilação</h1><p class="lead">Como o projeto é organizado, como compilar e como testar sem ter a placa.</p><div class="admonition note">
+<p class="admonition-title">Downloads</p>
+<p>Os arquivos do firmware e do case ainda não estão públicos. Quando saírem, o link aparece aqui.</p>
+</div>
+<p>O firmware e o app do Windows usam a licença <strong>GPL-3.0-or-later</strong>. Você pode usar, estudar, mudar e distribuir, mantendo a mesma licença.</p>
+<h2 id="firmware">Firmware</h2>
+<p>Escrito em C, com ESP-IDF 5.4.</p>
+<pre><code class="language-text">firmware/
+  components/lumen_core/   lógica portátil: hash, listas, DNS e política
+  main/                    rede, servidor DNS, listas, PIN, painel, pareamento
+  partitions.csv
+test/
+  test_core.c              testes do núcleo
+  dns_e2e.c                o servidor DNS real rodando no Linux
+  qemu/                    o firmware inteiro em um ESP32-S3 emulado
+</code></pre>
+<h3 id="build">Compilar</h3>
+<p>Com o <a href="https://docs.espressif.com/projects/esp-idf/en/v5.4.2/esp32s3/get-started/index.html">ESP-IDF 5.4</a> instalado:</p>
+<pre><code class="language-bash">cd firmware
+idf.py set-target esp32s3
+idf.py build
+idf.py -p /dev/ttyACM0 flash monitor   # no Windows, COM3 ou parecido
+</code></pre>
+<p>O componente mDNS vem direto do GitHub, então o primeiro build precisa de internet.</p>
+<h3 id="test">Testar sem placa</h3>
+<pre><code class="language-bash">cd test
+make run                              # núcleo, com ASan e UBSan
+pip install dnspython &amp;&amp; make e2e     # servidor DNS contra filtros falsos
+make list_check &amp;&amp; ./list_check lista.txt -- wikipedia.org
+</code></pre>
+<p>O firmware completo roda no QEMU da Espressif, com PSRAM octal:</p>
+<pre><code class="language-bash">cd test/qemu
+./run.sh build &amp;&amp; ./all.sh            # uns 7 minutos, 5 são a espera do PIN
+</code></pre>
+<p>O emulador não tem W5500, luz nem botão. Esses três, só na placa. Não rode <code>make e2e</code>, os testes do Windows e o QEMU ao mesmo tempo: eles usam as mesmas portas.</p>
+<h3 id="release">Publicar uma versão</h3>
+<p>O aparelho consulta a versão mais recente em <strong>GitHub Releases</strong>.</p>
+<ol>
+<li>Mude o <code>PROJECT_VER</code> em <code>firmware/CMakeLists.txt</code>.</li>
+<li>Crie a tag <code>vX.Y.Z</code> com o mesmo número.</li>
+<li>Anexe o binário do app com um nome terminado em <code>-app-ota.bin</code>.</li>
+</ol>
+<p>Fez um fork? Troque <code>LUMEN_GITHUB_REPO</code> em <code>firmware/main/lumen.h</code>, senão os aparelhos continuam olhando para o repositório original.</p>
+<h2 id="windows">App do Windows</h2>
+<p>Escrito em Go, sem CGO. Compila de qualquer sistema.</p>
+<pre><code class="language-bash">go test -race ./...
+cd cmd/lumen
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 \
+  go build -trimpath -ldflags &quot;-s -w&quot; -o LUMEN-Windows.exe .
+</code></pre>
+<p>Contra uma placa de verdade, com um código novo do painel:</p>
+<pre><code class="language-bash">LUMEN_IP=192.168.1.50 LUMEN_CODE=XXXX-XXXX-XXXX go test -run Board -v ./core
+</code></pre>
+<h2 id="case">Case</h2>
+<p>Modelo paramétrico em Python, com CadQuery. <code>lumen_case.py</code> tem as medidas, e <code>build.py</code> confere colisões e exporta STEP, STL e 3MF.</p>
+<h2 id="credits">Créditos</h2>
+<ul>
+<li>Listas: <a href="https://github.com/hagezi/dns-blocklists">HaGeZi</a>, <a href="https://github.com/StevenBlack/hosts">StevenBlack</a> e <a href="https://oisd.nl">OISD</a>.</li>
+<li>QR do painel: qrcode-generator, licença MIT.</li>
+<li>Versículos em português: Bíblia Figueiredo, edição Toma e Lê, CC BY 4.0. Em inglês: Douay-Rheims, domínio público.</li>
+</ul><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/security/"><small>Anterior</small>Segurança</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#firmware">Firmware</a></li><li><a href="#windows">App do Windows</a></li><li><a href="#case">Case</a></li><li><a href="#credits">Créditos</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

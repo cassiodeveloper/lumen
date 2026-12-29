@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS filter security: protections and limits | LUMEN</title><meta name="description" content="What is already protected in LUMEN, what is still missing and what to expect from a prototype: PIN, updates, local panel and physical access."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="DNS filter security: protections and limits | LUMEN"><meta property="og:description" content="What is already protected in LUMEN, what is still missing and what to expect from a prototype: PIN, updates, local panel and physical access."><link rel="canonical" href="https://projetolumen.org/docs/security/"><meta property="og:url" content="https://projetolumen.org/docs/security/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Security", "description": "What is already protected in LUMEN, what is still missing and what to expect from a prototype: PIN, updates, local panel and physical access.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/security/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://projetolumen.org/docs/security/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/security/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/security/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/security/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/security/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/security/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/">Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/">Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/">How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/">HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/">Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/" aria-current=page>Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">For developers</p><h1>Security</h1><p class="lead">What&#x27;s protected, what&#x27;s still missing, and what to expect from a prototype.</p><h2 id="done">What already protects you</h2>
+<p><strong>Panel</strong></p>
+<ul>
+<li>No factory PIN. The owner creates it, and only in the first 30 minutes after power on: whoever can't reach the plug can't become the owner.</li>
+<li>No secret is printed in the USB log.</li>
+<li>A PIN with 6 to 12 digits, stored as a salted hash with 2,000 rounds of SHA-256.</li>
+<li>After every 3 mistakes, a 5-minute wait. The mistake is counted in flash <strong>before</strong> the check, so unplugging doesn't buy new tries.</li>
+<li>Without the PIN, only the version and the waiting time are visible.</li>
+<li>An <code>HttpOnly</code>, <code>SameSite=Strict</code> cookie, a custom header against CSRF, and a <code>Host</code> check against DNS rebinding.</li>
+<li>Changing the IP or gateway asks for the PIN again, because the gateway sees all of the device's traffic. So does getting a new recovery code.</li>
+</ul>
+<p><strong>DNS</strong></p>
+<ul>
+<li>Always over HTTPS on the way out, with a verified certificate and a fixed address.</li>
+<li>Internet answers that point inside your network are refused.</li>
+<li>Only family filters are accepted as upstream.</li>
+</ul>
+<p><strong>Computers</strong></p>
+<ul>
+<li>An AES-256-GCM channel, with one key per direction and per computer. See <a href="../../docs/pairing/">Pairing</a>.</li>
+</ul>
+<p><strong>Updates</strong></p>
+<ul>
+<li>Downloaded over HTTPS. The firmware refuses images from another project and goes back to the previous version if the new one doesn't finish starting.</li>
+</ul>
+<h2 id="gaps">What's still missing</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsigned firmware</td>
+<td>Whoever controls the release repository controls the update</td>
+</tr>
+<tr>
+<td>No Secure Boot</td>
+<td>Whoever holds the board can reflash it</td>
+</tr>
+<tr>
+<td>Panel over HTTP</td>
+<td>Whoever intercepts your network sees the PIN as it's typed</td>
+</tr>
+<tr>
+<td>Unsigned iPhone profile</td>
+<td>It shows “Not Signed”</td>
+</tr>
+<tr>
+<td>Unsigned Windows app</td>
+<td>SmartScreen warns during installation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Firmware signing and Secure Boot are planned for the production version.</p>
+<h2 id="advice">Good habits</h2>
+<ul>
+<li>Don't open router ports to LUMEN.</li>
+<li>Create the PIN as soon as you plug it in. Until then, anyone on your network could create it first.</li>
+<li>Change the router's default password. Whoever gets into it can undo the DNS.</li>
+<li>Enter the PIN on a network you trust.</li>
+<li>Download firmware and the app only from the official address.</li>
+</ul>
+<h2 id="report">Found a flaw?</h2>
+<p>Don't publish the details before it's fixed. Report it privately on <a href="https://github.com/cassiodeveloper/lumen/security/advisories/new">GitHub</a>: only the people who run the project can read it. You need an account there.</p><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/windows-internals/"><small>Previous</small>Inside the Windows app</a><a class="next" href="../../docs/source/"><small>Next</small>Source and builds</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#done">What already protects you</a></li><li><a href="#gaps">What&#x27;s still missing</a></li><li><a href="#advice">Good habits</a></li><li><a href="#report">Found a flaw?</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

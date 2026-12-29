@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy: what LUMEN stores and sends | LUMEN</title><meta name="description" content="See which data the filter keeps on the device, what leaves your home and where it goes. LUMEN works with no account and no server of ours in between."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="Privacy: what LUMEN stores and sends | LUMEN"><meta property="og:description" content="See which data the filter keeps on the device, what leaves your home and where it goes. LUMEN works with no account and no server of ours in between."><link rel="canonical" href="https://projetolumen.org/docs/privacy/"><meta property="og:url" content="https://projetolumen.org/docs/privacy/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Privacy", "description": "See which data the filter keeps on the device, what leaves your home and where it goes. LUMEN works with no account and no server of ours in between.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/privacy/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Privacy", "item": "https://projetolumen.org/docs/privacy/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/privacy/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/privacy/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/privacy/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/privacy/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/privacy/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/" aria-current=page>Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/">Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/">How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/">HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/">Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/">Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Help</p><h1>Privacy</h1><p class="lead">What LUMEN stores, what leaves your home and where it goes.</p><h2 id="summary">In short</h2>
+<ul>
+<li>There's no account, and no LUMEN server receiving your data.</li>
+<li>A full history of sites is <strong>not recorded</strong>.</li>
+<li>Allowed questions go, encrypted, to a family filter you choose.</li>
+</ul>
+<h2 id="stored">What stays on the device</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Where</th>
+<th>Until when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last 32 blocked names</td>
+<td>Memory</td>
+<td>Until restart</td>
+</tr>
+<tr>
+<td>Panel counters</td>
+<td>Memory</td>
+<td>Until restart</td>
+</tr>
+<tr>
+<td>Your lists and settings</td>
+<td>Flash</td>
+<td>Until you change them</td>
+</tr>
+<tr>
+<td>PIN and recovery code</td>
+<td>Flash, scrambled (salted hash)</td>
+<td>Until you change them</td>
+</tr>
+<tr>
+<td>Key, name and app version of each connected computer</td>
+<td>Flash</td>
+<td>Until you remove them</td>
+</tr>
+<tr>
+<td>“I'm Catholic” option</td>
+<td>Flash</td>
+<td>Until you change it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The panel doesn't record <strong>which device</strong> asked each question. Anyone who connects a computer to LUMEN's USB port can see blocked names going by in the log.</p>
+<h2 id="out">What leaves home</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>To whom</th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The family filter you chose (default: Cloudflare for Families, then CleanBrowsing)</td>
+<td>The name of the allowed site and your home's IP</td>
+<td>To find the site's address</td>
+</tr>
+<tr>
+<td>GitHub and OISD</td>
+<td>List downloads</td>
+<td>To update the blocking</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>The question “is there a new version?”</td>
+<td>To update the firmware</td>
+</tr>
+<tr>
+<td>pool.ntp.org</td>
+<td>The time</td>
+<td>To set the clock</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the local lists block never leaves. Questions to the filter use HTTPS with a verified certificate, so your provider can't read site names <strong>at that step</strong>.</p>
+<p>Each service has its own policy: <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>, <a href="https://cleanbrowsing.org/privacy">CleanBrowsing</a> and <a href="https://adguard-dns.io/en/privacy.html">AdGuard</a>.</p>
+<h2 id="phone">Phones with the profile</h2>
+<p>iPhones and Android phones with the profile ask <strong>CleanBrowsing</strong> directly, at home and away. LUMEN doesn't see those questions.</p>
+<h2 id="windows">PCs with the app</h2>
+<ul>
+<li>At home, it asks your LUMEN over an encrypted channel. Away, it asks CleanBrowsing and, if that fails, Cloudflare.</li>
+<li>At home, it tells LUMEN what it blocked, so the panel's counter is right. It also sends the PC's name and the app version, so the panel can show them. None of that happens away from home.</li>
+<li>The log on disk doesn't store site names.</li>
+<li>The help page is a file on the PC itself. It tells nobody anything.</li>
+</ul><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/limits/"><small>Previous</small>What LUMEN can&#x27;t do</a><a class="next" href="../../docs/flash/"><small>Next</small>Flash the firmware</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#summary">In short</a></li><li><a href="#stored">What stays on the device</a></li><li><a href="#out">What leaves home</a></li><li><a href="#phone">Phones with the profile</a></li><li><a href="#windows">PCs with the app</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

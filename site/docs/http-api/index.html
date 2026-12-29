@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMEN local HTTP API: routes and examples | LUMEN</title><meta name="description" content="Reference for the API the panel uses. It runs on the device itself, on your network only. See the routes, PIN authentication and sample responses."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="LUMEN local HTTP API: routes and examples | LUMEN"><meta property="og:description" content="Reference for the API the panel uses. It runs on the device itself, on your network only. See the routes, PIN authentication and sample responses."><link rel="canonical" href="https://projetolumen.org/docs/http-api/"><meta property="og:url" content="https://projetolumen.org/docs/http-api/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HTTP API", "description": "Reference for the API the panel uses. It runs on the device itself, on your network only. See the routes, PIN authentication and sample responses.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/http-api/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "HTTP API", "item": "https://projetolumen.org/docs/http-api/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/http-api/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/http-api/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/http-api/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/http-api/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/http-api/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/">Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/">Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/">How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/" aria-current=page>HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/">Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/">Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">For developers</p><h1>HTTP API</h1><p class="lead">The same API the panel uses. It runs on the device, on your network only. Described from firmware 0.1.13.</p><div class="admonition warning">
+<p class="admonition-title">It can still change</p>
+<p>Before version 1.0, routes and fields may change without notice.</p>
+</div>
+<h2 id="rules">Ground rules</h2>
+<ul>
+<li>Base address: <code>http://lumen.local</code>, <code>http://lumen.lan</code> or <code>http://</code> + IP.</li>
+<li>The <code>Host</code> header must be one of those names. Anything else gets <code>421</code>.</li>
+<li>Every <code>POST</code> needs the header <code>X-Lumen: 1</code>. Without it, <code>403</code>.</li>
+<li>The body is JSON, up to 10 KB (256 bytes for login and the assistant's PIN routes).</li>
+<li>Errors come as <code>{"error": "message"}</code>. The messages are in Portuguese.</li>
+<li>Except for <code>/api/status</code>, <code>/api/login</code> and <code>/api/setup</code>, every <code>/api</code> route requires a session. Without one, <code>401</code>.</li>
+</ul>
+<h2 id="login">Sign in</h2>
+<p><code>POST /api/login</code> takes the PIN and returns the <code>lumen_s</code> cookie, which lasts 30 minutes from the last use.</p>
+<pre><code class="language-bash">IP=192.168.1.50
+curl -c lumen.txt -H 'X-Lumen: 1' -d '{&quot;pin&quot;:&quot;YOUR_PIN&quot;}' http://$IP/api/login
+curl -b lumen.txt http://$IP/api/status
+</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Body</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"pin"}</code></td>
+<td>Sign in</td>
+</tr>
+<tr>
+<td><code>{"recovery", "newpin"}</code></td>
+<td>Change the PIN with the recovery code</td>
+</tr>
+<tr>
+<td><code>{"pin", "newpin"}</code></td>
+<td>Only when the current PIN has fewer than 6 digits</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>403</code></td>
+<td>Wrong PIN</td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td>The 5-minute wait is running. The time left is in <code>lockout</code>, in the status</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>POST /api/logout</code> ends the session.</p>
+<h2 id="setup">First access</h2>
+<p>On a LUMEN without an owner, the status includes <code>setup</code>: how many seconds are left to create the PIN. <code>0</code> means time is up. On a LUMEN with an owner, the field isn't there.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/setup</code></td>
+<td><code>{"pin"}</code></td>
+<td>Creates the first PIN, opens the session and returns <code>{"recovery"}</code>. No session required</td>
+</tr>
+<tr>
+<td><code>POST /api/setup/done</code></td>
+<td><code>{}</code></td>
+<td>Closes the assistant</td>
+</tr>
+<tr>
+<td><code>POST /api/recovery</code></td>
+<td><code>{"pin"}</code></td>
+<td>Returns a new <code>{"recovery"}</code> and cancels the old one</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/api/setup</code> answers <code>409</code> if there's already an owner, <code>403</code> with <code>tempo_esgotado</code> (time is up) after the 30 minutes, and <code>400</code> if the PIN doesn't have 6 to 12 digits.</p>
+<h2 id="status">Status</h2>
+<p><code>GET /api/status</code>. Without a session, it only returns <code>version</code>, <code>authed</code>, <code>lockout</code> and, without an owner, <code>setup</code>. With one:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;0.1.15&quot;, &quot;ip&quot;: &quot;192.168.1.50&quot;, &quot;uptime&quot;: 187400,
+  &quot;authed&quot;: true, &quot;lockout&quot;: 0, &quot;wizard&quot;: false,
+  &quot;hashes&quot;: 689171, &quot;last_update&quot;: 1798470000, &quot;updating&quot;: false,
+  &quot;error&quot;: &quot;&quot;, &quot;kept&quot;: false,
+  &quot;safesearch&quot;: true, &quot;block_bypass&quot;: true, &quot;upstream&quot;: &quot;1.1.1.3&quot;,
+  &quot;fw&quot;: {&quot;state&quot;: &quot;idle&quot;, &quot;available&quot;: false, &quot;latest&quot;: &quot;0.1.15&quot;, &quot;error&quot;: &quot;&quot;},
+  &quot;stats&quot;: {&quot;queries&quot;: 18342, &quot;blocked&quot;: 611, &quot;bypass&quot;: 204, &quot;safesearch&quot;: 902,
+            &quot;forwarded&quot;: 16625, &quot;timeouts&quot;: 3, &quot;servfail&quot;: 3, &quot;others&quot;: 17120},
+  &quot;lists&quot;: [{&quot;url&quot;: &quot;https://…&quot;, &quot;on&quot;: true, &quot;count&quot;: 15210, &quot;prev&quot;: 15210, &quot;ok&quot;: true}]
+}
+</code></pre>
+<ul>
+<li><code>kept</code>: the last update failed and the previous list was kept.</li>
+<li><code>wizard</code>: the assistant was started and not finished.</li>
+<li><code>stats.others</code>: UDP questions from other devices. <code>0</code> means the home isn't using LUMEN yet.</li>
+<li><code>fw.state</code>: <code>idle</code>, <code>checking</code>, <code>updating</code> or <code>error</code>.</li>
+<li><code>last_update</code>: seconds since 1970. <code>0</code> means never.</li>
+</ul>
+<h2 id="recent">Recent blocks</h2>
+<p><code>GET /api/recent</code> returns up to 32 items, newest first. <code>u</code> is <code>true</code> when the block came from the family's own list.</p>
+<pre><code class="language-json">[{&quot;d&quot;: &quot;www.tiktok.com&quot;, &quot;u&quot;: true}, {&quot;d&quot;: &quot;mask.icloud.com&quot;, &quot;u&quot;: false}]
+</code></pre>
+<h2 id="config">Configuration</h2>
+<p><code>GET /api/config</code> reads everything. <code>POST /api/config</code> changes only the fields you send.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upstream</code></td>
+<td>list of up to 3 strings</td>
+<td><a href="../../docs/panel/#protection">Family filters</a> only</td>
+</tr>
+<tr>
+<td><code>update_hours</code></td>
+<td>number</td>
+<td>1 to 168</td>
+</tr>
+<tr>
+<td><code>deny</code>, <code>allow</code></td>
+<td>string</td>
+<td>One domain per line. From 4,000 characters on, it's ignored</td>
+</tr>
+<tr>
+<td><code>static_ip</code>, <code>ip</code>, <code>gw</code>, <code>mask</code></td>
+<td>boolean and strings</td>
+<td>A change also requires <code>pin</code>. Applies after a restart</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>safesearch</code>, <code>block_bypass</code> and <code>lists</code> appear when reading but are ignored when writing. It isn't a bug: those protections have no off switch.</p>
+<p>Reading also returns <code>gw_now</code> and <code>mask_now</code>, the gateway and mask in use right now.</p>
+<pre><code class="language-bash">curl -b lumen.txt -H 'X-Lumen: 1' \
+  -d '{&quot;deny&quot;:&quot;tiktok.com\nreddit.com&quot;}' http://$IP/api/config
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">deny replaces the whole list</p>
+<p>Read the current list first and send everything together.</p>
+</div>
+<h2 id="actions">Actions</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/update</code></td>
+<td><code>{}</code></td>
+<td>Updates the lists</td>
+</tr>
+<tr>
+<td><code>POST /api/fwcheck</code></td>
+<td><code>{}</code></td>
+<td>Looks for new firmware. Every 10 minutes at most</td>
+</tr>
+<tr>
+<td><code>POST /api/fwupdate</code></td>
+<td><code>{}</code></td>
+<td>Installs the new firmware. <code>409</code> if there is none</td>
+</tr>
+<tr>
+<td><code>POST /api/pin</code></td>
+<td><code>{"pin"}</code></td>
+<td>Changes the PIN and ends the other sessions</td>
+</tr>
+<tr>
+<td><code>POST /api/reboot</code></td>
+<td><code>{}</code></td>
+<td>Restarts</td>
+</tr>
+<tr>
+<td><code>GET /api/profile</code></td>
+<td></td>
+<td><code>{"catholic": false}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/profile</code></td>
+<td><code>{"catholic": true}</code></td>
+<td>Changes the profile</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>{}</code> is only there so that <code>curl</code> sends a <code>POST</code>.</p>
+<h2 id="pair">Computers</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/pair</code></td>
+<td></td>
+<td>Lists <code>id</code>, <code>created</code>, <code>ver</code>, <code>name</code> and <code>seen</code> (seconds since last contact, <code>-1</code> if none since startup)</td>
+</tr>
+<tr>
+<td><code>POST /api/pair/new</code></td>
+<td><code>{}</code></td>
+<td>Returns <code>{"code"}</code>, valid for 10 minutes. <code>409</code> if there are already 8</td>
+</tr>
+<tr>
+<td><code>POST /api/pair/remove</code></td>
+<td><code>{"id"}</code></td>
+<td>Removes it</td>
+</tr>
+</tbody>
+</table></div>
+<p>What happens with the code is in <a href="../../docs/pairing/">Pairing</a>.</p>
+<h2 id="public">Pages without a PIN</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /</code></td>
+<td>The panel, which asks for the PIN</td>
+</tr>
+<tr>
+<td><code>GET /celular</code></td>
+<td>Phone setup. It only turns protection on, never off</td>
+</tr>
+<tr>
+<td><code>GET /celular/lumen.mobileconfig</code></td>
+<td>iPhone profile</td>
+</tr>
+<tr>
+<td><code>GET /qr.js</code></td>
+<td>The panel's QR generator</td>
+</tr>
+</tbody>
+</table></div><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/how-it-works/"><small>Previous</small>How it works</a><a class="next" href="../../docs/pairing/"><small>Next</small>Pairing protocol</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#rules">Ground rules</a></li><li><a href="#login">Sign in</a></li><li><a href="#setup">First access</a></li><li><a href="#status">Status</a></li><li><a href="#recent">Recent blocks</a></li><li><a href="#config">Configuration</a></li><li><a href="#actions">Actions</a></li><li><a href="#pair">Computers</a></li><li><a href="#public">Pages without a PIN</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do LUMEN: como usar o lumen.local | LUMEN</title><meta name="description" content="Conheça o painel que roda dentro do aparelho, em lumen.local: estado da proteção, sites bloqueados, exceções, aparelhos e ajustes da casa."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Painel do LUMEN: como usar o lumen.local | LUMEN"><meta property="og:description" content="Conheça o painel que roda dentro do aparelho, em lumen.local: estado da proteção, sites bloqueados, exceções, aparelhos e ajustes da casa."><link rel="canonical" href="https://projetolumen.org/pt/docs/panel/"><meta property="og:url" content="https://projetolumen.org/pt/docs/panel/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Conhecer o painel", "description": "Conheça o painel que roda dentro do aparelho, em lumen.local: estado da proteção, sites bloqueados, exceções, aparelhos e ajustes da casa.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/panel/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Conhecer o painel", "item": "https://projetolumen.org/pt/docs/panel/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/panel/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/panel/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/panel/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/panel/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/panel/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/" aria-current=page>Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">O painel</p><h1>Conhecer o painel</h1><p class="lead">Tudo do LUMEN em uma página que roda dentro do próprio aparelho, em http://lumen.local.</p><p><img alt="Tela inicial do painel do LUMEN" class="w" src="../../../docs/assets/img/home-pt.png" width="1800" height="1120" loading="lazy" /></p>
+<h2 id="open">Entrar</h2>
+<p>Abra <code>http://lumen.local</code>, <code>http://lumen.lan</code> ou o IP do LUMEN, em um aparelho da mesma rede, e digite o PIN. A sessão fecha depois de 30 minutos sem uso. No topo dá para trocar o idioma e o tema claro ou escuro.</p>
+<p>O painel não abre pela internet, só de dentro da sua rede. O endereço é <code>http</code>, sem o “s”. O navegador pode avisar que não é seguro: a conversa não sai da sua casa, mas também não é criptografada. Prefira abrir de uma rede em que você confia.</p>
+<h2 id="home">Início</h2>
+<p>No topo, <strong>Protegendo</strong> quer dizer que as listas estão no ar e algum aparelho já perguntou ao LUMEN. <strong>Falta ligar os aparelhos</strong> quer dizer que ninguém usou o LUMEN desde que ele ligou: siga para o <a href="../../../pt/docs/router/">roteador</a>.</p>
+<ul>
+<li><strong>Consultas</strong>: quantas vezes os aparelhos perguntaram por um endereço.</li>
+<li><strong>Bloqueadas</strong>: quantas foram barradas, somando conteúdo adulto, os seus bloqueios e as tentativas de contorno.</li>
+<li><strong>Bloqueados agora há pouco</strong>: os últimos 32 nomes. Passe o mouse em um nome que você mesmo bloqueou e aparece o botão <strong>Liberar</strong>. Nos outros, ele não existe.</li>
+</ul>
+<p>Os números voltam a zero quando o LUMEN reinicia. O painel não mostra qual aparelho perguntou.</p>
+<div class="admonition note">
+<p class="admonition-title">Muito bloqueio não quer dizer que alguém tentou</p>
+<p>Celulares e navegadores perguntam sozinhos por serviços de DNS criptografado, como <code>mask.icloud.com</code>. Isso conta como bloqueio e é normal.</p>
+</div>
+<h2 id="setup">Instalação</h2>
+<p>As quatro formas de instalar, da mais forte para a mais fraca, já com o IP do seu LUMEN. Aqui também estão o QR para <strong>proteger um celular</strong> e o código para <strong>ligar um computador</strong>.</p>
+<p><img alt="Tela Instalação, com as quatro formas de instalar" src="../../../docs/assets/img/install-pt.png" width="880" height="674" loading="lazy" /></p>
+<h2 id="protection">Proteção</h2>
+<p>Conteúdo adulto, SafeSearch e bloqueio de contornos ficam <strong>sempre ligados</strong>. Ninguém desliga, nem com o PIN. O motivo é simples: num momento de fraqueza, um botão de desligar seria usado.</p>
+<p><img alt="Tela Proteção, com os três itens sempre ativos" src="../../../docs/assets/img/protection-pt.png" width="880" height="1324" loading="lazy" /></p>
+<p>Em <strong>Dentro dos aplicativos</strong>, o botão <strong>Abrir guia</strong> leva ao passo a passo do <a href="../../../pt/extra/">filtro de cada plataforma</a>: X, Reddit, Steam, Discord e outras. O cartão existe a partir da versão 0.1.14.</p>
+<p>Em <strong>DNS filtrado de origem</strong> você escolhe quem responde o que passou pelas listas. Só entram serviços de filtro familiar:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Endereços aceitos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare for Families</td>
+<td><code>1.1.1.3</code>, <code>1.0.0.3</code></td>
+</tr>
+<tr>
+<td>CleanBrowsing Family</td>
+<td><code>185.228.168.168</code>, <code>185.228.169.168</code></td>
+</tr>
+<tr>
+<td>CleanBrowsing Adult</td>
+<td><code>185.228.168.10</code>, <code>185.228.169.11</code></td>
+</tr>
+<tr>
+<td>AdGuard DNS Family</td>
+<td><code>94.140.14.15</code>, <code>94.140.15.16</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O padrão é <code>1.1.1.3</code>, depois <code>185.228.168.168</code>, depois <code>1.0.0.3</code>. Funciona bem para quase todo mundo.</p>
+<h2 id="exceptions">Exceções</h2>
+<p>Os seus próprios bloqueios. Tem <a href="../../../pt/docs/exceptions/">página própria</a>.</p>
+<h2 id="lists">Listas</h2>
+<p>As quatro listas públicas que o LUMEN baixa, com o tamanho de cada uma. Elas se atualizam sozinhas a cada 24 horas. Dá para mudar o intervalo, de 1 a 168 horas, ou clicar em <strong>Atualizar agora</strong>.</p>
+<p><img alt="Tela Listas, com as quatro listas e o número de domínios" src="../../../docs/assets/img/lists-pt.png" width="880" height="796" loading="lazy" /></p>
+<p>Se uma lista falhar, o painel avisa, a versão anterior continua valendo e o LUMEN tenta de novo sozinho.</p>
+<h2 id="profile">Perfil</h2>
+<p><strong>Sou católico</strong> acrescenta à página de ajuda do Windows um crucifixo, um versículo e orações. Fica guardado no LUMEN e só vai para os seus computadores pareados.</p>
+<h2 id="device">Aparelho</h2>
+<p><img alt="Tela Aparelho, com a versão, os computadores e o endereço na rede" src="../../../docs/assets/img/device-pt.png" width="880" height="2154" loading="lazy" /></p>
+<ul>
+<li><strong>Firmware</strong>: a versão e o botão de <a href="../../../pt/docs/updates/">atualizar</a>. Logo abaixo, os números técnicos.</li>
+<li><strong>App nos computadores</strong>: cada PC com o <a href="../../../pt/docs/windows/">app do Windows</a>, com nome, versão e situação. <strong>Ligado</strong> é quem falou com o LUMEN no último minuto e meio. <strong>Sem sinal</strong> é PC desligado ou fora de casa, onde o app filtra sozinho.</li>
+<li><strong>Endereço na rede</strong>: o <a href="../../../pt/docs/quick-start/#fix-ip">IP fixo</a>.</li>
+<li><strong>PIN de acesso</strong> e <strong>Código de recuperação</strong>: <a href="../../../pt/docs/pin/#change">trocar o PIN</a> ou <a href="../../../pt/docs/pin/#new-code">gerar outro código</a>.</li>
+<li><strong>Reiniciar</strong>: a internet da casa para por uns 10 segundos.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">PC em uso, em casa e sem sinal?</p>
+<p>Confira se o app ainda está instalado nele. Apps anteriores à versão 0.1.7 aparecem como <strong>App Windows antigo</strong>, sem nome nem versão.</p>
+</div><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/ai-prompts/"><small>Anterior</small>Prompts para IA</a><a class="next" href="../../../pt/docs/pin/"><small>Próxima</small>PIN e recuperação</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#open">Entrar</a></li><li><a href="#home">Início</a></li><li><a href="#setup">Instalação</a></li><li><a href="#protection">Proteção</a></li><li><a href="#exceptions">Exceções</a></li><li><a href="#lists">Listas</a></li><li><a href="#profile">Perfil</a></li><li><a href="#device">Aparelho</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

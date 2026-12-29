@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como bloquear pornografia no roteador pelo DNS | LUMEN</title><meta name="description" content="Mude o DNS do roteador uma vez e tudo que usa o Wi-Fi ou o cabo passa pelo filtro. Passo a passo para bloquear pornografia na casa inteira."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Como bloquear pornografia no roteador pelo DNS | LUMEN"><meta property="og:description" content="Mude o DNS do roteador uma vez e tudo que usa o Wi-Fi ou o cabo passa pelo filtro. Passo a passo para bloquear pornografia na casa inteira."><link rel="canonical" href="https://projetolumen.org/pt/docs/router/"><meta property="og:url" content="https://projetolumen.org/pt/docs/router/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Instalar no roteador", "description": "Mude o DNS do roteador uma vez e tudo que usa o Wi-Fi ou o cabo passa pelo filtro. Passo a passo para bloquear pornografia na casa inteira.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/router/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Instalar no roteador", "item": "https://projetolumen.org/pt/docs/router/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/router/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/router/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/router/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/router/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/router/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/" aria-current=page>Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Comece aqui</p><h1>Instalar no roteador</h1><p class="lead">Uma mudança só, e tudo que está no Wi-Fi e no cabo passa pelo filtro. É a forma preferida.</p><h2 id="what">O que você vai mudar</h2>
+<p>Todo roteador entrega a cada aparelho um endereço de <strong>DNS</strong>, o serviço que transforma nome de site em número. Você vai trocar esse endereço pelo do LUMEN. Daí em diante, cada pergunta da casa passa pelo filtro.</p>
+<div class="admonition warning">
+<p class="admonition-title">Fixe o IP antes</p>
+<p>Só continue com o <a href="../../../pt/docs/quick-start/#fix-ip">IP do LUMEN fixo</a>. Se ele mudar depois, a casa fica sem internet.</p>
+</div>
+<h2 id="steps">Passo a passo</h2>
+<ol>
+<li>Abra a página do roteador no navegador. O endereço e a senha costumam estar na etiqueta. Endereços comuns: <code>192.168.0.1</code> e <code>192.168.1.1</code>.</li>
+<li><strong>Fotografe a tela</strong> antes de mudar qualquer coisa. É o seu caminho de volta.</li>
+<li>Procure <strong>DHCP</strong>, em geral dentro de <strong>LAN</strong> ou <strong>Rede local</strong>.</li>
+<li>Em <strong>DNS primário</strong>, coloque o IP do LUMEN.</li>
+<li>Deixe o <strong>DNS secundário</strong> vazio. Se o roteador exigir, repita o IP do LUMEN.</li>
+<li>Se houver DNS também na parte de <strong>IPv6</strong>, desligue essa distribuição. Não tem essa opção? Desligue o IPv6 da rede local.</li>
+<li>Salve.</li>
+<li>Desligue e ligue o Wi-Fi dos aparelhos, para eles pegarem o endereço novo.</li>
+<li>Em um aparelho sem o app do LUMEN, abra <code>http://lumen.lan</code>. Apareceu o painel? A casa está protegida.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Nunca coloque outro DNS como reserva</p>
+<p><code>8.8.8.8</code>, <code>1.1.1.1</code> ou qualquer outro no campo secundário abre um buraco: os aparelhos usam os dois quando bem entendem.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">WAN não é LAN</p>
+<p>Muitos roteadores também têm um DNS na parte <strong>WAN</strong> ou <strong>Internet</strong>. É outra coisa. O que vale aqui é o do <strong>DHCP</strong>.</p>
+</div>
+<h2 id="names">Cada marca chama de um jeito</h2>
+<p>O nome do menu muda, a ideia é a mesma. Procure por estes termos:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Se aparecer</th>
+<th>É o que você quer?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCP Server, Servidor DHCP, Configurações de LAN</td>
+<td>Sim, o DNS costuma estar aqui dentro</td>
+</tr>
+<tr>
+<td>DNS primário, Primary DNS, DNS Server 1</td>
+<td>Sim, dentro do DHCP</td>
+</tr>
+<tr>
+<td>Domain name, Nome de domínio</td>
+<td>Não, deixe como está</td>
+</tr>
+<tr>
+<td>DNS da WAN, DNS da Internet, PPPoE DNS</td>
+<td>Não, é a parte de fora</td>
+</tr>
+<tr>
+<td>RDNSS, DHCPv6, DNS IPv6</td>
+<td>Desligue</td>
+</tr>
+</tbody>
+</table></div>
+<p>Travou? O <a href="../../../pt/docs/ai-prompts/#router">prompt do roteador</a> faz uma IA olhar a foto da sua tela e dizer onde clicar.</p>
+<h2 id="locked">O provedor travou o roteador</h2>
+<p>Tente nesta ordem.</p>
+<h3 id="isp-app">1. App ou site do provedor</h3>
+<p>Alguns deixam mudar o DNS por lá, mesmo com a página do roteador bloqueada.</p>
+<h3 id="isp-support">2. Suporte</h3>
+<p>Mande esta mensagem, trocando o número:</p>
+<pre><code class="language-prompt">Quero que o DHCP da minha rede local entregue o DNS [IP DO LUMEN] para os aparelhos da casa. Vocês podem configurar? Se não for possível, quero acesso de administrador ao roteador ou o modo bridge.
+</code></pre>
+<h3 id="own-router">3. Um roteador seu, ligado no deles</h3>
+<ol>
+<li>Antes de comprar, confirme que o modelo deixa mudar o <strong>DNS do DHCP</strong>.</li>
+<li>Ligue a porta <strong>WAN</strong> do seu roteador em uma porta do roteador do provedor.</li>
+<li>Desligue o Wi-Fi do provedor, pelo app ou pelo suporte. Se ele continuar ligado, vira uma porta sem filtro.</li>
+<li>No seu, use o <strong>mesmo nome e a mesma senha</strong> do Wi-Fi antigo. Os aparelhos reconectam sozinhos.</li>
+<li>Ligue o LUMEN no seu roteador. A rede é outra, então o IP também muda: <a href="../../../pt/docs/quick-start/#fix-ip">fixe de novo</a>.</li>
+<li>Volte ao <a href="#steps">passo a passo</a>, agora no roteador que é seu.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">IP fixo antigo em rede nova</p>
+<p>Se o LUMEN estava com IP fixo e o painel não abre na rede nova, segure o botão BOOT por 10 segundos. Ele volta para o IP automático e apaga o PIN. Veja <a href="../../../pt/docs/light-and-buttons/#boot">Luz e botões</a>.</p>
+</div>
+<p>Enquanto isso não se resolve, proteja primeiro os <a href="../../../pt/docs/iphone/">celulares</a> e <a href="../../../pt/docs/windows/">computadores</a>. Eles não dependem do roteador.</p>
+<h2 id="off">E se o LUMEN for desligado?</h2>
+<p>A casa fica sem internet. É de propósito: tirar da tomada não abre o filtro. Ligou de novo, tudo volta em um ou dois minutos.</p>
+<h2 id="undo">Desfazer</h2>
+<p>Volte o DNS do DHCP para o que estava na foto, em geral <strong>automático</strong>, e religue o Wi-Fi dos aparelhos.</p><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/quick-start/"><small>Anterior</small>Primeiros passos</a><a class="next" href="../../../pt/docs/manual-dns/"><small>Próxima</small>TV, videogame e DNS à mão</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#what">O que você vai mudar</a></li><li><a href="#steps">Passo a passo</a></li><li><a href="#names">Cada marca chama de um jeito</a></li><li><a href="#locked">O provedor travou o roteador</a></li><li><a href="#off">E se o LUMEN for desligado?</a></li><li><a href="#undo">Desfazer</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

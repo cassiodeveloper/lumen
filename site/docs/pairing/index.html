@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pairing protocol between PC and device | LUMEN</title><meta name="description" content="How a computer and LUMEN exchange keys and talk without anyone on the network reading along or posing as either of them. Full technical reference."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="Pairing protocol between PC and device | LUMEN"><meta property="og:description" content="How a computer and LUMEN exchange keys and talk without anyone on the network reading along or posing as either of them. Full technical reference."><link rel="canonical" href="https://projetolumen.org/docs/pairing/"><meta property="og:url" content="https://projetolumen.org/docs/pairing/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pairing protocol", "description": "How a computer and LUMEN exchange keys and talk without anyone on the network reading along or posing as either of them. Full technical reference.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/pairing/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "Pairing protocol", "item": "https://projetolumen.org/docs/pairing/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/pairing/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/pairing/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/pairing/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/pairing/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/pairing/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/">Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/">Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/">How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/">HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/" aria-current=page>Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/">Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">For developers</p><h1>Pairing protocol</h1><p class="lead">How a computer and LUMEN talk without anyone on the network reading along or posing as either of them.</p><h2 id="goal">Goal</h2>
+<p>A laptop travels through many networks. Pairing makes sure it only talks to <strong>your</strong> LUMEN, and that nobody along the way can read or swap the answers.</p>
+<h2 id="keys">From code to keys</h2>
+<ol>
+<li>The panel draws 12 characters from an alphabet of 32, without <code>0</code>, <code>O</code>, <code>1</code> and <code>I</code>. That's 60 bits. They're shown as <code>XXXX-XXXX-XXXX</code>.</li>
+<li>
+<p>Both sides derive the same material, without the code ever crossing the network:</p>
+<p>```text
+PBKDF2-HMAC-SHA256(code without dashes, "LUMEN-PAIR-1", 4096 rounds) = 68 bytes</p>
+<p>bytes 0 to 3     computer identifier
+bytes 4 to 35    question key   (computer to LUMEN)
+bytes 36 to 67   answer key     (LUMEN to computer)
+```</p>
+</li>
+<li>
+<p>The first message that opens with the pending key confirms the pair. The code stops working.</p>
+</li>
+</ol>
+<p>The code expires in 10 minutes. Getting another one cancels the previous.</p>
+<h2 id="messages">Messages</h2>
+<p>UDP, port <code>5453</code>, AES-256-GCM. The content is an ordinary DNS message.</p>
+<pre><code class="language-text">question   &quot;LMN1&quot;  id[4]  nonce[12]  ciphertext  tag[16]
+answer     &quot;LMN2&quot;  nonce[12]  ciphertext  tag[16]
+</code></pre>
+<p>Authenticated data:</p>
+<ul>
+<li>in the question, the 20 header bytes;</li>
+<li>in the answer, <code>"LMN2"</code> + <code>id</code> + the nonce <strong>from the question</strong>. So an answer only fits the question that asked for it.</li>
+</ul>
+<p>A decrypted answer is at most 1232 bytes. If it doesn't fit, it comes truncated, and the computer asks the internet filter.</p>
+<p>LUMEN doesn't reply to anything that won't open with a known key. To a curious observer, the port looks closed.</p>
+<h2 id="profile">Profile</h2>
+<p>A TXT question for <code>_perfil.lumen.local</code>, made <strong>only</strong> over this channel, returns <code>catholic=0</code> or <code>catholic=1</code>. It also works as proof that the LUMEN on the other side is the right one.</p>
+<h2 id="about">Name and version</h2>
+<p>From app 0.1.7 and firmware 0.1.13 on, every question sent to LUMEN carries a local-use EDNS option (code <code>65001</code>, RFC 6891) with <code>&lt;version&gt; &lt;PC name&gt;</code>, for example <code>0.1.7 NOTEBOOK-ANA</code>. It only travels inside the encrypted channel. LUMEN accepts letters, digits, <code>-</code>, <code>_</code> and <code>.</code>, up to 31 characters for the name, and only writes it when it changes. Older firmware ignores the option.</p>
+<h2 id="home">Home network</h2>
+<p>During installation, the computer stores the router's MAC address. On any other network, it doesn't even look for LUMEN. The MAC can be copied, but whoever copies it only learns that a LUMEN exists. Without the key, they can't pose as it.</p>
+<h2 id="remove">Remove</h2>
+<p>Removing it in the panel deletes the key from LUMEN. The computer keeps filtering over the internet.</p><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/http-api/"><small>Previous</small>HTTP API</a><a class="next" href="../../docs/windows-internals/"><small>Next</small>Inside the Windows app</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#goal">Goal</a></li><li><a href="#keys">From code to keys</a></li><li><a href="#messages">Messages</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">Name and version</a></li><li><a href="#home">Home network</a></li><li><a href="#remove">Remove</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

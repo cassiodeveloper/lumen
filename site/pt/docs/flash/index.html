@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como gravar o firmware na placa ESP32-S3-ETH | LUMEN</title><meta name="description" content="Transforme uma placa Waveshare ESP32-S3-ETH em um filtro de pornografia para a casa. Grave o firmware pelo navegador, sem solda e sem instalar programa."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Como gravar o firmware na placa ESP32-S3-ETH | LUMEN"><meta property="og:description" content="Transforme uma placa Waveshare ESP32-S3-ETH em um filtro de pornografia para a casa. Grave o firmware pelo navegador, sem solda e sem instalar programa."><link rel="canonical" href="https://projetolumen.org/pt/docs/flash/"><meta property="og:url" content="https://projetolumen.org/pt/docs/flash/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Gravar o firmware na placa", "description": "Transforme uma placa Waveshare ESP32-S3-ETH em um filtro de pornografia para a casa. Grave o firmware pelo navegador, sem solda e sem instalar programa.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/flash/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Gravar o firmware na placa", "item": "https://projetolumen.org/pt/docs/flash/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/flash/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/flash/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/flash/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/flash/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/flash/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/" aria-current=page>Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Monte o seu</p><h1>Gravar o firmware na placa</h1><p class="lead">Transforme uma placa Waveshare ESP32-S3-ETH em um LUMEN. Sem solda e sem instalar programa.</p><h2 id="buy">O que comprar</h2>
+<ul>
+<li><strong>Waveshare ESP32-S3-ETH</strong>, a versão simples, com 16 MB de flash e 8 MB de PSRAM. Escolha <strong>sem</strong> pinos soldados e <strong>sem</strong> módulo PoE, se quiser usar o <a href="../../../pt/docs/case/">case</a>.</li>
+<li>Cabo USB-C <strong>de dados</strong>. Muitos cabos só carregam.</li>
+<li>Cabo de rede.</li>
+<li>Carregador USB comum.</li>
+</ul>
+<p>Não precisa de ferro de solda nem de experiência com eletrônica.</p>
+<h2 id="flash">Gravar</h2>
+<div class="admonition note">
+<p class="admonition-title">Downloads</p>
+<p>Os arquivos do firmware e do case ainda não estão públicos. Quando saírem, o link aparece aqui.</p>
+</div>
+<ol>
+<li>Baixe o arquivo que termina em <code>-esp32s3-eth-full.bin</code>.</li>
+<li>Ligue a placa no computador pelo USB-C.</li>
+<li>No Chrome ou no Edge, abra <a href="https://espressif.github.io/esptool-js/">espressif.github.io/esptool-js</a>.</li>
+<li>Clique em <strong>Connect</strong> e escolha a porta da placa.</li>
+<li>Em <strong>Flash Address</strong>, digite <code>0x0</code>.</li>
+<li>Escolha o arquivo e clique em <strong>Program</strong>.</li>
+<li>Quando terminar, tire o cabo USB, conte até 3 e coloque de novo.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">O arquivo full apaga tudo</p>
+<p>Ele serve para placa nova. Em um LUMEN já configurado, use o <code>-app-ota.bin</code> em <code>0x20000</code>, como explica <a href="../../../pt/docs/updates/#usb">Atualizar</a>.</p>
+</div>
+<h2 id="no-port">A porta não aparece</h2>
+<ol>
+<li>Troque o cabo USB. É a causa mais comum.</li>
+<li>Segure <strong>BOOT</strong>, aperte e solte <strong>RESET</strong>, solte <strong>BOOT</strong>. A placa entra em modo de gravação.</li>
+<li>Clique em <strong>Connect</strong> de novo.</li>
+</ol>
+<h2 id="next">Depois de gravar</h2>
+<ol>
+<li>Ligue o cabo de rede no roteador e espere a luz verde. O primeiro download das listas leva alguns minutos.</li>
+<li>Siga os <a href="../../../pt/docs/quick-start/#panel">Primeiros passos</a>.</li>
+</ol>
+<p>Ficou fria e sem luz? Ela ainda está em modo de gravação. Tire o USB e ponha de novo.</p><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/privacy/"><small>Anterior</small>Privacidade</a><a class="next" href="../../../pt/docs/case/"><small>Próxima</small>Imprimir o case</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#buy">O que comprar</a></li><li><a href="#flash">Gravar</a></li><li><a href="#no-port">A porta não aparece</a></li><li><a href="#next">Depois de gravar</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

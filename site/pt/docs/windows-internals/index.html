@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App do Windows por dentro: DNS e serviço | LUMEN</title><meta name="description" content="O que o serviço do LUMEN muda no Windows, onde guarda cada arquivo e como decide a qual servidor DNS perguntar em casa, na rua ou com VPN."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="App do Windows por dentro: DNS e serviço | LUMEN"><meta property="og:description" content="O que o serviço do LUMEN muda no Windows, onde guarda cada arquivo e como decide a qual servidor DNS perguntar em casa, na rua ou com VPN."><link rel="canonical" href="https://projetolumen.org/pt/docs/windows-internals/"><meta property="og:url" content="https://projetolumen.org/pt/docs/windows-internals/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "App do Windows por dentro", "description": "O que o serviço do LUMEN muda no Windows, onde guarda cada arquivo e como decide a qual servidor DNS perguntar em casa, na rua ou com VPN.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/windows-internals/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "App do Windows por dentro", "item": "https://projetolumen.org/pt/docs/windows-internals/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/windows-internals/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/windows-internals/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/windows-internals/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/windows-internals/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/windows-internals/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/" aria-current=page>App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Para desenvolvedores</p><h1>App do Windows por dentro</h1><p class="lead">O que o serviço muda no sistema, onde guarda cada coisa e como decide a quem perguntar.</p><h2 id="overview">Visão geral</h2>
+<p>Um único executável em Go. O mesmo arquivo é o instalador e o serviço <code>LUMEN</code>, que roda como SYSTEM e inicia com o Windows. Se cair, o próprio Windows o liga de novo em 1 segundo.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pasta do código</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/</code></td>
+<td>Listas, política e servidor de DNS. Roda e é testado em qualquer sistema</td>
+</tr>
+<tr>
+<td><code>cmd/lumen/</code></td>
+<td>Serviço, instalador e proteções do Windows</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">O que muda no Windows</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>O quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adaptadores de rede</td>
+<td>DNS aponta para <code>127.0.0.1</code>, ou <code>127.0.0.53</code> se a porta estiver ocupada, e <code>::1</code> no IPv6</td>
+</tr>
+<tr>
+<td>Firewall, saída</td>
+<td>Fecha 53 (DNS) e 853 (DNS sobre TLS) para fora</td>
+</tr>
+<tr>
+<td>Firewall, saída</td>
+<td>Fecha 443, 5443 e 8443 dos DNS públicos conhecidos, em IPv4 e IPv6</td>
+</tr>
+<tr>
+<td>Chrome, Edge, Brave, Vivaldi, Chromium</td>
+<td><code>DnsOverHttpsMode=off</code> e <code>BuiltInDnsClientEnabled=0</code></td>
+</tr>
+<tr>
+<td>Brave</td>
+<td><code>TorDisabled=1</code></td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td><code>DNSOverHTTPS</code> desligado e travado</td>
+</tr>
+</tbody>
+</table></div>
+<p>O valor antigo de cada item é guardado <strong>antes</strong> da mudança. A desinstalação devolve tudo.</p>
+<h2 id="who">A quem ele pergunta</h2>
+<ol>
+<li>As listas ficam no PC. O que elas bloqueiam é decidido ali mesmo.</li>
+<li><strong>Em casa:</strong> pergunta ao LUMEN pelo <a href="../../../pt/docs/pairing/">canal criptografado</a>.</li>
+<li><strong>Fora, ou se o LUMEN não responder:</strong> CleanBrowsing Family por HTTPS e, se falhar, Cloudflare for Families.</li>
+</ol>
+<p>Três silêncios seguidos do LUMEN fazem o app usar a internet por 30 segundos antes de tentar de novo.</p>
+<p>Ao contrário do firmware, o app não tem lista de liberação. Nada no PC abre um domínio adulto.</p>
+<h2 id="vpn">VPN de trabalho</h2>
+<p>Quando uma VPN conecta, o app aprende o DNS e os sufixos da empresa. Só aceita servidor em endereço privado. Então:</p>
+<ul>
+<li>nome da empresa, ou nome sem ponto: pergunta ao DNS da empresa;</li>
+<li>outros nomes: filtro familiar. Se ele disser que não existe, a resposta da empresa vale apenas quando aponta para endereço privado.</li>
+</ul>
+<p>Tailscale, ZeroTier, Twingate, NetBird, GlobalProtect Cloud, Cisco Umbrella e Azure VPN saem da lista de contornos <strong>neste app</strong>. O LUMEN de casa continua bloqueando esses nomes.</p>
+<h2 id="loop">Ritmo</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Intervalo</th>
+<th>Tarefa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 segundos</td>
+<td>Conferir o DNS dos adaptadores e a VPN</td>
+</tr>
+<tr>
+<td>20 segundos</td>
+<td>Procurar o LUMEN e informar <a href="../../../pt/docs/pairing/#about">nome e versão</a>, conferir firewall e navegadores</td>
+</tr>
+<tr>
+<td>24 horas</td>
+<td>Baixar as listas. Se falhar, de novo em 1 hora</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="files">Arquivos</h2>
+<p>Tudo em <code>C:\Program Files\LUMEN</code>, onde um usuário padrão não consegue escrever.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lumen.exe</code></td>
+<td>O programa</td>
+</tr>
+<tr>
+<td><code>estado.json</code></td>
+<td>Chave do LUMEN, rede de casa e valores antigos. Só SYSTEM e administradores leem</td>
+</tr>
+<tr>
+<td><code>listas\</code></td>
+<td>Listas em hashes, com soma de verificação</td>
+</tr>
+<tr>
+<td><code>ajuda.html</code></td>
+<td>Página de ajuda</td>
+</tr>
+<tr>
+<td><code>lumen.log</code></td>
+<td>Registro, sem nome de site. Passou de 1 MB, vira <code>lumen.log.antigo</code> ao iniciar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limites conhecidos</h2>
+<ul>
+<li>WSL e máquinas virtuais têm rede própria. O filtro neles não é garantido.</li>
+<li>VPN Always On com regras de nomes (NRPT) pode não achar nomes internos.</li>
+<li>VPN em extensão de navegador que não esteja nas listas não é barrada.</li>
+<li>Windows em ARM ainda não.</li>
+</ul><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/pairing/"><small>Anterior</small>Protocolo de pareamento</a><a class="next" href="../../../pt/docs/security/"><small>Próxima</small>Segurança</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#overview">Visão geral</a></li><li><a href="#changes">O que muda no Windows</a></li><li><a href="#who">A quem ele pergunta</a></li><li><a href="#vpn">VPN de trabalho</a></li><li><a href="#loop">Ritmo</a></li><li><a href="#files">Arquivos</a></li><li><a href="#limits">Limites conhecidos</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a DNS filter blocks porn | LUMEN</title><meta name="description" content="Follow a DNS question from the TV in the living room to the answer, and see how LUMEN decides what to block and what to let through."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="en_US"><meta property="og:title" content="How a DNS filter blocks porn | LUMEN"><meta property="og:description" content="Follow a DNS question from the TV in the living room to the answer, and see how LUMEN decides what to block and what to let through."><link rel="canonical" href="https://projetolumen.org/docs/how-it-works/"><meta property="og:url" content="https://projetolumen.org/docs/how-it-works/"><meta property="og:image" content="https://projetolumen.org/assets/og-en.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How it works", "description": "Follow a DNS question from the TV in the living room to the answer, and see how LUMEN decides what to block and what to let through.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/docs/how-it-works/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://projetolumen.org/docs/"}, {"@type": "ListItem", "position": 3, "name": "How it works", "item": "https://projetolumen.org/docs/how-it-works/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/how-it-works/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/how-it-works/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/how-it-works/">
+<script>(function(){var d=document,c='en',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../pt/docs/how-it-works/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../docs/assets/site.css"></head>
+<body data-lang="en" data-index="../../docs/assets/search-en.json" data-home="../../docs/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Docs</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../pt/docs/how-it-works/" data-set-lang="pt" aria-label="Ler em português" title="Ler em português">PT</a>
+<button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Docs"><ul><li><a data-s="index" href="../../docs/">Home</a></li><li><a href="../../extra/">Extra protection on platforms</a></li><li><a href="../../en/">LUMEN website</a></li><li><a href="https://github.com/cassiodeveloper/lumen/blob/main/README.en.md">Found a bug?</a></li></ul><h2>Get started</h2><ul><li><a data-s="quick-start" href="../../docs/quick-start/">Quick start</a></li><li><a data-s="router" href="../../docs/router/">Set up on the router</a></li><li><a data-s="manual-dns" href="../../docs/manual-dns/">TVs, consoles and manual DNS</a></li><li><a data-s="test" href="../../docs/test/">Check that it works</a></li></ul><h2>Phones and computers</h2><ul><li><a data-s="iphone" href="../../docs/iphone/">iPhone and iPad</a></li><li><a data-s="android" href="../../docs/android/">Android</a></li><li><a data-s="windows" href="../../docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../docs/ai-prompts/">AI prompts</a></li></ul><h2>The panel</h2><ul><li><a data-s="panel" href="../../docs/panel/">Get to know the panel</a></li><li><a data-s="pin" href="../../docs/pin/">PIN and recovery</a></li><li><a data-s="exceptions" href="../../docs/exceptions/">Block and unblock sites</a></li><li><a data-s="updates" href="../../docs/updates/">Update LUMEN</a></li><li><a data-s="light-and-buttons" href="../../docs/light-and-buttons/">Light and buttons</a></li></ul><h2>Help</h2><ul><li><a data-s="troubleshooting" href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a data-s="faq" href="../../docs/faq/">Frequently asked questions</a></li><li><a data-s="limits" href="../../docs/limits/">What LUMEN can&#x27;t do</a></li><li><a data-s="privacy" href="../../docs/privacy/">Privacy</a></li></ul><h2>Build your own</h2><ul><li><a data-s="flash" href="../../docs/flash/">Flash the firmware</a></li><li><a data-s="case" href="../../docs/case/">Print the case</a></li><li><a data-s="specs" href="../../docs/specs/">Specifications</a></li></ul><h2>For developers</h2><ul><li><a data-s="how-it-works" href="../../docs/how-it-works/" aria-current=page>How it works</a></li><li><a data-s="http-api" href="../../docs/http-api/">HTTP API</a></li><li><a data-s="pairing" href="../../docs/pairing/">Pairing protocol</a></li><li><a data-s="windows-internals" href="../../docs/windows-internals/">Inside the Windows app</a></li><li><a data-s="security" href="../../docs/security/">Security</a></li><li><a data-s="source" href="../../docs/source/">Source and builds</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">For developers</p><h1>How it works</h1><p class="lead">The path of a DNS question, from the TV in the living room to the answer.</p><h2 id="idea">The idea</h2>
+<p>Before opening a site, every device asks a DNS server: what's the number for this name? LUMEN answers that question instead of your provider. For an adult site, the answer is an address that leads nowhere. The rest of the traffic never goes through it.</p>
+<h2 id="order">The order of decision</h2>
+<p>For each name, the first rule that matches wins:</p>
+<ol>
+<li><strong>LUMEN's own names</strong> (<code>lumen</code>, <code>lumen.local</code>, <code>lumen.lan</code>): answers with its IP.</li>
+<li><strong>The Android filter address</strong> (<code>family-filter-dns.cleanbrowsing.org</code>): goes through. It's the only exception, and it leads to a family filter.</li>
+<li><strong>Known bypasses</strong>: encrypted DNS from Firefox and Chrome, iCloud Private Relay, Google, Quad9, NextDNS and others. Answers that the name doesn't exist.</li>
+<li><strong>Public lists</strong>: blocks.</li>
+<li><strong>Your “Always block” list</strong>: blocks, unless the name is in “Always allow”.</li>
+<li><strong>SafeSearch</strong>: swaps the address of Google, YouTube, Bing and DuckDuckGo for the safe version.</li>
+<li><strong>Everything else</strong> goes to the family filter on the internet, which may still block it.</li>
+</ol>
+<p>Your exceptions only come in at step 5. That's why no setting can open what's on the public lists.</p>
+<h2 id="answers">What each block answers</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocked site, type A</td>
+<td><code>0.0.0.0</code>, for 300 seconds</td>
+</tr>
+<tr>
+<td>Blocked site, type AAAA</td>
+<td><code>::</code>, for 300 seconds</td>
+</tr>
+<tr>
+<td>Blocked site, other types</td>
+<td>Empty answer</td>
+</tr>
+<tr>
+<td>Bypass</td>
+<td>NXDOMAIN</td>
+</tr>
+<tr>
+<td>SafeSearch</td>
+<td>CNAME to the safe address, plus its IP</td>
+</tr>
+<tr>
+<td>No internet filter answered</td>
+<td>SERVFAIL</td>
+</tr>
+<tr>
+<td>An internet answer that points to the local network</td>
+<td>NXDOMAIN, for safety</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row protects against <em>DNS rebinding</em>. The exception is <code>plex.direct</code>, which depends on it to work.</p>
+<h2 id="lists">The lists</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>List</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hagezi/dns-blocklists">HaGeZi DoH/VPN/Proxy Bypass</a></td>
+<td>Bypasses</td>
+</tr>
+<tr>
+<td><a href="https://github.com/StevenBlack/hosts">StevenBlack porn-only</a></td>
+<td>Adult content</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hagezi/dns-blocklists">HaGeZi NSFW</a></td>
+<td>Adult content</td>
+</tr>
+<tr>
+<td><a href="https://oisd.nl">OISD NSFW</a></td>
+<td>Adult content</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each domain becomes a 64-bit number (FNV-1a with a splitmix finalizer). The numbers sit sorted in PSRAM, and the lookup is a binary search. For <code>cdn.video.example.com</code>, LUMEN looks for the full name, then <code>video.example.com</code>, <code>example.com</code> and <code>com</code>. So one line covers every subdomain.</p>
+<h3 id="atomic">The swap is all or nothing</h3>
+<ol>
+<li>The current list is secured in flash, with a checksum.</li>
+<li>Questions are now answered from that copy.</li>
+<li>The four new lists are downloaded into PSRAM.</li>
+<li>Did everything work? The new one takes over and is saved. Did any fail? The previous one comes back.</li>
+</ol>
+<p>So the filter is never empty in the middle of an update. At startup, it already filters from the flash copy, even before it has a network.</p>
+<h2 id="upstream">The internet filter</h2>
+<p>What gets past the lists is asked over <strong>DNS over HTTPS</strong> (RFC 8484), with the certificate verified. Each of the 5 workers keeps a connection open. LUMEN tries the services in the panel's order and, if they all fail, the factory ones. A service that fails rests for 30 seconds before it's called again.</p>
+<p>There's no unfiltered backup. If no family filter answers, the site doesn't open.</p>
+<h2 id="safesearch">SafeSearch</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>You open</th>
+<th>LUMEN answers with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google, in any country</td>
+<td><code>forcesafesearch.google.com</code></td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td><code>restrict.youtube.com</code></td>
+</tr>
+<tr>
+<td>Bing</td>
+<td><code>strict.bing.com</code></td>
+</tr>
+<tr>
+<td>DuckDuckGo</td>
+<td><code>safe.duckduckgo.com</code></td>
+</tr>
+</tbody>
+</table></div><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/specs/"><small>Previous</small>Specifications</a><a class="next" href="../../docs/http-api/"><small>Next</small>HTTP API</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#idea">The idea</a></li><li><a href="#order">The order of decision</a></li><li><a href="#answers">What each block answers</a></li><li><a href="#lists">The lists</a></li><li><a href="#upstream">The internet filter</a></li><li><a href="#safesearch">SafeSearch</a></li></ul></aside></div>
+<script src="../../docs/assets/site.js"></script></body></html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como bloquear pornografia no PC com Windows | LUMEN</title><meta name="description" content="Um serviço do Windows que filtra pornografia em casa e na rua, e continua protegendo o computador mesmo se alguém trocar o DNS. Veja como instalar."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Como bloquear pornografia no PC com Windows | LUMEN"><meta property="og:description" content="Um serviço do Windows que filtra pornografia em casa e na rua, e continua protegendo o computador mesmo se alguém trocar o DNS. Veja como instalar."><link rel="canonical" href="https://projetolumen.org/pt/docs/windows/"><meta property="og:url" content="https://projetolumen.org/pt/docs/windows/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Windows", "description": "Um serviço do Windows que filtra pornografia em casa e na rua, e continua protegendo o computador mesmo se alguém trocar o DNS. Veja como instalar.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/windows/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Windows", "item": "https://projetolumen.org/pt/docs/windows/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/windows/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/windows/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/windows/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/windows/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/windows/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/">TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/" aria-current=page>Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Celular e computador</p><h1>Windows</h1><p class="lead">Um serviço que protege o PC em casa e na rua, e continua protegendo se alguém trocar o DNS.</p><h2 id="before">Antes</h2>
+<ul>
+<li>Windows 10 ou 11 em PC comum. Ainda não funciona em PC com chip ARM.</li>
+<li>O LUMEN ligado, na mesma rede, na versão <strong>0.1.12</strong> ou mais nova.</li>
+<li>A VPN desligada durante a instalação. Depois pode ligar.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Downloads</p>
+<p>Os arquivos do firmware e do case ainda não estão públicos. Quando saírem, o link aparece aqui.</p>
+</div>
+<h2 id="install">Instalar</h2>
+<ol>
+<li>Clique no <code>.zip</code> com o botão direito e escolha <strong>Extrair Tudo</strong>.</li>
+<li>Dê dois cliques no <code>LUMEN-Windows.exe</code>.</li>
+<li>Se aparecer a tela azul <strong>O Windows protegeu o computador</strong>, clique em <strong>Mais informações</strong> e em <strong>Executar assim mesmo</strong>. O programa ainda não tem assinatura digital.</li>
+<li>O Windows pergunta se o app pode fazer alterações. Clique em <strong>Sim</strong>.</li>
+<li>Na janela preta, digite <code>1</code> e aperte <strong>Enter</strong>.</li>
+<li>Se ele não achar o LUMEN sozinho, digite o IP do LUMEN.</li>
+<li>Quando ele pedir o código, deixe essa janela aberta e abra o painel no navegador.</li>
+<li>
+<p>Clique em <strong>Instalação</strong> e, em <strong>Computadores com o app</strong>, em <strong>Gerar código</strong>.</p>
+<p><img alt="Cartão Computadores com o app, com um código gerado" src="../../../docs/assets/img/pair-pt.png" width="880" height="412" loading="lazy" /></p>
+</li>
+<li>
+<p>Digite o código na janela preta e aperte <strong>Enter</strong>. Tem que aparecer <strong>Ligado</strong>. O código vale 10 minutos e uma vez só.</p>
+</li>
+<li>Espere aparecer <strong>Pronto</strong>. Se algo falhar, o instalador avisa e desfaz tudo.</li>
+<li>Feche e abra o navegador.</li>
+<li>No painel, em <strong>Aparelho</strong>, o nome do PC aparece em <strong>App nos computadores</strong> com a etiqueta <strong>Ligado</strong>, em até 30 segundos.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Não tem o LUMEN em casa?</p>
+<p>Quando ele pedir o IP ou o código, aperte só <strong>Enter</strong>. O PC fica protegido pelo filtro da internet, e você liga ao LUMEN depois, com a opção 4.</p>
+</div>
+<h2 id="check">Conferir</h2>
+<p>Abra o <code>LUMEN-Windows.exe</code>, digite <code>2</code> e aperte <strong>Enter</strong>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aparece</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protegendo</td>
+<td>Site comum abre, site adulto não</td>
+</tr>
+<tr>
+<td>ligado em [IP], com conversa criptografada</td>
+<td>Está em casa, falando com o seu LUMEN</td>
+</tr>
+<tr>
+<td>usando o filtro de rua</td>
+<td>Está fora de casa. Continua protegido</td>
+</tr>
+<tr>
+<td>ainda nao ligado a este computador</td>
+<td>Protegido, mas falta o código. Use a opção 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>O app trabalha em silêncio: não tem ícone nem janela. O navegador vai dizer <strong>gerenciado pela sua organização</strong>. É o LUMEN travando o DNS secreto dele.</p>
+<h2 id="does">O que ele faz</h2>
+<ul>
+<li>Confere o DNS do Windows a cada 5 segundos. Trocou, ele destroca.</li>
+<li>Fecha no firewall os caminhos conhecidos para outro DNS.</li>
+<li>Desliga o DNS criptografado próprio do Chrome, Edge, Brave, Vivaldi e Firefox.</li>
+<li>Quando bloqueia um site adulto, abre uma página de ajuda com uma respiração guiada de um minuto. No máximo uma vez a cada 30 minutos.</li>
+<li>Se o serviço para, a internet do PC para junto. Na dúvida, ele bloqueia.</li>
+</ul>
+<h2 id="vpn">VPN do trabalho</h2>
+<p>VPN de trabalho funciona com o filtro ligado. O DNS da empresa responde só pelos nomes de dentro da empresa. O resto continua filtrado. VPN comercial, como NordVPN, e proxy seguem bloqueados.</p>
+<p>Se a rede da empresa bloquear o filtro familiar, os sites públicos param enquanto a VPN estiver ligada. É o lado que bloqueia.</p>
+<h2 id="update">Atualizar</h2>
+<p>Baixe a versão nova e repita os passos 1 a 5. Ele atualiza por cima, mantém a ligação com o LUMEN e volta para a versão anterior se algo falhar. Atualize sempre o LUMEN primeiro.</p>
+<h2 id="move">Mudou de casa ou de roteador</h2>
+<p>O PC só procura o LUMEN na rede onde foi instalado. Na rede nova:</p>
+<ol>
+<li>Ligue o LUMEN e o PC.</li>
+<li>Abra o <code>LUMEN-Windows.exe</code>, digite <code>4</code> e aperte <strong>Enter</strong>.</li>
+<li>Digite <code>sim</code> e aperte <strong>Enter</strong>.</li>
+</ol>
+<h2 id="stronger">Deixe mais forte</h2>
+<p>Uma conta de <strong>administrador</strong> consegue desinstalar o LUMEN. Para fechar essa porta:</p>
+<ol>
+<li>Crie uma segunda conta de administrador no Windows.</li>
+<li>Peça a alguém de confiança para definir a senha dela e guardar.</li>
+<li>Transforme a conta do dia a dia em <strong>usuário padrão</strong>.</li>
+</ol>
+<p>Se quem precisa de proteção é você, esse é o passo que mais ajuda nos dias ruins.</p>
+<h2 id="uninstall">Desinstalar</h2>
+<p>Opção <code>3</code> do mesmo programa. O DNS e os navegadores voltam ao que eram. Precisa de conta de administrador.</p>
+<h2 id="log">Registro</h2>
+<p>Fica em <code>C:\Program Files\LUMEN\lumen.log</code>. Não guarda nome de site.</p><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/android/"><small>Anterior</small>Android</a><a class="next" href="../../../pt/docs/ai-prompts/"><small>Próxima</small>Prompts para IA</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#before">Antes</a></li><li><a href="#install">Instalar</a></li><li><a href="#check">Conferir</a></li><li><a href="#does">O que ele faz</a></li><li><a href="#vpn">VPN do trabalho</a></li><li><a href="#update">Atualizar</a></li><li><a href="#move">Mudou de casa ou de roteador</a></li><li><a href="#stronger">Deixe mais forte</a></li><li><a href="#uninstall">Desinstalar</a></li><li><a href="#log">Registro</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>

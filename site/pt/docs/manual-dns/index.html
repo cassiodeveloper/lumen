@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como mudar o DNS da TV, videogame e PC | LUMEN</title><meta name="description" content="Seu roteador não deixa mudar o DNS? Configure o filtro à mão na TV, no videogame e em outros aparelhos que não aceitam aplicativo. Vale dentro de casa."><meta property="og:type" content="article"><meta property="og:site_name" content="LUMEN"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Como mudar o DNS da TV, videogame e PC | LUMEN"><meta property="og:description" content="Seu roteador não deixa mudar o DNS? Configure o filtro à mão na TV, no videogame e em outros aparelhos que não aceitam aplicativo. Vale dentro de casa."><link rel="canonical" href="https://projetolumen.org/pt/docs/manual-dns/"><meta property="og:url" content="https://projetolumen.org/pt/docs/manual-dns/"><meta property="og:image" content="https://projetolumen.org/assets/og-pt.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TV, videogame e DNS à mão", "description": "Seu roteador não deixa mudar o DNS? Configure o filtro à mão na TV, no videogame e em outros aparelhos que não aceitam aplicativo. Vale dentro de casa.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "LUMEN"}, "mainEntityOfPage": "https://projetolumen.org/pt/docs/manual-dns/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "LUMEN", "item": "https://projetolumen.org/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://projetolumen.org/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "TV, videogame e DNS à mão", "item": "https://projetolumen.org/pt/docs/manual-dns/"}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E"><link rel="alternate" hreflang="pt-BR" href="https://projetolumen.org/pt/docs/manual-dns/"><link rel="alternate" hreflang="en" href="https://projetolumen.org/docs/manual-dns/"><link rel="alternate" hreflang="x-default" href="https://projetolumen.org/docs/manual-dns/">
+<script>(function(){var d=document,c='pt',s=null;try{s=localStorage.getItem('lumen.lang');var t=localStorage.getItem('lumen.theme');if(t)d.documentElement.dataset.theme=t}catch(e){}
+var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==='pt'||w==='en')){location.replace('../../../docs/manual-dns/'+(location.protocol==='file:'?'index.html':'')+location.hash)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../../../docs/assets/site.css"></head>
+<body data-lang="pt" data-index="../../../docs/assets/search-pt.json" data-home="../../../pt/docs/">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><button class="ib" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="brand" href="../../../pt/docs/"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="var(--ink)"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#5BE3A0"/></svg><b>LUMEN</b><span>Documentação</span></a>
+<div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Buscar na documentação" aria-label="Buscar na documentação" autocomplete="off" aria-controls="hits"><kbd>/</kbd><div id="hits" hidden></div></div>
+<a class="lang" href="../../../docs/manual-dns/" data-set-lang="en" aria-label="Read in English" title="Read in English">EN</a>
+<button class="ib" id="theme" aria-label="Trocar tema claro ou escuro" title="Trocar tema claro ou escuro"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg></button></header>
+<div class="wrap"><nav id="side" aria-label="Documentação"><ul><li><a data-s="index" href="../../../pt/docs/">Início</a></li><li><a href="../../../pt/extra/">Proteção extra nas plataformas</a></li><li><a href="../../../">Site do LUMEN</a></li><li><a href="https://github.com/cassiodeveloper/lumen#readme">Encontrou um bug?</a></li></ul><h2>Comece aqui</h2><ul><li><a data-s="quick-start" href="../../../pt/docs/quick-start/">Primeiros passos</a></li><li><a data-s="router" href="../../../pt/docs/router/">Instalar no roteador</a></li><li><a data-s="manual-dns" href="../../../pt/docs/manual-dns/" aria-current=page>TV, videogame e DNS à mão</a></li><li><a data-s="test" href="../../../pt/docs/test/">Conferir se funciona</a></li></ul><h2>Celular e computador</h2><ul><li><a data-s="iphone" href="../../../pt/docs/iphone/">iPhone e iPad</a></li><li><a data-s="android" href="../../../pt/docs/android/">Android</a></li><li><a data-s="windows" href="../../../pt/docs/windows/">Windows</a></li><li><a data-s="ai-prompts" href="../../../pt/docs/ai-prompts/">Prompts para IA</a></li></ul><h2>O painel</h2><ul><li><a data-s="panel" href="../../../pt/docs/panel/">Conhecer o painel</a></li><li><a data-s="pin" href="../../../pt/docs/pin/">PIN e recuperação</a></li><li><a data-s="exceptions" href="../../../pt/docs/exceptions/">Bloquear e liberar sites</a></li><li><a data-s="updates" href="../../../pt/docs/updates/">Atualizar o LUMEN</a></li><li><a data-s="light-and-buttons" href="../../../pt/docs/light-and-buttons/">Luz e botões</a></li></ul><h2>Ajuda</h2><ul><li><a data-s="troubleshooting" href="../../../pt/docs/troubleshooting/">Resolver problemas</a></li><li><a data-s="faq" href="../../../pt/docs/faq/">Perguntas frequentes</a></li><li><a data-s="limits" href="../../../pt/docs/limits/">O que o LUMEN não faz</a></li><li><a data-s="privacy" href="../../../pt/docs/privacy/">Privacidade</a></li></ul><h2>Monte o seu</h2><ul><li><a data-s="flash" href="../../../pt/docs/flash/">Gravar o firmware na placa</a></li><li><a data-s="case" href="../../../pt/docs/case/">Imprimir o case</a></li><li><a data-s="specs" href="../../../pt/docs/specs/">Especificações</a></li></ul><h2>Para desenvolvedores</h2><ul><li><a data-s="how-it-works" href="../../../pt/docs/how-it-works/">Como funciona</a></li><li><a data-s="http-api" href="../../../pt/docs/http-api/">API HTTP</a></li><li><a data-s="pairing" href="../../../pt/docs/pairing/">Protocolo de pareamento</a></li><li><a data-s="windows-internals" href="../../../pt/docs/windows-internals/">App do Windows por dentro</a></li><li><a data-s="security" href="../../../pt/docs/security/">Segurança</a></li><li><a data-s="source" href="../../../pt/docs/source/">Código e compilação</a></li></ul></nav>
+<main id="main" class=""><p class="crumb">Comece aqui</p><h1>TV, videogame e DNS à mão</h1><p class="lead">Para aparelhos que não aceitam app, quando o roteador não pode ser mudado. Vale só dentro de casa.</p><div class="admonition note">
+<p class="admonition-title">Mudou o roteador? Pule esta página</p>
+<p>Se o <a href="../../../pt/docs/router/">roteador</a> já entrega o DNS do LUMEN, a TV e o videogame estão protegidos sem mexer neles.</p>
+</div>
+<h2 id="rule">A regra</h2>
+<ol>
+<li>Nas configurações de rede do aparelho, mude o DNS de automático para <strong>manual</strong>.</li>
+<li>Coloque o <strong>IP do LUMEN</strong>, e só ele. Se houver um segundo campo obrigatório, repita o mesmo número.</li>
+<li>Se o aparelho exigir também IP, máscara e gateway, anote os valores atuais antes e repita os mesmos.</li>
+<li>Abra <code>http://lumen.lan</code> no navegador do aparelho. Se ele não tiver navegador, abra um app que use internet: tem que funcionar, e o número de consultas no painel tem que subir.</li>
+</ol>
+<h2 id="where">Onde fica em cada sistema</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Caminho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 11</td>
+<td>Configurações, Rede e internet, sua rede, Atribuição de servidor DNS, Editar, Manual, IPv4</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Ajustes do Sistema, Rede, sua rede, Detalhes, DNS. Adicione o IP do LUMEN e remova os outros</td>
+</tr>
+<tr>
+<td>iPhone e iPad</td>
+<td>Ajustes, Wi-Fi, o (i) da sua rede, Configurar DNS, Manual</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Wi-Fi, sua rede, Editar, Avançado, IP estático, DNS 1</td>
+</tr>
+<tr>
+<td>Smart TV</td>
+<td>Rede, Status ou Configurações de IP, DNS, Inserir manualmente</td>
+</tr>
+<tr>
+<td>PlayStation, Xbox, Switch</td>
+<td>Configurações de rede, sua conexão, Configuração manual de DNS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os nomes mudam com a marca e a versão. O <a href="../../../pt/docs/ai-prompts/#tv">prompt para TV e videogame</a> resolve com uma foto da tela.</p>
+<div class="admonition warning">
+<p class="admonition-title">É a forma mais fraca</p>
+<p>Quem mexe nas configurações desfaz. Para celular e PC, prefira o <a href="../../../pt/docs/iphone/">perfil</a> e o <a href="../../../pt/docs/windows/">app</a>, que também funcionam na rua.</p>
+</div><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/router/"><small>Anterior</small>Instalar no roteador</a><a class="next" href="../../../pt/docs/test/"><small>Próxima</small>Conferir se funciona</a></nav></main>
+<aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#rule">A regra</a></li><li><a href="#where">Onde fica em cada sistema</a></li></ul></aside></div>
+<script src="../../../docs/assets/site.js"></script></body></html>
