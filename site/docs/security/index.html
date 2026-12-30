@@ -23,20 +23,23 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <li>After every 3 mistakes, a 5-minute wait. The mistake is counted in flash <strong>before</strong> the check, so unplugging doesn't buy new tries.</li>
 <li>Without the PIN, only the version and the waiting time are visible.</li>
 <li>An <code>HttpOnly</code>, <code>SameSite=Strict</code> cookie, a custom header against CSRF, and a <code>Host</code> check against DNS rebinding.</li>
-<li>Changing the IP or gateway asks for the PIN again, because the gateway sees all of the device's traffic. So does getting a new recovery code.</li>
+<li>Changing the IP or gateway asks for the PIN again, because the gateway sees all of the device's traffic. So do changing the PIN and getting a new recovery code.</li>
 </ul>
 <p><strong>DNS</strong></p>
 <ul>
 <li>Always over HTTPS on the way out, with a verified certificate and a fixed address.</li>
-<li>Internet answers that point inside your network are refused.</li>
-<li>Only family filters are accepted as upstream.</li>
+<li>Internet answers that point inside your network are refused, also when the address is a hint in an HTTPS record or sits inside an IPv6 one.</li>
+<li>Only family filters are accepted as upstream. If they all go down, the <a href="../../docs/how-it-works/#fallback">backup</a> takes over, with the lists still blocking.</li>
 </ul>
 <p><strong>Computers</strong></p>
 <ul>
 <li>An AES-256-GCM channel, with one key per direction and per computer. See <a href="../../docs/pairing/">Pairing</a>.</li>
+<li>A recorded question sent again by another machine does not make the PC look connected.</li>
 </ul>
 <p><strong>Updates</strong></p>
 <ul>
+<li>From 0.1.16 on, the board only accepts updates signed with the same key as the running firmware. The private key isn't kept on GitHub: whoever breaks into the repository can't sign a fake version.</li>
+<li>A version that is the same or older is refused, even if signed.</li>
 <li>Downloaded over HTTPS. The firmware refuses images from another project and goes back to the previous version if the new one doesn't finish starting.</li>
 </ul>
 <h2 id="gaps">What's still missing</h2>
@@ -49,12 +52,8 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </thead>
 <tbody>
 <tr>
-<td>Unsigned firmware</td>
-<td>Whoever controls the release repository controls the update</td>
-</tr>
-<tr>
 <td>No Secure Boot</td>
-<td>Whoever holds the board can reflash it</td>
+<td>Whoever holds the board can reflash it over USB, even with fake firmware</td>
 </tr>
 <tr>
 <td>Panel over HTTP</td>
@@ -70,7 +69,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </tr>
 </tbody>
 </table></div>
-<p>Firmware signing and Secure Boot are planned for the production version.</p>
+<p>The signature protects the <strong>Update</strong> button, not the USB cable. Secure Boot is left for a future version.</p>
 <h2 id="advice">Good habits</h2>
 <ul>
 <li>Don't open router ports to LUMEN.</li>
@@ -80,6 +79,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <li>Download firmware and the app only from the official address.</li>
 </ul>
 <h2 id="report">Found a flaw?</h2>
-<p>Don't publish the details before it's fixed. Report it privately on <a href="https://github.com/cassiodeveloper/lumen/security/advisories/new">GitHub</a>: only the people who run the project can read it. You need an account there. GitHub asks for at least one CWE, the code for the type of flaw. Not sure which? Use <strong>CWE-693</strong> if the filter was bypassed, or <strong>CWE-287</strong> if it involves the PIN or access to the panel. We correct it later if needed.</p><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/windows-internals/"><small>Previous</small>Inside the Windows app</a><a class="next" href="../../docs/source/"><small>Next</small>Source and builds</a></nav></main>
+<p>Don't publish the details before it's fixed. Report it privately on <a href="https://github.com/cassiodeveloper/lumen/security/advisories/new">GitHub</a>: only the people who run the project can read it. You need an account there. GitHub asks for at least one CWE, the code for the type of flaw. Not sure which? Use <strong>CWE-693</strong> if the filter was bypassed, or <strong>CWE-287</strong> if it involves the PIN or access to the panel. We correct it later if needed.</p><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/windows-internals/"><small>Previous</small>Inside the Windows app</a><a class="next" href="../../docs/source/"><small>Next</small>Source and builds</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#done">What already protects you</a></li><li><a href="#gaps">What&#x27;s still missing</a></li><li><a href="#advice">Good habits</a></li><li><a href="#report">Found a flaw?</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

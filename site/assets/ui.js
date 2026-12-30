@@ -10,7 +10,7 @@
   // Prices by language: reais on the PT page, dollars on the EN page. Change them only here and run the generator (it copies the EN ones).
   const PRICES = { pt: { case: 89 }, en: { case: 49 } };
   // Repository link. Empty = the button says "GitHub coming soon".
-  const GITHUB = '';
+  const GITHUB = 'https://github.com/cassiodeveloper/lumen/releases/latest';
   const L = window.LUMEN, t = L.t;
   const money = p => { const en = L.lang === 'en', v = PRICES[en ? 'en' : 'pt'][p]; return (en ? 'US$ ' : 'R$ ') + v.toLocaleString(en ? 'en-US' : 'pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0 }); };
 

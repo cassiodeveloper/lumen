@@ -79,6 +79,11 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td>To find the site's address</td>
 </tr>
 <tr>
+<td>Cloudflare or Google, only on <a href="../../docs/how-it-works/#fallback">backup</a></td>
+<td>The name of the allowed site and your home's IP</td>
+<td>To keep the internet working when no family filter answers</td>
+</tr>
+<tr>
 <td>GitHub and OISD</td>
 <td>List downloads</td>
 <td>To update the blocking</td>
@@ -96,7 +101,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </tbody>
 </table></div>
 <p>What the local lists block never leaves. Questions to the filter use HTTPS with a verified certificate, so your provider can't read site names <strong>at that step</strong>.</p>
-<p>Each service has its own policy: <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>, <a href="https://cleanbrowsing.org/privacy">CleanBrowsing</a> and <a href="https://adguard-dns.io/en/privacy.html">AdGuard</a>.</p>
+<p>Each service has its own policy: <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>, <a href="https://cleanbrowsing.org/privacy">CleanBrowsing</a>, <a href="https://adguard-dns.io/en/privacy.html">AdGuard</a> and <a href="https://developers.google.com/speed/public-dns/privacy">Google</a>.</p>
 <h2 id="phone">Phones with the profile</h2>
 <p>iPhones and Android phones with the profile ask <strong>CleanBrowsing</strong> directly, at home and away. LUMEN doesn't see those questions.</p>
 <h2 id="windows">PCs with the app</h2>
@@ -105,6 +110,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <li>At home, it tells LUMEN what it blocked, so the panel's counter is right. It also sends the PC's name and the app version, so the panel can show them. None of that happens away from home.</li>
 <li>The log on disk doesn't store site names.</li>
 <li>The help page is a file on the PC itself. It tells nobody anything.</li>
-</ul><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/limits/"><small>Previous</small>What LUMEN can&#x27;t do</a><a class="next" href="../../docs/flash/"><small>Next</small>Flash the firmware</a></nav></main>
+</ul><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/limits/"><small>Previous</small>What LUMEN can&#x27;t do</a><a class="next" href="../../docs/flash/"><small>Next</small>Flash the firmware</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#summary">In short</a></li><li><a href="#stored">What stays on the device</a></li><li><a href="#out">What leaves home</a></li><li><a href="#phone">Phones with the profile</a></li><li><a href="#windows">PCs with the app</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

@@ -44,6 +44,7 @@ resposta   &quot;LMN2&quot;  nonce[12]  texto cifrado  tag[16]
 <li>na resposta, <code>"LMN2"</code> + <code>id</code> + o nonce <strong>da pergunta</strong>. Assim uma resposta só serve para a pergunta que a pediu.</li>
 </ul>
 <p>A resposta aberta tem no máximo 1232 bytes. Se não couber, vem truncada, e o computador pergunta ao filtro da internet.</p>
+<p>A partir do app 0.1.9 e do firmware 0.1.17, os 8 primeiros bytes do nonce da pergunta são um contador: o relógio do PC em nanossegundos desde 1970, big endian, sempre maior que o último. O LUMEN responde a uma pergunta repetida ou atrasada, mas não conta nem marca o PC como ligado.</p>
 <p>O LUMEN não responde a nada que não abra com uma chave conhecida. Para um curioso, a porta parece fechada.</p>
 <h2 id="profile">Perfil</h2>
 <p>Uma pergunta TXT por <code>_perfil.lumen.local</code>, feita <strong>só</strong> por esse canal, devolve <code>catholic=0</code> ou <code>catholic=1</code>. Serve também como teste de que o LUMEN do outro lado é o certo.</p>
@@ -52,6 +53,6 @@ resposta   &quot;LMN2&quot;  nonce[12]  texto cifrado  tag[16]
 <h2 id="home">Rede de casa</h2>
 <p>Na instalação, o computador guarda o endereço MAC do roteador. Em outra rede, ele nem procura o LUMEN. O MAC pode ser copiado, mas quem copiar descobre apenas que existe um LUMEN. Sem a chave, não consegue se passar por ele.</p>
 <h2 id="remove">Remover</h2>
-<p>Remover no painel apaga a chave do LUMEN. O computador continua filtrando pela internet.</p><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/http-api/"><small>Anterior</small>API HTTP</a><a class="next" href="../../../pt/docs/windows-internals/"><small>Próxima</small>App do Windows por dentro</a></nav></main>
+<p>Remover no painel apaga a chave do LUMEN. <a href="../../../pt/docs/light-and-buttons/#boot">Segurar o BOOT</a> remove todos. O computador continua filtrando pela internet.</p><p class="meta">Atualizado em 30 de dezembro de 2026. Firmware 0.1.17, app Windows 0.1.9.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/http-api/"><small>Anterior</small>API HTTP</a><a class="next" href="../../../pt/docs/windows-internals/"><small>Próxima</small>App do Windows por dentro</a></nav></main>
 <aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#goal">Objetivo</a></li><li><a href="#keys">Do código às chaves</a></li><li><a href="#messages">Mensagens</a></li><li><a href="#profile">Perfil</a></li><li><a href="#about">Nome e versão</a></li><li><a href="#home">Rede de casa</a></li><li><a href="#remove">Remover</a></li></ul></aside></div>
 <script src="../../../docs/assets/site.js"></script></body></html>

@@ -58,7 +58,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td>CNAME para o endereço seguro, mais o IP dele</td>
 </tr>
 <tr>
-<td>Nenhum filtro da internet respondeu</td>
+<td>Nem os filtros da internet nem a contingência responderam</td>
 <td>SERVFAIL</td>
 </tr>
 <tr>
@@ -106,7 +106,16 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <p>Por isso o filtro nunca fica vazio no meio de uma atualização. Ao ligar, ele já filtra com a cópia da flash, antes mesmo de ter rede.</p>
 <h2 id="upstream">O filtro da internet</h2>
 <p>O que passa pelas listas é perguntado por <strong>DNS sobre HTTPS</strong> (RFC 8484), com o certificado conferido. Cada um dos 5 trabalhadores mantém uma conexão aberta. O LUMEN tenta os serviços na ordem do painel e, se todos falharem, os de fábrica. Quem falha descansa 30 segundos antes de ser chamado de novo.</p>
-<p>Não existe reserva sem filtro. Se nenhum filtro familiar responder, o site não abre.</p>
+<h3 id="fallback">Contingência</h3>
+<p>Todos os filtros familiares ficaram mudos por mais de 20 segundos? Para a casa não ficar sem internet, o LUMEN passa a usar um DNS comum, da Cloudflare ou do Google, também criptografado e com certificado conferido.</p>
+<ul>
+<li><strong>Continua valendo:</strong> as listas da placa, a sua lista “Sempre bloquear”, o bloqueio de contornos e o SafeSearch.</li>
+<li><strong>O que se perde:</strong> a segunda checagem, do filtro familiar. Um site adulto que não esteja nas listas pode abrir.</li>
+<li><strong>Como você sabe:</strong> a luz fica âmbar e o painel mostra <strong>Em contingência</strong>.</li>
+<li><strong>Como volta:</strong> sozinho. O LUMEN procura os filtros a cada 5 segundos.</li>
+</ul>
+<p>Se a placa ainda não tem nenhuma lista, a contingência fica fechada para a casa, porque não sobraria barreira nenhuma. Ela serve só para o LUMEN baixar as listas. E se a sua rede bloquear também esses dois serviços, os sites não abrem.</p>
+<p>A contingência existe a partir da versão 0.1.16.</p>
 <h2 id="safesearch">SafeSearch</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -133,6 +142,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td><code>safe.duckduckgo.com</code></td>
 </tr>
 </tbody>
-</table></div><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/specs/"><small>Anterior</small>Especificações</a><a class="next" href="../../../pt/docs/http-api/"><small>Próxima</small>API HTTP</a></nav></main>
+</table></div><p class="meta">Atualizado em 30 de dezembro de 2026. Firmware 0.1.17, app Windows 0.1.9.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/specs/"><small>Anterior</small>Especificações</a><a class="next" href="../../../pt/docs/http-api/"><small>Próxima</small>API HTTP</a></nav></main>
 <aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#idea">A ideia</a></li><li><a href="#order">A ordem de decisão</a></li><li><a href="#answers">O que cada bloqueio responde</a></li><li><a href="#lists">As listas</a></li><li><a href="#upstream">O filtro da internet</a></li><li><a href="#safesearch">SafeSearch</a></li></ul></aside></div>
 <script src="../../../docs/assets/site.js"></script></body></html>

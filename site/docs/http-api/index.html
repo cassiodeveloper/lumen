@@ -106,12 +106,12 @@ curl -b lumen.txt http://$IP/api/status
 <h2 id="status">Status</h2>
 <p><code>GET /api/status</code>. Without a session, it only returns <code>version</code>, <code>authed</code>, <code>lockout</code> and, without an owner, <code>setup</code>. With one:</p>
 <pre><code class="language-json">{
-  &quot;version&quot;: &quot;0.1.15&quot;, &quot;ip&quot;: &quot;192.168.1.50&quot;, &quot;uptime&quot;: 187400,
+  &quot;version&quot;: &quot;0.1.17&quot;, &quot;ip&quot;: &quot;192.168.1.50&quot;, &quot;uptime&quot;: 187400,
   &quot;authed&quot;: true, &quot;lockout&quot;: 0, &quot;wizard&quot;: false,
   &quot;hashes&quot;: 689171, &quot;last_update&quot;: 1798470000, &quot;updating&quot;: false,
   &quot;error&quot;: &quot;&quot;, &quot;kept&quot;: false,
-  &quot;safesearch&quot;: true, &quot;block_bypass&quot;: true, &quot;upstream&quot;: &quot;1.1.1.3&quot;,
-  &quot;fw&quot;: {&quot;state&quot;: &quot;idle&quot;, &quot;available&quot;: false, &quot;latest&quot;: &quot;0.1.15&quot;, &quot;error&quot;: &quot;&quot;},
+  &quot;safesearch&quot;: true, &quot;block_bypass&quot;: true, &quot;upstream&quot;: &quot;1.1.1.3&quot;, &quot;fallback&quot;: false,
+  &quot;fw&quot;: {&quot;state&quot;: &quot;idle&quot;, &quot;available&quot;: false, &quot;latest&quot;: &quot;0.1.17&quot;, &quot;error&quot;: &quot;&quot;},
   &quot;stats&quot;: {&quot;queries&quot;: 18342, &quot;blocked&quot;: 611, &quot;bypass&quot;: 204, &quot;safesearch&quot;: 902,
             &quot;forwarded&quot;: 16625, &quot;timeouts&quot;: 3, &quot;servfail&quot;: 3, &quot;others&quot;: 17120},
   &quot;lists&quot;: [{&quot;url&quot;: &quot;https://…&quot;, &quot;on&quot;: true, &quot;count&quot;: 15210, &quot;prev&quot;: 15210, &quot;ok&quot;: true}]
@@ -119,6 +119,7 @@ curl -b lumen.txt http://$IP/api/status
 </code></pre>
 <ul>
 <li><code>kept</code>: the last update failed and the previous list was kept.</li>
+<li><code>fallback</code>: <code>true</code> while the <a href="../../docs/how-it-works/#fallback">backup</a> is in use. Exists from 0.1.16 on.</li>
 <li><code>wizard</code>: the assistant was started and not finished.</li>
 <li><code>stats.others</code>: UDP questions from other devices. <code>0</code> means the home isn't using LUMEN yet.</li>
 <li><code>fw.state</code>: <code>idle</code>, <code>checking</code>, <code>updating</code> or <code>error</code>.</li>
@@ -197,8 +198,8 @@ curl -b lumen.txt http://$IP/api/status
 </tr>
 <tr>
 <td><code>POST /api/pin</code></td>
-<td><code>{"pin"}</code></td>
-<td>Changes the PIN and ends the other sessions</td>
+<td><code>{"current", "pin"}</code></td>
+<td>Changes the PIN and ends the other sessions. <code>403</code> if the current one is wrong, and it counts as a try</td>
 </tr>
 <tr>
 <td><code>POST /api/reboot</code></td>
@@ -272,6 +273,6 @@ curl -b lumen.txt http://$IP/api/status
 <td>The panel's QR generator</td>
 </tr>
 </tbody>
-</table></div><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/how-it-works/"><small>Previous</small>How it works</a><a class="next" href="../../docs/pairing/"><small>Next</small>Pairing protocol</a></nav></main>
+</table></div><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/how-it-works/"><small>Previous</small>How it works</a><a class="next" href="../../docs/pairing/"><small>Next</small>Pairing protocol</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#rules">Ground rules</a></li><li><a href="#login">Sign in</a></li><li><a href="#setup">First access</a></li><li><a href="#status">Status</a></li><li><a href="#recent">Recent blocks</a></li><li><a href="#config">Configuration</a></li><li><a href="#actions">Actions</a></li><li><a href="#pair">Computers</a></li><li><a href="#public">Pages without a PIN</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

@@ -106,12 +106,12 @@ curl -b lumen.txt http://$IP/api/status
 <h2 id="status">Estado</h2>
 <p><code>GET /api/status</code>. Sem sessão, devolve só <code>version</code>, <code>authed</code>, <code>lockout</code> e, sem dono, <code>setup</code>. Com sessão:</p>
 <pre><code class="language-json">{
-  &quot;version&quot;: &quot;0.1.15&quot;, &quot;ip&quot;: &quot;192.168.1.50&quot;, &quot;uptime&quot;: 187400,
+  &quot;version&quot;: &quot;0.1.17&quot;, &quot;ip&quot;: &quot;192.168.1.50&quot;, &quot;uptime&quot;: 187400,
   &quot;authed&quot;: true, &quot;lockout&quot;: 0, &quot;wizard&quot;: false,
   &quot;hashes&quot;: 689171, &quot;last_update&quot;: 1798470000, &quot;updating&quot;: false,
   &quot;error&quot;: &quot;&quot;, &quot;kept&quot;: false,
-  &quot;safesearch&quot;: true, &quot;block_bypass&quot;: true, &quot;upstream&quot;: &quot;1.1.1.3&quot;,
-  &quot;fw&quot;: {&quot;state&quot;: &quot;idle&quot;, &quot;available&quot;: false, &quot;latest&quot;: &quot;0.1.15&quot;, &quot;error&quot;: &quot;&quot;},
+  &quot;safesearch&quot;: true, &quot;block_bypass&quot;: true, &quot;upstream&quot;: &quot;1.1.1.3&quot;, &quot;fallback&quot;: false,
+  &quot;fw&quot;: {&quot;state&quot;: &quot;idle&quot;, &quot;available&quot;: false, &quot;latest&quot;: &quot;0.1.17&quot;, &quot;error&quot;: &quot;&quot;},
   &quot;stats&quot;: {&quot;queries&quot;: 18342, &quot;blocked&quot;: 611, &quot;bypass&quot;: 204, &quot;safesearch&quot;: 902,
             &quot;forwarded&quot;: 16625, &quot;timeouts&quot;: 3, &quot;servfail&quot;: 3, &quot;others&quot;: 17120},
   &quot;lists&quot;: [{&quot;url&quot;: &quot;https://…&quot;, &quot;on&quot;: true, &quot;count&quot;: 15210, &quot;prev&quot;: 15210, &quot;ok&quot;: true}]
@@ -119,6 +119,7 @@ curl -b lumen.txt http://$IP/api/status
 </code></pre>
 <ul>
 <li><code>kept</code>: a última atualização falhou e a lista anterior foi mantida.</li>
+<li><code>fallback</code>: <code>true</code> quando a <a href="../../../pt/docs/how-it-works/#fallback">contingência</a> está em uso. Existe a partir da 0.1.16.</li>
 <li><code>wizard</code>: o assistente começou e ainda não terminou.</li>
 <li><code>stats.others</code>: perguntas por UDP vindas de outros aparelhos. <code>0</code> quer dizer que a casa ainda não usa o LUMEN.</li>
 <li><code>fw.state</code>: <code>idle</code>, <code>checking</code>, <code>updating</code> ou <code>error</code>.</li>
@@ -197,8 +198,8 @@ curl -b lumen.txt http://$IP/api/status
 </tr>
 <tr>
 <td><code>POST /api/pin</code></td>
-<td><code>{"pin"}</code></td>
-<td>Troca o PIN e encerra as outras sessões</td>
+<td><code>{"current", "pin"}</code></td>
+<td>Troca o PIN e encerra as outras sessões. <code>403</code> se o atual estiver errado, e conta como tentativa</td>
 </tr>
 <tr>
 <td><code>POST /api/reboot</code></td>
@@ -272,6 +273,6 @@ curl -b lumen.txt http://$IP/api/status
 <td>Gerador de QR do painel</td>
 </tr>
 </tbody>
-</table></div><p class="meta">Atualizado em 28 de dezembro de 2026. Firmware 0.1.15, app Windows 0.1.8.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/how-it-works/"><small>Anterior</small>Como funciona</a><a class="next" href="../../../pt/docs/pairing/"><small>Próxima</small>Protocolo de pareamento</a></nav></main>
+</table></div><p class="meta">Atualizado em 30 de dezembro de 2026. Firmware 0.1.17, app Windows 0.1.9.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/how-it-works/"><small>Anterior</small>Como funciona</a><a class="next" href="../../../pt/docs/pairing/"><small>Próxima</small>Protocolo de pareamento</a></nav></main>
 <aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#rules">Regras gerais</a></li><li><a href="#login">Entrar</a></li><li><a href="#setup">Primeiro acesso</a></li><li><a href="#status">Estado</a></li><li><a href="#recent">Bloqueios recentes</a></li><li><a href="#config">Configuração</a></li><li><a href="#actions">Ações</a></li><li><a href="#pair">Computadores</a></li><li><a href="#public">Páginas sem PIN</a></li></ul></aside></div>
 <script src="../../../docs/assets/site.js"></script></body></html>

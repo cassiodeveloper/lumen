@@ -58,7 +58,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td>CNAME to the safe address, plus its IP</td>
 </tr>
 <tr>
-<td>No internet filter answered</td>
+<td>Neither the internet filters nor the backup answered</td>
 <td>SERVFAIL</td>
 </tr>
 <tr>
@@ -106,7 +106,16 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <p>So the filter is never empty in the middle of an update. At startup, it already filters from the flash copy, even before it has a network.</p>
 <h2 id="upstream">The internet filter</h2>
 <p>What gets past the lists is asked over <strong>DNS over HTTPS</strong> (RFC 8484), with the certificate verified. Each of the 5 workers keeps a connection open. LUMEN tries the services in the panel's order and, if they all fail, the factory ones. A service that fails rests for 30 seconds before it's called again.</p>
-<p>There's no unfiltered backup. If no family filter answers, the site doesn't open.</p>
+<h3 id="fallback">Backup</h3>
+<p>Have all the family filters been silent for more than 20 seconds? To keep the home online, LUMEN switches to an ordinary DNS from Cloudflare or Google, also encrypted and with a verified certificate.</p>
+<ul>
+<li><strong>Still on:</strong> the lists on the board, your “Always block” list, bypass blocking and SafeSearch.</li>
+<li><strong>What you lose:</strong> the second check, by the family filter. An adult site that isn't on the lists may open.</li>
+<li><strong>How you know:</strong> the light turns amber and the panel says <strong>Running on backup</strong>.</li>
+<li><strong>How it goes back:</strong> on its own. LUMEN looks for the filters every 5 seconds.</li>
+</ul>
+<p>If the board has no list yet, the backup stays closed for the home, because no barrier would be left. LUMEN only uses it to download the lists. And if your network blocks these two services as well, sites don't open.</p>
+<p>The backup exists from version 0.1.16 on.</p>
 <h2 id="safesearch">SafeSearch</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -133,6 +142,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td><code>safe.duckduckgo.com</code></td>
 </tr>
 </tbody>
-</table></div><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/specs/"><small>Previous</small>Specifications</a><a class="next" href="../../docs/http-api/"><small>Next</small>HTTP API</a></nav></main>
+</table></div><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/specs/"><small>Previous</small>Specifications</a><a class="next" href="../../docs/http-api/"><small>Next</small>HTTP API</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#idea">The idea</a></li><li><a href="#order">The order of decision</a></li><li><a href="#answers">What each block answers</a></li><li><a href="#lists">The lists</a></li><li><a href="#upstream">The internet filter</a></li><li><a href="#safesearch">SafeSearch</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

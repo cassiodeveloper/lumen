@@ -29,13 +29,17 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </ol>
 <p>PIN, lists and settings stay. If the new version hangs before it finishes starting, LUMEN goes back to the previous one.</p>
 <div class="admonition note">
+<p class="admonition-title">Does the panel say the version was not installed?</p>
+<p>The board only accepts a file signed with the same key as the running firmware, and with a higher version. Click <strong>Try again</strong>. If it happens again, don't force it over USB. Follow the <a href="https://github.com/cassiodeveloper/lumen#readme">steps to report it</a>. They say what to send so the problem can be found quickly.</p>
+</div>
+<div class="admonition note">
 <p class="admonition-title">Do you see “nenhuma versao publicada”?</p>
-<p>It means “no version published”: it didn't find a version to download. That's expected for now: the first public version isn't out yet.</p>
+<p>It means “no version published”: it didn't find a version to download. Check the <a href="https://github.com/cassiodeveloper/lumen/releases">releases page</a> and, if there is a newer one, update over USB as shown below.</p>
 </div>
 <h2 id="usb">Firmware over USB</h2>
 <div class="admonition note">
 <p class="admonition-title">Downloads</p>
-<p>The firmware and case files aren't public yet. When they're out, the link will be here.</p>
+<p>Get the files from the <a href="https://github.com/cassiodeveloper/lumen/releases">releases page</a>.</p>
 </div>
 <ol>
 <li>Download the file ending in <code>-app-ota.bin</code>.</li>
@@ -56,6 +60,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <p>LUMEN keeps two copies of the firmware and uses one at a time. After an update from the panel, it may be running the other one. In that case, update from the panel, or flash <code>-full.bin</code> and set it up again.</p>
 </div>
 <h2 id="order">What to update first</h2>
-<p>LUMEN first, then the <a href="../../docs/windows/#update">Windows app</a>. App 0.1.5 and newer needs firmware 0.1.12 or newer.</p><p class="meta">Updated December 28, 2026. Firmware 0.1.15, Windows app 0.1.8.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/exceptions/"><small>Previous</small>Block and unblock sites</a><a class="next" href="../../docs/light-and-buttons/"><small>Next</small>Light and buttons</a></nav></main>
+<p>LUMEN first, then the <a href="../../docs/windows/#update">Windows app</a>. App 0.1.5 and newer needs firmware 0.1.12 or newer.</p><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/exceptions/"><small>Previous</small>Block and unblock sites</a><a class="next" href="../../docs/light-and-buttons/"><small>Next</small>Light and buttons</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#lists">Lists</a></li><li><a href="#panel">Firmware from the panel</a></li><li><a href="#usb">Firmware over USB</a></li><li><a href="#order">What to update first</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>
