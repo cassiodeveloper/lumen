@@ -17,10 +17,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <main id="main" class=""><p class="crumb">The panel</p><h1>Update LUMEN</h1><p class="lead">The lists update themselves. The firmware waits for your click.</p><h2 id="lists">Lists</h2>
 <p>Automatic, every 24 hours. To force it: panel, <strong>Lists</strong>, <strong>Update now</strong>. The light pulses blue and goes back to green. The filter keeps running during the swap.</p>
 <h2 id="panel">Firmware from the panel</h2>
-<div class="admonition warning">
-<p class="admonition-title">On 0.1.14 or older?</p>
-<p>In those versions the panel button never finishes the download. Update <a href="#usb">over USB</a> once, with <code>-app-ota.bin</code>. From 0.1.15 on, the panel does it.</p>
-</div>
 <p>LUMEN looks for a new version at startup, every 12 hours, and when you open the <strong>Device</strong> screen.</p>
 <ol>
 <li>In the panel, click <strong>Device</strong>.</li>
@@ -60,6 +56,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <p>LUMEN keeps two copies of the firmware and uses one at a time. After an update from the panel, it may be running the other one. In that case, update from the panel, or flash <code>-full.bin</code> and set it up again.</p>
 </div>
 <h2 id="order">What to update first</h2>
-<p>LUMEN first, then the <a href="../../docs/windows/#update">Windows app</a>. App 0.1.5 and newer needs firmware 0.1.12 or newer.</p><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/exceptions/"><small>Previous</small>Block and unblock sites</a><a class="next" href="../../docs/light-and-buttons/"><small>Next</small>Light and buttons</a></nav></main>
+<p>LUMEN first, then the <a href="../../docs/windows/#update">Windows app</a>.</p><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/exceptions/"><small>Previous</small>Block and unblock sites</a><a class="next" href="../../docs/light-and-buttons/"><small>Next</small>Light and buttons</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#lists">Lists</a></li><li><a href="#panel">Firmware from the panel</a></li><li><a href="#usb">Firmware over USB</a></li><li><a href="#order">What to update first</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

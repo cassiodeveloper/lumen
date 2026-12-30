@@ -38,7 +38,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </ul>
 <p><strong>Updates</strong></p>
 <ul>
-<li>From 0.1.16 on, the board only accepts updates signed with the same key as the running firmware. The private key isn't kept on GitHub: whoever breaks into the repository can't sign a fake version.</li>
+<li>The board only accepts updates signed with the same key as the running firmware. The private key isn't kept on GitHub: whoever breaks into the repository can't sign a fake version.</li>
 <li>A version that is the same or older is refused, even if signed.</li>
 <li>Downloaded over HTTPS. The firmware refuses images from another project and goes back to the previous version if the new one doesn't finish starting.</li>
 </ul>

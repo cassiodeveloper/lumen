@@ -44,12 +44,12 @@ resposta   &quot;LMN2&quot;  nonce[12]  texto cifrado  tag[16]
 <li>na resposta, <code>"LMN2"</code> + <code>id</code> + o nonce <strong>da pergunta</strong>. Assim uma resposta só serve para a pergunta que a pediu.</li>
 </ul>
 <p>A resposta aberta tem no máximo 1232 bytes. Se não couber, vem truncada, e o computador pergunta ao filtro da internet.</p>
-<p>A partir do app 0.1.9 e do firmware 0.1.17, os 8 primeiros bytes do nonce da pergunta são um contador: o relógio do PC em nanossegundos desde 1970, big endian, sempre maior que o último. O LUMEN responde a uma pergunta repetida ou atrasada, mas não conta nem marca o PC como ligado.</p>
+<p>Os 8 primeiros bytes do nonce da pergunta são um contador: o relógio do PC em nanossegundos desde 1970, big endian, sempre maior que o último. O LUMEN responde a uma pergunta repetida ou atrasada, mas não conta nem marca o PC como ligado.</p>
 <p>O LUMEN não responde a nada que não abra com uma chave conhecida. Para um curioso, a porta parece fechada.</p>
 <h2 id="profile">Perfil</h2>
 <p>Uma pergunta TXT por <code>_perfil.lumen.local</code>, feita <strong>só</strong> por esse canal, devolve <code>catholic=0</code> ou <code>catholic=1</code>. Serve também como teste de que o LUMEN do outro lado é o certo.</p>
 <h2 id="about">Nome e versão</h2>
-<p>A partir do app 0.1.7 e do firmware 0.1.13, cada pergunta feita ao LUMEN leva uma opção EDNS de uso local (código <code>65001</code>, RFC 6891) com <code>&lt;versão&gt; &lt;nome do PC&gt;</code>, por exemplo <code>0.1.7 NOTEBOOK-ANA</code>. Ela só viaja dentro do canal criptografado. O LUMEN aceita letras, números, <code>-</code>, <code>_</code> e <code>.</code>, com até 31 caracteres no nome, e grava só quando muda. Firmwares antigos ignoram a opção.</p>
+<p>Cada pergunta feita ao LUMEN leva uma opção EDNS de uso local (código <code>65001</code>, RFC 6891) com <code>&lt;versão&gt; &lt;nome do PC&gt;</code>, por exemplo <code>0.1.9 NOTEBOOK-ANA</code>. Ela só viaja dentro do canal criptografado. O LUMEN aceita letras, números, <code>-</code>, <code>_</code> e <code>.</code>, com até 31 caracteres no nome, e grava só quando muda.</p>
 <h2 id="home">Rede de casa</h2>
 <p>Na instalação, o computador guarda o endereço MAC do roteador. Em outra rede, ele nem procura o LUMEN. O MAC pode ser copiado, mas quem copiar descobre apenas que existe um LUMEN. Sem a chave, não consegue se passar por ele.</p>
 <h2 id="remove">Remover</h2>

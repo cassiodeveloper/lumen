@@ -44,12 +44,12 @@ answer     &quot;LMN2&quot;  nonce[12]  ciphertext  tag[16]
 <li>in the answer, <code>"LMN2"</code> + <code>id</code> + the nonce <strong>from the question</strong>. So an answer only fits the question that asked for it.</li>
 </ul>
 <p>A decrypted answer is at most 1232 bytes. If it doesn't fit, it comes truncated, and the computer asks the internet filter.</p>
-<p>From app 0.1.9 and firmware 0.1.17 on, the first 8 bytes of the question's nonce are a counter: the PC's clock in nanoseconds since 1970, big endian, always higher than the last. LUMEN answers a repeated or late question, but doesn't count it or mark the PC as connected.</p>
+<p>The first 8 bytes of the question's nonce are a counter: the PC's clock in nanoseconds since 1970, big endian, always higher than the last. LUMEN answers a repeated or late question, but doesn't count it or mark the PC as connected.</p>
 <p>LUMEN doesn't reply to anything that won't open with a known key. To a curious observer, the port looks closed.</p>
 <h2 id="profile">Profile</h2>
 <p>A TXT question for <code>_perfil.lumen.local</code>, made <strong>only</strong> over this channel, returns <code>catholic=0</code> or <code>catholic=1</code>. It also works as proof that the LUMEN on the other side is the right one.</p>
 <h2 id="about">Name and version</h2>
-<p>From app 0.1.7 and firmware 0.1.13 on, every question sent to LUMEN carries a local-use EDNS option (code <code>65001</code>, RFC 6891) with <code>&lt;version&gt; &lt;PC name&gt;</code>, for example <code>0.1.7 NOTEBOOK-ANA</code>. It only travels inside the encrypted channel. LUMEN accepts letters, digits, <code>-</code>, <code>_</code> and <code>.</code>, up to 31 characters for the name, and only writes it when it changes. Older firmware ignores the option.</p>
+<p>Every question sent to LUMEN carries a local-use EDNS option (code <code>65001</code>, RFC 6891) with <code>&lt;version&gt; &lt;PC name&gt;</code>, for example <code>0.1.9 NOTEBOOK-ANA</code>. It only travels inside the encrypted channel. LUMEN accepts letters, digits, <code>-</code>, <code>_</code> and <code>.</code>, up to 31 characters for the name, and only writes it when it changes.</p>
 <h2 id="home">Home network</h2>
 <p>During installation, the computer stores the router's MAC address. On any other network, it doesn't even look for LUMEN. The MAC can be copied, but whoever copies it only learns that a LUMEN exists. Without the key, they can't pose as it.</p>
 <h2 id="remove">Remove</h2>

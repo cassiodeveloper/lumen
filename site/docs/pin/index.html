@@ -36,27 +36,11 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <p>The recovery code stays the same.</p>
 <h2 id="lost">I lost the PIN and the code</h2>
 <p>With LUMEN <strong>already on</strong>, hold the <strong>BOOT</strong> button for 10 seconds. On the case, it's the hole on the right when you look at the side with the cables: use a paper clip. The light blinks white after 3 seconds, and the device restarts.</p>
-<ul>
-<li><strong>Version 0.1.13 or newer:</strong> open <code>http://lumen.local</code> within 30 minutes and follow the assistant.</li>
-<li><strong>Version 0.1.12 or older:</strong> the new PIN comes out of the <a href="#old">USB port</a>.</li>
-</ul>
+<p>Open <code>http://lumen.local</code> within 30 minutes and follow the assistant.</p>
 <p>Your lists and the protection stay. The computers are disconnected from LUMEN and keep filtering over the internet: <a href="../../docs/windows/#move">connect each one again</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">The static IP is turned off too</p>
 <p>That way, a wrong IP can never lock you out. Open the panel and <a href="../../docs/quick-start/#fix-ip">set the same IP as before</a>, or the home may go offline.</p>
-</div>
-<h2 id="old">Version 0.1.12 and older</h2>
-<p>Updated one of these to 0.1.13? The PIN and the code stay the same, and the assistant doesn't appear.</p>
-<p>On the old ones, the PIN and the code are generated on first boot and only shown on the USB port:</p>
-<ol>
-<li>Connect LUMEN to a computer over USB-C.</li>
-<li>In Chrome or Edge, open <a href="https://espressif.github.io/esptool-js/">esptool-js</a>, go to <strong>Console</strong> and connect at 115200.</li>
-<li>With the console open, hold <strong>BOOT</strong> for 10 seconds. LUMEN restarts and generates everything again.</li>
-<li>Write down these two lines, the panel PIN and the recovery code:</li>
-</ol>
-<pre><code class="language-text">PIN do painel ......... 482913
-Codigo de recuperacao . K7QP-M2XR-9HTD
-</code></pre>
-<p>These numbers are an example. Yours will be different.</p><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/panel/"><small>Previous</small>Get to know the panel</a><a class="next" href="../../docs/exceptions/"><small>Next</small>Block and unblock sites</a></nav></main>
-<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#create">Create</a></li><li><a href="#change">Change</a></li><li><a href="#new-code">Get another recovery code</a></li><li><a href="#lockout">Three wrong tries</a></li><li><a href="#forgot">I forgot the PIN</a></li><li><a href="#lost">I lost the PIN and the code</a></li><li><a href="#old">Version 0.1.12 and older</a></li></ul></aside></div>
+</div><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/panel/"><small>Previous</small>Get to know the panel</a><a class="next" href="../../docs/exceptions/"><small>Next</small>Block and unblock sites</a></nav></main>
+<aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#create">Create</a></li><li><a href="#change">Change</a></li><li><a href="#new-code">Get another recovery code</a></li><li><a href="#lockout">Three wrong tries</a></li><li><a href="#forgot">I forgot the PIN</a></li><li><a href="#lost">I lost the PIN and the code</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>
