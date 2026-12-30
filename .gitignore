@@ -1,0 +1,13 @@
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/dependencies.lock
+test/test_core
+test/list_check
+test/dns_e2e
+firmware/build_qemu/
+__pycache__/
+test/test_blocklist
+windows/cmd/lumen/LUMEN-Windows.exe
+*.pem

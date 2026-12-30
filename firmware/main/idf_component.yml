@@ -1,0 +1,7 @@
+dependencies:
+  idf: ">=5.3"
+  # Pulled straight from GitHub so the build does not depend on the registry.
+  espressif/mdns:
+    git: https://github.com/espressif/esp-protocols.git
+    path: components/mdns
+    version: mdns-v1.8.2

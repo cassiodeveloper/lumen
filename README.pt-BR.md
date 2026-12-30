@@ -53,4 +53,11 @@ Se dá para burlar o filtro, descobrir o PIN ou entrar no LUMEN de outra pessoa,
 
 ## O que tem neste repositório
 
-A pasta `site/` é o que está no ar em projetolumen.org. Toda mudança nela publica o site de novo.
+| Pasta | O que é |
+|---|---|
+| [`firmware/`](firmware/README.pt-BR.md) | Firmware da placa Waveshare ESP32-S3-ETH, em C com ESP-IDF |
+| [`test/`](firmware/README.pt-BR.md#testes-no-pc) | Testes do firmware que rodam no PC |
+| [`windows/`](windows/README.pt-BR.md) | App do Windows, em Go |
+| `site/` | O que está no ar em projetolumen.org. Toda mudança nela publica o site de novo |
+
+Os arquivos prontos (firmware, app do Windows e arquivos 3D do case) estão na [última versão](https://github.com/cassiodeveloper/lumen/releases/latest). Licença: [GPL-3.0](LICENSE).

@@ -53,4 +53,11 @@ If there is a way to bypass the filter, find out the PIN or get into someone els
 
 ## What is in this repository
 
-The `site/` folder is what is live at projetolumen.org. Every change to it publishes the site again.
+| Folder | What it is |
+|---|---|
+| [`firmware/`](firmware/README.md) | Firmware for the Waveshare ESP32-S3-ETH board, in C with ESP-IDF |
+| [`test/`](firmware/README.md#tests-on-a-pc) | Firmware tests that run on a PC |
+| [`windows/`](windows/README.md) | Windows app, in Go |
+| `site/` | What is live at projetolumen.org. Every change to it publishes the site again |
+
+Ready-to-use files (firmware, Windows app and 3D files for the case) are in the [latest release](https://github.com/cassiodeveloper/lumen/releases/latest). License: [GPL-3.0](LICENSE).

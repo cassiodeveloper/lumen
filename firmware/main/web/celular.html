@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LUMEN · celular</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f4f6;--card:#fff;--row:#f1f1f4;--line:#e3e3e8;--fg:#111114;--mut:#6b6b74;--ok:#16a34a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0c;--card:#161618;--row:#202023;--line:#2a2a2e;--fg:#ececee;--mut:#8b8b92;--ok:#22c55e}}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);padding:24px 18px 48px}
+main{max-width:460px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:2px;font-size:13px;margin-bottom:6px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--fg);display:grid;place-items:center}
+.logo i:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+h1{font-size:22px;font-weight:600;letter-spacing:-.2px}
+.sub{color:var(--mut)}
+.card{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{font-size:16px;font-weight:600}
+ol{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.btn{display:block;text-align:center;background:var(--fg);color:var(--bg);border:0;border-radius:99px;padding:12px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.host{display:flex;gap:8px;align-items:center;background:var(--row);border-radius:12px;padding:10px 12px}
+.host code{flex:1;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.host button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.warn{background:var(--row);border-left:3px solid #f59e0b;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.hide{display:none}
+.ok{color:var(--ok);font-size:13px;min-height:1em}
+</style>
+</head>
+<body>
+<main>
+ <div class="logo"><i></i>LUMEN</div>
+ <h1 data-pt="Proteja este celular" data-en="Protect this phone">Proteja este celular</h1>
+ <p class="sub" data-pt="Vale no Wi‑Fi de casa, na rua e nos dados móveis. Leva menos de um minuto." data-en="Works on home Wi‑Fi, outside and on mobile data. Takes under a minute.">Vale no Wi‑Fi de casa, na rua e nos dados móveis. Leva menos de um minuto.</p>
+
+ <section class="card" id="ios">
+  <h2>iPhone · iPad</h2>
+  <div class="warn hide" id="nosafari"><b data-pt="Abra esta página no Safari" data-en="Open this page in Safari">Abra esta página no Safari</b><span data-pt="O iPhone só instala o perfil pelo Safari. Copie o endereço e cole no Safari." data-en="iPhone only installs the profile from Safari. Copy the address and paste it in Safari.">O iPhone só instala o perfil pelo Safari. Copie o endereço e cole no Safari.</span>
+   <div class="host"><code id="u"></code><button id="cpu" type="button" data-pt="Copiar" data-en="Copy">Copiar</button></div></div>
+  <a class="btn" id="dl" href="/celular/lumen.mobileconfig" data-pt="Baixar perfil LUMEN" data-en="Download LUMEN profile">Baixar perfil LUMEN</a>
+  <ol>
+   <li data-pt="Use o Safari. Toque em &quot;Permitir&quot; quando ele perguntar." data-en="Use Safari. Tap &quot;Allow&quot; when it asks.">Use o Safari. Toque em "Permitir" quando ele perguntar.</li>
+   <li data-pt="Abra Ajustes e toque em &quot;Perfil baixado&quot;, logo abaixo do seu nome. Não apareceu? Ajustes, Geral, VPN e Gerenciamento de Dispositivos." data-en="Open Settings and tap &quot;Profile Downloaded&quot;, right below your name. Not there? Settings, General, VPN &amp; Device Management.">Abra Ajustes e toque em "Perfil baixado", logo abaixo do seu nome. Não apareceu? Ajustes, Geral, VPN e Gerenciamento de Dispositivos.</li>
+   <li data-pt="Toque em Instalar e digite o código do iPhone." data-en="Tap Install and enter the iPhone passcode.">Toque em Instalar e digite o código do iPhone.</li>
+  </ol>
+ </section>
+
+ <section class="card" id="android">
+  <h2>Android</h2>
+  <ol>
+   <li data-pt="Abra Configurações e procure por &quot;DNS privado&quot;." data-en="Open Settings and search for &quot;Private DNS&quot;.">Abra Configurações e procure por "DNS privado".</li>
+   <li data-pt="Escolha &quot;Nome do host do provedor de DNS privado&quot;." data-en="Choose &quot;Private DNS provider hostname&quot;.">Escolha "Nome do host do provedor de DNS privado".</li>
+   <li data-pt="Cole o endereço abaixo e toque em Salvar." data-en="Paste the address below and tap Save.">Cole o endereço abaixo e toque em Salvar.</li>
+  </ol>
+  <div class="host"><code id="h">family-filter-dns.cleanbrowsing.org</code><button id="cp" type="button" data-pt="Copiar" data-en="Copy">Copiar</button></div>
+  <p class="ok" id="okmsg"></p>
+ </section>
+</main>
+<script>
+const en=!/^pt/i.test(navigator.language||'pt');
+if(en){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en)}
+// show the section for this phone first
+if(/android/i.test(navigator.userAgent)){const m=document.querySelector('main');m.insertBefore(document.getElementById('android'),document.getElementById('ios'))}
+function copy(id,msg){const t=document.getElementById(id).textContent;let ok=false;
+ const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+ try{ok=document.execCommand('copy')}catch(e){}a.remove();
+ if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+ if(msg)document.getElementById(msg).textContent=en?'Copied':'Copiado'}
+document.getElementById('cp').onclick=()=>copy('h','okmsg');
+// iOS: only Safari installs profiles. Other browsers (and in-app views) just show the XML.
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(ios&&/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Brave|YaBrowser|FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat/.test(ua)){
+ document.getElementById('u').textContent=location.origin+'/celular';document.getElementById('nosafari').classList.remove('hide');
+ document.getElementById('dl').classList.add('hide');document.getElementById('cpu').onclick=()=>copy('u')}
+</script>
+</body>
+</html>

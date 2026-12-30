@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>LUMEN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='3' fill='%233A9A6A'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#161618;--row:#202023;--line:#2a2a2e;--fg:#ececee;--mut:#8b8b92;--dim:#5c5c63;--acc:#3b82f6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--r:24px}
+:root[data-t=light]{color-scheme:light;--bg:#f4f4f6;--card:#fff;--row:#f1f1f4;--line:#e3e3e8;--fg:#111114;--mut:#6b6b74;--dim:#a1a1aa;--acc:#2563eb}
+:root[data-t=light] .btn.w,:root[data-t=light] #toast{background:#111114;color:#fff}
+:root[data-t=light] .sw input:not(:checked)+i{background:#d4d4d8}
+:root[data-t=light] .tag{background:#dcfce7;color:#15803d}:root[data-t=light] .tag.n{background:var(--line);color:var(--mut)}
+:root[data-t=light] .btn.x{border-color:#fecaca;color:#dc2626}
+:root[data-t=light] .logo i{background:#111114}:root[data-t=light] .logo i:after{background:#fff}
+:root[data-t=light] .feed li:before{background:#dc2626}:root[data-t=light] #b{color:#dc2626!important}
+:root[data-t=light] dialog::backdrop{background:#0004}
+*{box-sizing:border-box;margin:0}
+body,.card,.row,.in,nav a{transition:background-color .2s,color .2s}
+.prefs{display:flex;gap:4px;align-items:center}
+.prefs .lg{font-size:11px;font-weight:600;letter-spacing:.5px;width:auto;padding:0 10px}
+.lock .prefs{position:fixed;top:16px;right:16px}
+body{font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--acc);text-decoration:none}
+.hide{display:none!important}
+header{max-width:900px;margin:auto;padding:18px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:2px;font-size:13px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--fg);display:grid;place-items:center}
+.logo i:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.chip{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+.chip b{color:var(--fg);font-weight:500}
+.sp{flex:1}
+.ico{background:none;border:0;width:34px;height:34px;border-radius:99px;cursor:pointer;color:var(--mut);display:grid;place-items:center}
+.ico:hover{background:var(--row);color:var(--fg)}
+.hero{max-width:900px;margin:0 auto 20px;padding:0 20px 0 228px;display:flex}
+.screen{position:relative;width:440px;max-width:100%;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.orb{width:12px;height:12px;border-radius:50%;background:var(--st);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--st) 20%,transparent)}
+.screen div{position:relative}
+.screen big{display:block;font-size:16px;font-weight:600}
+.screen small{color:var(--mut);font-size:13px}
+.wrap{max-width:900px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:180px 1fr;gap:28px}
+nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:16px;align-self:start}
+nav a{display:flex;align-items:center;gap:10px;color:var(--mut);padding:8px 12px;border-radius:10px;font-weight:500}
+nav a:hover{color:var(--fg)}
+nav a.on{background:var(--row);color:var(--fg)}
+nav svg,.ico svg,.hd .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section{display:flex;flex-direction:column;gap:12px;max-width:440px;width:100%;animation:in .18s ease}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.card{background:var(--card);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+.hd{display:flex;align-items:center;gap:12px;padding:2px 2px 8px}
+.hd .ic{width:36px;height:36px;border-radius:50%;background:var(--row);display:grid;place-items:center;color:var(--mut);flex:none}
+.hd h3{font-size:15px;font-weight:500}
+.hd p{color:var(--mut);font-size:12px}
+.row{background:var(--row);border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:12px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:500}
+.row .t span{display:block;color:var(--mut);font-size:12px}
+.kv{background:var(--row);border-radius:12px;padding:12px;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px 14px;font-size:12px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{background:var(--row);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:22px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:12px}
+.feed{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto}
+.feed li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:13px}
+.feed li:nth-child(odd){background:var(--row)}
+.feed li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bad);flex:none}
+.feed li.empty:before{display:none}
+.feed .d{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed button{opacity:0;transition:opacity .15s}.feed li:hover button,.feed button:focus{opacity:1}
+@media(hover:none){.feed button{opacity:1}}
+.empty{color:var(--dim);font-size:13px;padding:10px}
+.sw{position:relative;width:38px;height:22px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;cursor:pointer;z-index:1;margin:0}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#3a3a40;transition:.2s}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--acc)}
+.sw input:checked+i:after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.btn{border:0;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn.w{background:#fff;color:#000}.btn.b{background:var(--acc);color:#fff}
+.btn.o{background:none;border:1px solid var(--line);color:var(--fg)}.btn.o:hover{background:var(--row)}
+.btn.g{background:none;color:var(--mut);padding:7px 8px}.btn.g:hover{color:var(--fg)}
+.btn.x{background:none;border:1px solid #4a1f22;color:#f87171}
+.btn:disabled{opacity:.5;cursor:default}
+.in{width:100%;background:var(--row);border:1px solid transparent;border-radius:12px;padding:10px 12px;outline:0}
+.in:focus{border-color:var(--acc)}
+textarea.in{min-height:140px;resize:vertical;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.mono{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#14321f;color:#4ade80;font-weight:500;white-space:nowrap}
+.tag.n{background:var(--line);color:var(--mut)}.tag.e{background:#3a1416;color:#f87171}
+.up{display:flex;align-items:center;gap:10px}.up .n{width:24px;height:24px;flex:none;border-radius:50%;background:var(--row);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mut)}
+.up .in{flex:1;min-width:0}.up a{font-size:12px;color:var(--mut);white-space:nowrap;min-width:120px}.up a:hover,a.lk:hover{color:var(--fg)}a.lk{color:inherit;text-decoration:none}a.lk:hover{text-decoration:underline}
+.seg button.on[data-v=deny]{background:rgba(239,68,68,.16);color:var(--bad)}.seg button.on[data-v=allow]{background:rgba(34,197,94,.16);color:var(--ok)}
+#ta.deny{border-color:rgba(239,68,68,.45)}#ta.allow{border-color:rgba(34,197,94,.45)}
+.hint{color:var(--mut);font-size:12px;padding:0 4px}
+details.m{background:var(--row);border-radius:12px;padding:11px 12px}details.m summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}details.m summary::-webkit-details-marker{display:none}
+details.m summary b{flex:1;font-weight:500}details.m[open] summary{margin-bottom:8px}details.m .cv{color:var(--mut);font-size:13px;margin-bottom:6px}
+details.m ol{padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:13px;margin:0 0 10px}details.m .acts2{display:flex;gap:8px;flex-wrap:wrap}
+details.m.first{outline:1px solid var(--ok)}.warn{background:var(--row);border-left:3px solid var(--warn);border-radius:8px;padding:9px 12px;font-size:13px;display:flex;gap:10px;align-items:center}
+.seg{display:flex;background:var(--row);border-radius:99px;padding:3px}
+.seg button{flex:1;border:0;background:none;border-radius:99px;padding:6px;cursor:pointer;color:var(--mut);font-size:13px}
+.seg button.on{background:var(--line);color:var(--fg)}
+.lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lock form{width:300px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.lock h1{font-size:18px;font-weight:500;margin-bottom:6px}
+.lock .screen{width:100%;margin-bottom:14px;justify-content:center}
+.pin{text-align:center;letter-spacing:8px;font-size:18px}
+.err{color:#f87171;font-size:13px;min-height:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#000;padding:9px 16px;border-radius:99px;font-weight:500;font-size:13px;transition:.25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{background:var(--card);color:var(--fg);border:0;border-radius:var(--r);padding:20px;width:min(340px,90vw)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog form{display:flex;flex-direction:column;gap:10px}
+dialog h3{font-size:16px;font-weight:500}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+@media(max-width:700px){
+ .wrap{grid-template-columns:1fr;gap:16px}
+ nav{flex-direction:row;overflow-x:auto;position:static;gap:4px;scrollbar-width:none}
+ nav a{white-space:nowrap}
+ section{max-width:none}
+ .chip.ip{display:none}
+ .kv{grid-template-columns:auto 1fr}
+ .hero{padding:0 20px}.hero .screen{width:100%}
+}
+dialog{margin:auto}
+#wiz .box{width:min(400px,100%);display:flex;flex-direction:column;gap:12px;animation:in .18s ease}
+#wiz .logo{justify-content:center;margin-bottom:8px}
+#wiz h1{font-size:22px;font-weight:600;letter-spacing:-.3px;margin:0}
+#wiz p{color:var(--mut)}#wiz p.err{color:#f87171;margin:0}
+#wiz .dots{display:flex;gap:6px;margin-bottom:6px}#wiz .dots i{flex:1;height:4px;border-radius:9px;background:var(--line)}#wiz .dots i.on{background:var(--ok)}
+#wiz .big{justify-content:center;padding:12px;font-size:14px}
+#wiz .code{font:600 22px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-align:center;background:var(--row);border-radius:12px;padding:18px 8px;user-select:all}
+#wiz .foot{text-align:center;font-size:13px}
+#wiz label.ck{display:flex;gap:10px;align-items:center;cursor:pointer;padding:4px 2px}#wiz label.ck input{width:18px;height:18px;accent-color:var(--ok)}
+nav .doc{margin-top:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+ <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+ <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+ <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h14v-3"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+</svg>
+
+<div class="lock hide" id="lock">
+ <div class="prefs"><button class="ico lg" data-tg="lang" type="button" title="Idioma">EN</button><button class="ico" data-tg="theme" type="button" title="Tema claro/escuro"><svg><use href="#i-sun"/></svg></button></div>
+ <form id="lf">
+  <div class="screen" style="--st:var(--ok)"><div class="orb"></div><div><big>Protegendo</big><small id="lsub" data-dyn>sua rede</small></div></div>
+  <h1>Digite o PIN para abrir</h1>
+  <input class="in pin" id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+  <button class="btn w" style="justify-content:center;padding:10px">Entrar</button>
+  <p class="err" id="lerr" data-dyn></p>
+  <a href="#" id="forgot">Esqueci o PIN</a>
+  <a data-doc target="_blank" rel="noopener">Documentação ↗</a>
+  <div id="recov" class="hide" style="display:flex;flex-direction:column;gap:8px">
+   <input class="in" id="rec" autocomplete="off" placeholder="Código de recuperação">
+   <input class="in" id="npin" type="password" inputmode="numeric" placeholder="Novo PIN (6 a 12 dígitos)">
+   <button class="btn o" type="button" id="recb" style="justify-content:center">Redefinir PIN</button>
+  </div>
+ </form>
+</div>
+
+<div class="lock hide" id="wiz">
+ <div class="prefs"><button class="ico lg" data-tg="lang" type="button" title="Idioma">EN</button><button class="ico" data-tg="theme" type="button" title="Tema claro/escuro"><svg><use href="#i-sun"/></svg></button></div>
+ <div class="box"><div class="logo"><i></i>LUMEN</div><div id="wz" data-dyn style="display:contents"></div></div>
+</div>
+
+<div id="app" class="hide">
+<header>
+ <div class="logo"><i></i>LUMEN</div>
+ <div class="chip"><span id="hdot" style="width:7px;height:7px;border-radius:50%;background:var(--ok)"></span><b id="hst" data-dyn>Online</b></div>
+ <div class="chip ip"><span id="hip" data-dyn>-</span></div>
+ <div class="sp"></div>
+ <div class="prefs"><button class="ico lg" data-tg="lang" type="button" title="Idioma">EN</button><button class="ico" data-tg="theme" type="button" title="Tema claro/escuro"><svg><use href="#i-sun"/></svg></button></div>
+ <button class="ico" id="logout" title="Sair"><svg><use href="#i-out"/></svg></button>
+</header>
+
+<div class="hero"><div class="screen" id="scr"><div class="orb"></div><div><big id="sbig" data-dyn>-</big><small id="ssm" data-dyn>-</small></div></div></div>
+
+<div class="wrap">
+<nav id="nav">
+ <a href="#inicio"><svg><use href="#i-home"/></svg>Início</a>
+ <a href="#instalar"><svg><use href="#i-globe"/></svg><span id="navi" data-dyn>Instalação</span></a>
+ <a href="#protecao"><svg><use href="#i-shield"/></svg>Proteção</a>
+ <a href="#excecoes"><svg><use href="#i-sliders"/></svg>Exceções</a>
+ <a href="#listas"><svg><use href="#i-list"/></svg>Listas</a>
+ <a href="#perfil"><svg><use href="#i-user"/></svg>Perfil</a>
+ <a href="#aparelho"><svg><use href="#i-chip"/></svg>Aparelho</a>
+ <a class="doc" data-doc target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>Documentação ↗</a>
+</nav>
+
+<main>
+<section id="inicio">
+ <div class="card">
+  <div class="stats">
+   <div class="stat"><b id="q" data-dyn>-</b><span>consultas</span></div>
+   <div class="stat"><b id="b" data-dyn style="color:#f87171">-</b><span>bloqueadas</span></div>
+   <div class="stat"><b id="pc" data-dyn>-</b><span>do tráfego</span></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-shield"/></svg></div><div style="flex:1"><h3>Bloqueados agora há pouco</h3><p>Atualiza sozinho a cada 5 segundos</p></div></div>
+  <ul class="feed" id="recent" data-dyn></ul>
+ </div>
+</section>
+
+<section id="instalar">
+ <div class="card" id="inst" data-dyn></div>
+ <div class="card" id="celcard">
+  <div class="hd"><div class="ic"><svg><use href="#i-chip"/></svg></div><div style="flex:1"><h3>Proteger um celular</h3><p>Aponte a câmera do celular para o código</p></div></div>
+  <div class="row" style="justify-content:center;gap:16px;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:8px;border-radius:10px;line-height:0"></div><div class="t" style="flex:1;min-width:160px"><b id="qru" data-dyn>-</b><span>iPhone, iPad e Android. Vale também nos dados móveis.</span></div></div>
+ </div>
+ <div class="card" id="paircard">
+  <div class="hd"><div class="ic"><svg><use href="#i-key"/></svg></div><div style="flex:1"><h3>Computadores com o app</h3><p>O código liga o app do Windows a este LUMEN</p></div><button class="btn b" id="pnew">Gerar código</button></div>
+  <div class="row hide" id="pcode"><div class="t"><b class="mono" id="pcv" data-dyn style="font-size:20px;letter-spacing:.04em;user-select:all;color:var(--fg)"></b><span>Digite no instalador do LUMEN no computador. Vale 10 minutos, uma vez só.</span></div></div>
+  <a class="hint" href="#aparelho" id="pcn" data-dyn></a>
+ </div>
+</section>
+
+<section id="protecao">
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-shield"/></svg></div><div><h3>Proteção</h3><p>Travada. Ninguém desliga, nem com o PIN.</p></div></div>
+  <div class="row"><div class="t"><b>Conteúdo adulto</b><span>Sempre ligado. É a razão do LUMEN existir.</span></div><span class="tag">Sempre ativo</span></div>
+  <div class="row"><div class="t"><b>SafeSearch forçado</b><span>Google, YouTube, Bing e DuckDuckGo em modo seguro</span></div><span class="tag">Sempre ativo</span></div>
+  <div class="row"><div class="t"><b>Bloquear contornos</b><span>DNS criptografado, iCloud Private Relay e afins</span></div><span class="tag">Sempre ativo</span></div>
+ </div>
+ <div class="card hide" data-extra>
+  <div class="hd" style="padding-bottom:2px"><div class="ic"><svg><use href="#i-sliders"/></svg></div><div style="flex:1"><h3>Dentro dos aplicativos</h3><p>O LUMEN não enxerga dentro de X, Reddit, Steam ou Discord. Ligue também o filtro de cada um.</p></div><a class="btn o" id="extra" target="_blank" rel="noopener">Abrir guia ↗</a></div>
+ </div>
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-globe"/></svg></div><div style="flex:1"><h3>DNS filtrado de origem</h3><p>Só servidores de filtro familiar. Usados em ordem.</p></div><button class="btn o" id="saveup">Salvar</button></div>
+  <div class="up"><span class="n">1</span><input class="in" id="u0" placeholder="Primário, ex.: 1.1.1.3"><a id="l0" target="_blank" rel="noopener" data-dyn></a></div>
+  <div class="up"><span class="n">2</span><input class="in" id="u1" placeholder="Secundário (opcional)"><a id="l1" target="_blank" rel="noopener" data-dyn></a></div>
+  <div class="up"><span class="n">3</span><input class="in" id="u2" placeholder="Reserva (opcional)"><a id="l2" target="_blank" rel="noopener" data-dyn></a></div>
+ </div>
+</section>
+
+<section id="excecoes">
+ <div class="card">
+  <div class="seg" id="seg"><button class="on" data-v="deny">Sempre bloquear</button><button data-v="allow">Sempre liberar</button></div>
+  <textarea class="in" id="ta" spellcheck="false"></textarea>
+  <p class="hint" id="tahint" data-dyn>Um domínio por linha. Vale para os subdomínios. Ex.: tiktok.com bloqueia a plataforma inteira.</p>
+  <div class="acts"><button class="btn w" id="saveta">Salvar</button></div>
+ </div>
+</section>
+
+<section id="listas">
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-sync"/></svg></div><div style="flex:1"><h3>Listas de bloqueio</h3><p id="lupd" data-dyn>-</p></div><button class="btn b" id="updnow">Atualizar agora</button></div>
+  <div class="warn hide" id="lwarn" data-dyn></div>
+  <div id="lists" data-dyn></div>
+  <div class="row"><div class="t"><b>Atualizar automaticamente</b><span>Intervalo em horas (1 a 168)</span></div><input class="in" id="uh" type="number" min="1" max="168" style="width:76px;text-align:center"></div>
+ </div>
+</section>
+
+<section id="perfil">
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-user"/></svg></div><div style="flex:1"><h3>Perfil</h3><p>Um toque pessoal na página de ajuda dos apps LUMEN</p></div></div>
+  <div class="row"><div class="t"><b>Sou católico</b><span>A página de ajuda mostra um crucifixo: Jesus morreu na cruz pelos seus pecados.</span></div><label class="sw"><input type="checkbox" id="cat"><i></i></label></div>
+ </div>
+</section>
+
+<section id="aparelho">
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-chip"/></svg></div><div><h3>Aparelho</h3><p id="ver" data-dyn>-</p></div></div>
+  <div class="row"><div class="t"><b>Firmware</b><span id="fwtxt" data-dyn>-</span></div><button class="btn w" id="fwbtn" disabled data-dyn>Em dia</button></div>
+  <dl class="kv" id="kv" data-dyn></dl>
+ </div>
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-pc"/></svg></div><div style="flex:1"><h3>App nos computadores</h3><p>Quem está ligado a este LUMEN agora</p></div><a class="btn o" href="#instalar" data-goto="paircard">Adicionar</a></div>
+  <div id="pairs" data-dyn></div>
+ </div>
+ <div class="card">
+  <div class="hd"><div class="ic"><svg><use href="#i-globe"/></svg></div><div style="flex:1"><h3>Endereço na rede</h3><p>Vale depois de reiniciar</p></div><button class="btn o" id="saveip">Salvar</button></div>
+  <div class="row"><div class="t"><b>IP fixo</b><span>Recomendado: o IP do LUMEN nunca muda</span></div><label class="sw"><input type="checkbox" id="sip"><i></i></label></div>
+  <div id="ipf" class="hide" style="display:flex;flex-direction:column;gap:6px">
+   <input class="in" id="ip_a" placeholder="IP, ex.: 192.168.1.50">
+   <input class="in" id="ip_g" placeholder="Gateway (roteador), ex.: 192.168.1.1">
+   <input class="in" id="ip_m" placeholder="Máscara, ex.: 255.255.255.0">
+  </div>
+ </div>
+ <div class="card">
+  <div class="row"><div class="t"><b>PIN de acesso</b><span>Protege este painel</span></div><button class="btn o" id="chpin"><svg style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-key"/></svg>Trocar</button></div>
+  <div class="row"><div class="t"><b>Código de recuperação</b><span>Abre o painel se você esquecer o PIN</span></div><button class="btn o" id="newrec">Gerar novo</button></div>
+  <div class="row"><div class="t"><b>Reiniciar</b><span>A internet para por uns 10 segundos</span></div><button class="btn x" id="rbt">Reiniciar</button></div>
+ </div>
+</section>
+</main>
+</div>
+</div>
+
+<dialog id="dlg"><form method="dialog"><h3 id="dt" data-dyn></h3><p class="hint" id="dp" data-dyn style="padding:0"></p><input class="in" id="di" type="password" inputmode="numeric"><div class="acts"><button class="btn g" value="0">Cancelar</button><button class="btn w" value="1" id="dok" data-dyn>Confirmar</button></div></form></dialog>
+<div id="toast" data-dyn></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const EN={
+'Protegendo':'Protecting','Contingência':'Backup','Versão %s. A %s não foi instalada: %s':'Version %s. %s was not installed: %s','Tentar de novo':'Try again','arquivo recusado, sem assinatura valida':'file refused, no valid signature','arquivo de versao antiga':'file from an old version','nenhuma versao publicada':'no version published','Em contingência':'Running on backup','o DNS filtrado não responde; só as listas do LUMEN estão bloqueando':'the filtered DNS is not answering; only the lists on LUMEN are blocking','sua rede':'your network','Digite o PIN para abrir':'Enter your PIN to unlock','Entrar':'Unlock','Esqueci o PIN':'Forgot PIN',
+'Código de recuperação':'Recovery code','Novo PIN (6 a 12 dígitos)':'New PIN (6 to 12 digits)','Redefinir PIN':'Reset PIN','Sair':'Log out','Idioma':'Language','Tema claro/escuro':'Light/dark theme',
+'Início':'Home','Proteção':'Protection','Exceções':'Exceptions','Listas':'Lists','Aparelho':'Device',
+'consultas':'queries','bloqueadas':'blocked','do tráfego':'of traffic','Bloqueados agora há pouco':'Recently blocked','Atualiza sozinho a cada 5 segundos':'Refreshes every 5 seconds',
+'Vale na hora, sem botão de salvar':'Applies instantly, no save button','Conteúdo adulto':'Adult content','Sempre ligado. É a razão do LUMEN existir.':'Always on. It is why LUMEN exists.','Ativo':'Active',
+'SafeSearch forçado':'Enforced SafeSearch','Google, YouTube, Bing e DuckDuckGo em modo seguro':'Google, YouTube, Bing and DuckDuckGo in safe mode',
+'Bloquear contornos':'Block workarounds','DNS criptografado, iCloud Private Relay e afins':'Encrypted DNS, iCloud Private Relay and similar',
+'DNS filtrado de origem':'Filtered upstream DNS','Usado em ordem, se um cair passa pro próximo':'Used in order, falls back if one is down','Salvar':'Save',
+'Primário, ex.: 1.1.1.3':'Primary, e.g. 1.1.1.3','Secundário (opcional)':'Secondary (optional)','Reserva (opcional)':'Backup (optional)',
+'Sempre bloquear':'Always block','Sempre liberar':'Always allow',
+'Um domínio por linha. Vale para os subdomínios. Ex.: tiktok.com bloqueia a plataforma inteira.':'One domain per line. Covers subdomains. E.g. tiktok.com blocks the whole platform.',
+'Exceções aos seus bloqueios. Ex.: bloqueou google.com, libere classroom.google.com. Nunca libera conteúdo adulto.':'Exceptions to your own blocks. E.g. blocked google.com, allow classroom.google.com. Never unblocks adult content.',
+'Travada. Ninguém desliga, nem com o PIN.':'Locked. Nobody can turn it off, not even with the PIN.','Sempre ativo':'Always on','Só servidores de filtro familiar. Usados em ordem.':'Family-filter servers only. Used in order.',
+'Listas de bloqueio':'Blocklists','Atualizar agora':'Update now','Atualizar automaticamente':'Auto update','Intervalo em horas (1 a 168)':'Interval in hours (1 to 168)',
+'PIN de acesso':'Access PIN','Protege este painel':'Protects this dashboard','Trocar':'Change','Reiniciar':'Restart','A internet para por uns 10 segundos':'Internet pauses for about 10 seconds',
+'Endereço na rede':'Network address','Vale depois de reiniciar':'Applies after restart','IP fixo':'Static IP','Recomendado: o IP do LUMEN nunca muda':'Recommended: LUMEN keeps the same IP',
+'IP, ex.: 192.168.1.50':'IP, e.g. 192.168.1.50','Gateway (roteador), ex.: 192.168.1.1':'Gateway (router), e.g. 192.168.1.1','Máscara, ex.: 255.255.255.0':'Netmask, e.g. 255.255.255.0','Salvo. Reinicie para aplicar':'Saved. Restart to apply',
+'Proteger um celular':'Protect a phone','Aponte a câmera do celular para o código':'Point the phone camera at the code','iPhone, iPad e Android. Vale também nos dados móveis.':'iPhone, iPad and Android. Also works on mobile data.',
+'Copiado':'Copied','Não deu para copiar':'Could not copy','Fixar IP':'Set fixed IP','Abrir Proteger um celular':'Open Protect a phone',
+'Versão %s':'Version %s','Em dia':'Up to date','Baixando a versão %s. O LUMEN reinicia sozinho.':'Downloading version %s. LUMEN restarts on its own.','Atualizando...':'Updating...',
+'Versão %s. Nova versão: %s':'Version %s. New version: %s','Atualizar para %s':'Update to %s','verificando...':'checking...','não deu para verificar: %s':'could not check: %s','é a mais recente':'latest',
+'Atualizar firmware?':'Update firmware?','O LUMEN baixa a versão %s do GitHub e reinicia. A internet para por uns 10 segundos.':'LUMEN downloads version %s from GitHub and restarts. Internet stops for about 10 seconds.','Atualizar':'Update','Baixando atualização...':'Downloading update...',
+'Perfil':'Profile','Um toque pessoal na página de ajuda dos apps LUMEN':'A personal touch on the LUMEN apps help page','Sou católico':"I'm Catholic",'A página de ajuda mostra um crucifixo: Jesus morreu na cruz pelos seus pecados.':'The help page shows a crucifix: Jesus died on the cross for your sins.',
+'Cancelar':'Cancel','Confirmar':'Confirm','Salvo':'Saved','Erro: ':'Error: ','Ligado':'On','Desligado':'Off',
+'%s bloqueios desde que ligou':'%s blocks since power on','Atualizando listas':'Updating lists','a proteção continua ativa':'protection stays on',
+'Sem listas ainda':'No lists yet','usando só o DNS filtrado':'using filtered DNS only','aviso: %s':'warning: %s',
+'Firmware %s · ligado há %s':'Firmware %s · up for %s','Atualizando agora…':'Updating now…','%s domínios · atualizadas %s':'%s domains · updated %s',
+'nunca':'never','agora':'just now','há %s min':'%s min ago','há %s h':'%s h ago','em %s':'on %s',
+'Consultas':'Queries','Repassadas':'Forwarded','Contornos':'Workarounds','Desligada':'Off','Aguardando':'Pending',
+'Sem conexão':'Offline','Muitas tentativas. Aguarde %s s.':'Too many attempts. Wait %s s.','Liberar':'Allow',
+'Nada bloqueado ainda. Silêncio é bom sinal.':'Nothing blocked yet. Silence is a good sign.',
+'Lista ligada, vale na próxima atualização':'List on, applies on next update','Lista desligada, vale na próxima atualização':'List off, applies on next update',
+'Liberar %s?':'Allow %s?','Ele passa a abrir em todos os aparelhos da casa. Dá pra desfazer em Exceções.':'It will open on every device at home. You can undo it in Exceptions.',
+'%s liberado':'%s allowed','Atualização iniciada':'Update started','Novo PIN':'New PIN','PIN atual':'Current PIN','Digite o PIN que você usa hoje.':'Type the PIN you use today.','De 6 a 12 dígitos.':'6 to 12 digits.','PIN alterado':'PIN changed',
+'Reiniciar o LUMEN?':'Restart LUMEN?','A internet da casa para por uns 10 segundos.':'Home internet will pause for about 10 seconds.','Reiniciando…':'Restarting…',
+'Computadores com o app':'Computers with the app','O código liga o app do Windows a este LUMEN':'The code links the Windows app to this LUMEN','Gerar código':'Get a code',
+'Digite no instalador do LUMEN no computador. Vale 10 minutos, uma vez só.':'Type it in the LUMEN installer on the computer. Valid for 10 minutes, one use.','Computador':'Computer',
+'Nenhum computador ligado ainda.':'No computer linked yet.','ligado em %s':'linked on %s','visto agora':'seen just now','visto há %s min':'seen %s min ago','visto há %s h':'seen %s h ago','ainda não visto desde que o LUMEN ligou':'not seen since LUMEN powered on',
+'Remover':'Remove','Remover este computador?':'Remove this computer?','O filtro do computador continua ligado. Ele só deixa de falar com este LUMEN.':'The filter on the computer stays on. It only stops talking to this LUMEN.','Computador removido':'Computer removed',
+'Documentação ↗':'Documentation ↗','App nos computadores':'App on computers','Quem está ligado a este LUMEN agora':'Who is connected to this LUMEN right now','Adicionar':'Add','Sem sinal':'No signal','App Windows %s':'Windows app %s','App Windows antigo, atualize para ver a versão':'Old Windows app, update it to see the version','visto há %s dias':'seen %s days ago','Sem sinal: desligado ou fora de casa, onde o app filtra sozinho. Se o computador está em uso aqui e continua sem sinal, confira se o app ainda está instalado.':'No signal: turned off or away from home, where the app filters on its own. If the computer is in use here and still shows no signal, check that the app is still installed.','%s ligados agora, de %s. Ver em Aparelho':'%s connected now, out of %s. See Device','Falta ligar os aparelhos':'Connect your devices','nenhum aparelho usou o LUMEN desde que ele ligou':'no device has used LUMEN since it powered on','Abre o painel se você esquecer o PIN':'Opens the panel if you forget the PIN','Gerar novo':'Get a new one','Gerar novo código?':'Get a new code?','O código antigo para de valer. Digite o PIN.':'The old code stops working. Enter the PIN.','Anote e guarde fora do alcance de quem está protegido. Ele não aparece de novo.':'Write it down and keep it away from whoever is being protected. It will not be shown again.','Já anotei':'I wrote it down','Crie o PIN':'Create the PIN','Ele abre este painel. O melhor é que alguém de confiança crie e guarde o PIN, não quem quer a proteção.':'It opens this panel. Ideally someone you trust creates and keeps the PIN, not the person who wants the protection.','PIN de 6 a 12 números':'PIN, 6 to 12 digits','Repita o PIN':'Repeat the PIN','Criar PIN':'Create PIN','Os dois PINs estão diferentes':'The two PINs do not match','Anote o código de recuperação':'Write down the recovery code','Se o PIN for esquecido, só este código abre o painel. Ele aparece uma vez.':'If the PIN is forgotten, only this code opens the panel. It is shown once.','Copiar':'Copy','Anotei em lugar seguro':'I wrote it down somewhere safe','Continuar':'Continue','O código já apareceu uma vez. Se você não anotou, gere outro agora.':'The code was already shown once. If you did not write it down, get another one now.','Fixe o endereço':'Lock the address','Sem isso, o roteador pode mudar o endereço do LUMEN e a casa fica sem internet. É recomendado.':'Without this, the router may change the LUMEN address and the house loses internet. Recommended.','Endereço do LUMEN':'LUMEN address','Roteador %s · máscara %s':'Router %s · netmask %s','Fixar este endereço':'Lock this address','Agora não':'Not now','Não consegui ler os dados do roteador. Dá para fixar depois, em Aparelho.':'Could not read the router details. You can do it later, in Device.','Um toque pessoal':'A personal touch','Opcional. Muda a página de ajuda que aparece no computador quando um site é bloqueado.':'Optional. Changes the help page shown on the computer when a site is blocked.','Concluir':'Finish','Quase lá':'Almost there','O LUMEN está reiniciando com o endereço fixo. Leva uns 20 segundos. Depois, entre com o PIN que você criou.':'LUMEN is restarting with its locked address. It takes about 20 seconds. Then enter the PIN you created.','Se esta página não voltar em 1 minuto, abra %s':'If this page does not come back in 1 minute, open %s','Ligue o LUMEN de novo':'Power LUMEN off and on','Por segurança, o PIN só pode ser criado nos primeiros 30 minutos depois de ligar. Tire o LUMEN da tomada, ponha de novo e espere esta página abrir sozinha.':'For safety, the PIN can only be created in the first 30 minutes after power on. Unplug LUMEN, plug it back in and wait for this page to open by itself.','A filtragem já está funcionando.':'Filtering is already working.','este LUMEN já tem dono':'this LUMEN already has an owner','tempo_esgotado':'too late, power LUMEN off and on',
+'Dentro dos aplicativos':'Inside the apps','O LUMEN não enxerga dentro de X, Reddit, Steam ou Discord. Ligue também o filtro de cada um.':'LUMEN cannot see inside X, Reddit, Steam or Discord. Turn on the filter in each one too.','Abrir guia ↗':'Open guide ↗',
+'Falhou':'Failed','Não consegui baixar: %s. Continuo com a versão de %s e tento de novo sozinho.':'Could not download: %s. Keeping the version from %s and trying again on my own.','Não consegui baixar: %s. Tento de novo sozinho.':'Could not download: %s. Trying again on my own.',
+'%s encolheu de %s para %s domínios. Pode ser de propósito.':'%s shrank from %s to %s domains. It may be on purpose.',
+'Confirme com o PIN':'Confirm with your PIN','Mudar o endereço mexe com a internet da casa toda.':'Changing the address affects the internet of the whole house.',
+'Seu PIN está certo, mas é curto. Crie um de 6 a 12 dígitos.':'Your PIN is right, but too short. Create one with 6 to 12 digits.','PIN incorreto':'Wrong PIN','bloqueado':'locked for 5 minutes','PIN precisa ter 6 a 12 dígitos':'The PIN must have 6 to 12 digits',
+'atualização incompleta, versão anterior mantida':'incomplete update, previous version kept','não consegui guardar a cópia da lista atual':'could not back up the current list','não consegui ler a cópia da lista atual':'could not read the backup list','nenhuma lista baixou':'no list could be downloaded','limite de computadores':'too many computers, remove one first'};
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('lumen.lang')||(/^pt/i.test(navigator.language||'pt')?'pt':'en');
+let theme=store.get('lumen.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const T=(k,...a)=>{let r=lang==='en'&&EN[k]||k;a.forEach(x=>r=r.replace('%s',x));return r};
+const loc=()=>lang==='en'?'en-US':'pt-BR';
+const fmt=n=>Number(n||0).toLocaleString(loc());
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const orig=new WeakMap();
+function i18n(){document.documentElement.lang=lang==='en'?'en':'pt-BR';
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(n.parentNode.closest('script,style,[data-dyn]'))continue;const t=n.nodeValue.trim();if(!t)continue;
+  if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(EN[k])n.nodeValue=o.replace(k,T(k))}
+ document.querySelectorAll('[placeholder],[title]').forEach(e=>['placeholder','title'].forEach(a=>{if(!e.hasAttribute(a))return;const ok='o_'+a;if(!e.dataset[ok])e.dataset[ok]=e.getAttribute(a);e.setAttribute(a,T(e.dataset[ok]))}));
+ document.querySelectorAll("[data-tg=lang]").forEach(b=>b.textContent=lang==='en'?'PT':'EN');
+ $('tahint').textContent=T(hints[tab]);docs();
+}
+function applyTheme(){document.documentElement.dataset.t=theme;document.querySelectorAll('[data-tg=theme] use').forEach(u=>u.setAttribute('href',theme==='light'?'#i-moon':'#i-sun'))}
+const hints={deny:'Um domínio por linha. Vale para os subdomínios. Ex.: tiktok.com bloqueia a plataforma inteira.',allow:'Exceções aos seus bloqueios. Ex.: bloqueou google.com, libere classroom.google.com. Nunca libera conteúdo adulto.'};
+// Public address of the site (docs and platform guide), ending in "/". Empty hides every link to it.
+const DOCS='https://projetolumen.org/';
+const docUrl=p=>DOCS&&DOCS+(lang==='en'?'docs/':'pt/docs/')+(p||'');
+function docs(){const u=docUrl();document.querySelectorAll('[data-doc]').forEach(a=>{a.classList.toggle('hide',!u);a.href=u});
+ document.querySelector('[data-extra]').classList.toggle('hide',!DOCS);$('extra').href=DOCS+(lang==='en'?'extra/':'pt/extra/')}
+let S={},C=null,tab='deny',tt,R=[];
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+async function api(u,body){const o=body?{method:'POST',headers:{'X-Lumen':'1','Content-Type':'application/json'},body:JSON.stringify(body)}:{};
+ const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
+const save=async(b,ok)=>{try{await api('/api/config',b);toast(ok||T('Salvo'));return true}catch(e){toast(T('Erro: ')+T(e.message));return false}};
+function ask(title,text,input,okTxt){return new Promise(res=>{$('dt').textContent=title;$('dp').textContent=text;$('di').classList.toggle('hide',!input);$('di').value='';$('dok').textContent=okTxt||T('Confirmar');
+ const d=$('dlg');d.returnValue='';d.onclose=()=>res(d.returnValue==='1'?(input?$('di').value:true):null);d.showModal();if(input)$('di').focus()})}
+const up=s=>{s=s||0;const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+'d ':'')+h+'h '+m+'min'};
+const ago=t=>{if(!t)return T('nunca');const m=Math.round((Date.now()/1000-t)/60);return m<1?T('agora'):m<60?T('há %s min',m):m<1440?T('há %s h',Math.round(m/60)):T('em %s',new Date(t*1000).toLocaleDateString(loc()))};
+
+function route(){let h=(location.hash||'#inicio').slice(1);if(!$(h)||$(h).tagName!=='SECTION')h='inicio';
+ if(h==='aparelho'&&S.authed)api('/api/fwcheck',{}).catch(()=>{});
+ document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==h));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h))}
+addEventListener('hashchange',route);
+
+const INST={"i": {"pt": {"nav": "Instalação", "title": "Formas de instalar", "intro": "Comece pela primeira. Só desça se ela não der na sua casa.", "ip_label": "IP do LUMEN", "ip_warn": "Deixe o IP fixo antes de continuar. Se ele mudar, a casa fica sem internet.", "copy_prompt": "Copiar prompt para a IA", "methods": [{"tag": "Preferida", "name": "No seu roteador", "covers": "Protege a casa toda, inclusive TV e visita.", "steps": ["Abra a página do roteador. Endereço e senha costumam estar na etiqueta.", "Fotografe a tela antes de mudar algo.", "Ache o DHCP, dentro de LAN ou Rede local.", "DNS primário: {ip}. Secundário: vazio, ou o mesmo número.", "Se ele também entrega DNS por IPv6, desligue.", "Religue o Wi-Fi dos aparelhos e abra lumen.lan em um que não tenha o app. Abriu o painel? Funcionou."], "prompt": 1}, {"tag": "Roteador travado", "name": "Pelo provedor ou com um roteador seu", "covers": "Mesmo alcance do roteador.", "steps": ["Veja se o app do provedor deixa mudar o DNS.", "Peça ao suporte: quero que o DHCP da minha rede entregue o DNS {ip}.", "Se negarem, ligue um roteador seu no deles, com o mesmo nome e senha do Wi-Fi.", "Desligue o Wi-Fi do provedor, senão ele vira uma porta sem filtro.", "Ligue o LUMEN no seu roteador, fixe o IP de novo e siga a primeira forma."], "prompt": 1}, {"tag": "Também na rua", "name": "App e perfil", "covers": "Protege PC Windows, iPhone e Android dentro e fora de casa. Use junto com o roteador.", "steps": ["Windows: gere o código em Computadores com o app, aqui embaixo, e digite no instalador do LUMEN.", "Celular e tablet: aponte a câmera para o QR de Proteger um celular."], "prompt": 3}, {"tag": "Último caso", "name": "DNS à mão no aparelho", "covers": "Para TV e videogame, quando o roteador não dá. Só vale em casa.", "steps": ["Nas configurações de rede do aparelho, mude o DNS para manual.", "Coloque {ip}, e só ele.", "Abra lumen.lan no navegador do aparelho para conferir."], "prompt": 2}]}, "en": {"nav": "Setup", "title": "Ways to set up", "intro": "Start with the first one. Move down only if it doesn't work in your home.", "ip_label": "LUMEN IP", "ip_warn": "Set a fixed IP before you continue. If it changes, your home loses internet.", "copy_prompt": "Copy AI prompt", "methods": [{"tag": "Preferred", "name": "On your router", "covers": "Protects the whole home, including TVs and guests.", "steps": ["Open your router's page. The address and password are usually on its label.", "Take a photo of the screen before you change anything.", "Find DHCP, under LAN or Local network.", "Primary DNS: {ip}. Secondary: empty, or the same number.", "If the router also hands out DNS over IPv6, turn that off.", "Reconnect your devices to Wi-Fi and open lumen.lan on one without the app. If this panel opens, it works."], "prompt": 1}, {"tag": "Locked router", "name": "Through your provider, or with your own router", "covers": "Same reach as the router.", "steps": ["Check whether your provider's app lets you change the DNS.", "Ask support: I want my network's DHCP to hand out {ip} as the DNS.", "If they refuse, plug your own router into theirs, with the same Wi-Fi name and password.", "Turn off the provider's Wi-Fi, or it stays open without a filter.", "Plug LUMEN into your router, set the fixed IP again and follow the first method."], "prompt": 1}, {"tag": "Away from home too", "name": "App and profile", "covers": "Protects Windows PCs, iPhone and Android at home and away. Use it together with the router.", "steps": ["Windows: get the code in Computers with the app, below, and type it in the LUMEN installer.", "Phones and tablets: point the camera at the Protect a phone QR code."], "prompt": 3}, {"tag": "Last resort", "name": "Manual DNS on the device", "covers": "For TVs and consoles when the router isn't an option. Works at home only.", "steps": ["In the device's network settings, switch DNS to manual.", "Enter {ip}, and nothing else.", "Open lumen.lan in the device's browser to check."], "prompt": 2}]}}, "p": {"1": "Quero que o meu roteador entregue o DNS do filtro de internet da minha família para todos os aparelhos da casa.\nRoteador: [marca e modelo, ou \"veja a foto da etiqueta\"]\nProvedor de internet e país: [nome]\nIP do LUMEN, o meu filtro: [IP DO LUMEN]\nConsigo entrar na página de administração? [sim / não / não sei]\n\nMe guie assim:\n- Um passo por vez, em português simples. Espere minha resposta ou minha foto antes do próximo.\n- Primeiro me ajude a entrar na página do roteador. Use só a senha que é minha ou que está na etiqueta. Não tente burlar o bloqueio do provedor.\n- Antes de mudar algo, me mande fotografar a tela atual para poder voltar.\n- O que eu quero mudar é o DNS que o DHCP entrega na rede local (LAN), não o DNS da WAN ou Internet. Use os nomes exatos que aparecem na foto. Não invente menu.\n- DNS primário: o IP do LUMEN. Secundário: vazio, ou o mesmo número. Nunca 8.8.8.8, 1.1.1.1 ou outro, porque isso abre um buraco no filtro.\n- Confira se o roteador também entrega DNS por IPv6. Se sim, me ajude a desligar isso.\n- Confira se o IP do LUMEN está fora da faixa que o DHCP distribui, ou reservado para ele.\n- No fim, me mande religar o Wi-Fi de um aparelho e abrir http://lumen.lan. Se abrir o painel LUMEN, deu certo.\n- Se a internet parar, me ajude a voltar ao que estava na foto.\n\nSe eu não tiver acesso, porque o provedor travou, siga esta ordem:\n1. Veja se o app ou o site do provedor deixa mudar o DNS.\n2. Escreva uma mensagem curta para o suporte, no idioma do meu país, pedindo que o DHCP entregue o IP do LUMEN como DNS, ou acesso de administrador, ou modo bridge.\n3. Se negarem, me explique como pôr um roteador meu ligado no deles, com o mesmo nome e senha do Wi-Fi, e o Wi-Fi do provedor desligado. Antes de eu comprar, confirme que o modelo deixa mudar o DNS do DHCP.\n4. Enquanto isso, me mande proteger primeiro os computadores e celulares, com o app e o QR do LUMEN.", "2": "Quero trocar o DNS deste aparelho para o filtro de internet da minha família.\nAparelho: [marca e modelo, ou \"veja a foto\"]\nDNS que quero usar: [IP DO LUMEN]\n\nMe guie assim:\n- Um passo por vez, em português simples. Espere minha resposta ou minha foto antes do próximo.\n- Olhe a foto e use os nomes exatos dos botões que aparecem nela. Se não souber qual é o modelo, pergunte. Não invente menu.\n- Mude só o DNS. Se o aparelho obrigar a preencher IP, máscara e gateway, me mande anotar os valores atuais antes e repita os mesmos.\n- Preencha só um DNS. Se ele exigir o secundário, repita o mesmo número. Nunca use 8.8.8.8, 1.1.1.1 ou outro, porque isso desliga o filtro.\n- Se o aparelho tiver \"DNS privado\" ou \"DNS seguro\" ligado, me avise antes de mexer.\n- No fim, me peça para abrir http://lumen.lan no navegador do aparelho. Se abrir o painel LUMEN, deu certo. Se ele não tiver navegador, me peça para abrir um app que use internet.\n- Se a internet parar, me ajude a voltar o DNS para automático e tentar de novo.", "3": "Quero instalar neste iPhone um perfil de filtro de DNS chamado \"LUMEN: proteção no celular\".\nEle é baixado pelo Safari, no Wi-Fi de casa, em: http://[IP DO LUMEN]/celular\n\nMe guie assim:\n- Um passo por vez, em português simples. Espere minha resposta ou meu print antes do próximo.\n- Primeiro confira se a Retransmissão Privada do iCloud e qualquer VPN estão desligadas.\n- Depois me leve a abrir esse endereço no Safari, permitir o download e ir em Ajustes > Perfil Baixado > Instalar. O perfil baixado some em 8 minutos, então não demore entre os passos.\n- \"Não Assinado\" em vermelho é esperado neste protótipo. Confira comigo que o nome do perfil é exatamente o de cima. Se for outro, pare.\n- Se a Proteção de Dispositivo Roubado atrapalhar, me explique as opções.\n- No fim, me peça para abrir cleanbrowsing.org/dnsleaktest e conferir se aparece \"CleanBrowsing DNS detected\", uma vez no Wi-Fi e outra nos dados móveis.", "4": "Quero ligar o DNS privado deste Android com o filtro da minha família.\nAparelho: [marca e modelo]\nEndereço: family-filter-dns.cleanbrowsing.org (dá para copiar em http://[IP DO LUMEN]/celular)\n\nMe guie assim:\n- Um passo por vez, em português simples. Espere minha resposta ou meu print antes do próximo.\n- Use o caminho de menus da minha marca. Se não souber, me mande buscar \"DNS privado\" nas configurações.\n- Escolha \"Nome do host do provedor de DNS privado\" e me faça digitar o endereço exatamente como está acima, sem https e sem espaço.\n- Se aparecer que não foi possível conectar, confira a digitação e se há VPN ligada.\n- No fim, me peça para abrir cleanbrowsing.org/dnsleaktest e conferir se aparece \"CleanBrowsing DNS detected\", uma vez no Wi-Fi e outra nos dados móveis."}};
+function copyText(t){const ok=()=>toast(T('Copiado'));
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,()=>legacy())}else legacy();
+ function legacy(){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+  let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok():toast(T('Não deu para copiar'))}}
+// ---- first access: PIN, recovery code, fixed address, profile
+const W={step:'',code:'',pin:'',key:'',ip:false};
+function wizStep(){
+ if(!S.version)return '';
+ if(W.step==='boot'){if(S.authed)return 'boot';W.step=''}
+ if(!S.authed)return S.setup===undefined?'':S.setup>0?'pin':'late';
+ if(!S.wizard)return '';
+ return ['ip','me'].includes(W.step)?W.step:'code'}
+function drawWiz(){const st=wizStep(),on=!!st;$('wiz').classList.toggle('hide',!on);if(!on){W.key='';W.step='';return false}
+ const k=st+lang+W.code+(C?C.gw_now:'');if(k===W.key)return true;const was=[...$('wz').querySelectorAll('input')];W.key=k;
+ const n=['pin','code','ip','me'].indexOf(st),dots=n<0?'':'<div class="dots">'+[0,1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
+ const H=(t,p)=>dots+'<h1>'+esc(T(t))+'</h1><p>'+esc(T(p))+'</p>',B=(id,t,c)=>'<button class="btn big '+(c||'w')+'" type="button" id="'+id+'">'+esc(T(t))+'</button>',E='<p class="err" id="we" role="alert"></p>';
+ let h='';
+ if(st==='pin')h=H('Crie o PIN','Ele abre este painel. O melhor é que alguém de confiança crie e guarde o PIN, não quem quer a proteção.')+
+  '<input class="in" id="wp" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" aria-label="'+esc(T('PIN de 6 a 12 números'))+'" placeholder="'+esc(T('PIN de 6 a 12 números'))+'"><input class="in" id="wp2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" aria-label="'+esc(T('Repita o PIN'))+'" placeholder="'+esc(T('Repita o PIN'))+'">'+E+B('wgo','Criar PIN');
+ if(st==='code')h=W.code?H('Anote o código de recuperação','Se o PIN for esquecido, só este código abre o painel. Ele aparece uma vez.')+'<div class="code">'+esc(W.code)+'</div>'+B('wcp','Copiar','o')+
+   '<label class="ck"><input type="checkbox" id="wck">'+esc(T('Anotei em lugar seguro'))+'</label>'+B('wgo','Continuar')
+  :H('Anote o código de recuperação','O código já apareceu uma vez. Se você não anotou, gere outro agora.')+B('wnew','Gerar novo','o')+E+B('wgo','Já anotei');
+ if(st==='ip')h=H('Fixe o endereço','Sem isso, o roteador pode mudar o endereço do LUMEN e a casa fica sem internet. É recomendado.')+
+  '<div class="row"><div class="t"><b>'+esc(T('Endereço do LUMEN'))+'</b><span>'+esc(T('Roteador %s · máscara %s',C.gw_now||'-',C.mask_now||'-'))+'</span></div><b>'+esc(S.ip)+'</b></div>'+
+  (C.gw_now?E+B('wgo','Fixar este endereço')+B('wskip','Agora não','g'):'<p>'+esc(T('Não consegui ler os dados do roteador. Dá para fixar depois, em Aparelho.'))+'</p>'+B('wskip','Continuar'));
+ if(st==='me')h=H('Um toque pessoal','Opcional. Muda a página de ajuda que aparece no computador quando um site é bloqueado.')+
+  '<div class="row"><div class="t"><b>'+esc(T('Sou católico'))+'</b><span>'+esc(T('A página de ajuda mostra um crucifixo: Jesus morreu na cruz pelos seus pecados.'))+'</span></div><label class="sw"><input type="checkbox" id="wcat" aria-label="'+esc(T('Sou católico'))+'"'+(C.catholic?' checked':'')+'><i></i></label></div>'+E+B('wgo','Concluir');
+ if(st==='boot')h=H('Quase lá','O LUMEN está reiniciando com o endereço fixo. Leva uns 20 segundos. Depois, entre com o PIN que você criou.')+'<p>'+esc(T('Se esta página não voltar em 1 minuto, abra %s','http://'+S.ip))+'</p>';
+ if(st==='late')h=H('Ligue o LUMEN de novo','Por segurança, o PIN só pode ser criado nos primeiros 30 minutos depois de ligar. Tire o LUMEN da tomada, ponha de novo e espere esta página abrir sozinha.')+'<p>'+esc(T('A filtragem já está funcionando.'))+'</p>';
+ const u=docUrl('quick-start/');if(u)h+='<p class="foot"><a href="'+u+'" target="_blank" rel="noopener">'+esc(T('Documentação ↗'))+'</a></p>';
+ $('wz').innerHTML=h;const ck=$('wck');if(ck){$('wgo').disabled=true;ck.onchange=()=>$('wgo').disabled=!ck.checked}
+ was.forEach(x=>{const y=$(x.id);if(y){y.value=x.value;y.checked=x.checked;if(y.onchange)y.onchange()}});   // the language changed in the middle
+ const f=$('wp');if(f)f.focus();return true}
+const wizTo=s=>{W.step=s;drawWiz()};
+async function wizGo(id){const st=wizStep(),err=t=>{if($('we'))$('we').textContent=T(t)};err('');
+ if(id==='wcp')return copyText(W.code);
+ if(id==='wnew'){const pin=await ask(T('Gerar novo código?'),T('O código antigo para de valer. Digite o PIN.'),true);if(!pin)return;
+  W.code=(await api('/api/recovery',{pin})).recovery;W.pin=pin;return drawWiz()}
+ if(id==='wskip')return wizTo('me');
+ if(st==='pin'){const p=$('wp').value;if(!/^\d{6,12}$/.test(p))return err('PIN precisa ter 6 a 12 dígitos');if(p!==$('wp2').value)return err('Os dois PINs estão diferentes');
+  W.code=(await api('/api/setup',{pin:p})).recovery;W.pin=p;return refresh()}
+ if(st==='code'){W.code='';return wizTo(C.static_ip?'me':'ip')}
+ if(st==='ip'){const pin=W.pin||await ask(T('Confirme com o PIN'),T('Mudar o endereço mexe com a internet da casa toda.'),true);if(!pin)return;
+  const b={static_ip:true,ip:S.ip,gw:C.gw_now,mask:C.mask_now};await api('/api/config',{...b,pin});Object.assign(C,b);W.ip=true;return wizTo('me')}
+ if(st==='me'){const on=$('wcat').checked;if(on!==!!C.catholic){await api('/api/profile',{catholic:on});C.catholic=on;$('cat').checked=on}
+  await api('/api/setup/done',{});W.pin='';location.hash='#instalar';
+  if(W.ip){W.ip=false;wizTo('boot');await api('/api/reboot',{});return}
+  S.wizard=false;loadCfg();return refresh()}}
+$('wz').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;b.disabled=true;
+ try{await wizGo(b.id)}catch(x){if($('we'))$('we').textContent=T(x.message);else toast(T('Erro: ')+T(x.message));if(x.message==='este LUMEN já tem dono'||x.message==='tempo_esgotado')refresh()}
+ if(b.isConnected)b.disabled=false});
+$('wz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.in')){e.preventDefault();e.target.id==='wp'?$('wp2').focus():$('wgo').click()}});
+let instKey='',instOpen=-1;
+function drawInst(){const L=INST.i[lang==='en'?'en':'pt'],ip=S.ip||'-',dhcp=C?!C.static_ip:false,k=lang+ip+dhcp;$('navi').textContent=L.nav;
+ if(instKey===k)return;instKey=k;
+ const f=x=>esc(x).replace(/\{ip\}/g,'<b>'+esc(ip)+'</b>');
+ let h='<div class="hd"><div class="ic"><svg><use href="#i-globe"/></svg></div><div style="flex:1"><h3>'+esc(L.title)+'</h3><p>'+esc(L.intro)+'</p></div></div>'+
+  '<div class="row"><div class="t"><b>'+esc(L.ip_label)+'</b><span>'+esc(ip)+'</span></div></div>';
+ if(dhcp)h+='<div class="warn"><span style="flex:1">'+esc(L.ip_warn)+'</span><a class="btn o" href="#aparelho">'+esc(T('Fixar IP'))+'</a></div>';
+ L.methods.forEach((m,i)=>{const pr=m.prompt===3?[[3,'iPhone'],[4,'Android']]:[[m.prompt,'']];
+  h+='<details class="m'+(i?'':' first')+'" data-i="'+i+'"'+(instOpen===i?' open':'')+'><summary><span class="tag'+(i?' n':'')+'">'+esc(m.tag)+'</span><b>'+esc(m.name)+'</b></summary>'+
+   '<p class="cv">'+esc(m.covers)+'</p><ol>'+m.steps.map(x=>'<li>'+f(x)+'</li>').join('')+'</ol><div class="acts2">';
+  if(m.prompt===3)h+='<a class="btn w" href="#instalar" data-goto="celcard">'+esc(T('Abrir Proteger um celular'))+'</a>';
+  if(lang!=='en')pr.forEach(([n,lb])=>h+='<button class="btn o" type="button" data-cp="'+n+'">'+esc(L.copy_prompt+(lb?' ('+lb+')':''))+'</button>');
+  h+='</div></details>'});
+ $('inst').innerHTML=h}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('#inst details'))return;
+ if(d.open){instOpen=+d.dataset.i;document.querySelectorAll('#inst details').forEach(x=>{if(x!==d)x.open=false})}else if(instOpen===+d.dataset.i)instOpen=-1},true);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){e.preventDefault();location.hash='#instalar';$(g.dataset.goto).scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;copyText(INST.p[b.dataset.cp].split('[IP DO LUMEN]').join(S.ip||'[IP DO LUMEN]'))});
+let qrFor='';
+function drawQR(){if(!window.qrcode||!S.ip||qrFor===S.ip)return;qrFor=S.ip;const u='http://'+S.ip+'/celular';
+ const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0});$('qru').textContent=u}
+function paint(){
+ const s=S,st=s.stats||{},blk=(st.blocked||0)+(st.bypass||0);
+ if(!s.version)return;
+ let col='var(--ok)',big=T('Protegendo'),sm=T('%s bloqueios desde que ligou',fmt(blk));
+ if(s.updating){col='var(--acc)';big=T('Atualizando listas');sm=T('a proteção continua ativa')}
+ else if(!s.hashes){col='var(--warn)';big=T('Sem listas ainda');sm=T('usando só o DNS filtrado')}
+ else if(s.fallback){col='var(--warn)';big=T('Em contingência');sm=T('o DNS filtrado não responde; só as listas do LUMEN estão bloqueando')}
+ else if(s.error){col='var(--warn)';sm=T('aviso: %s',T(s.error))}
+ else if(st.others===0){col='var(--warn)';big=T('Falta ligar os aparelhos');sm=T('nenhum aparelho usou o LUMEN desde que ele ligou')}
+ $('scr').style.setProperty('--st',col);$('sbig').textContent=big;$('ssm').textContent=sm;
+ $('hip').textContent=s.ip;drawQR();drawInst();
+ $('q').textContent=fmt(st.queries);$('b').textContent=fmt(blk);
+ $('pc').textContent=st.queries?(blk*100/st.queries).toLocaleString(loc(),{maximumFractionDigits:1})+'%':'-';
+ $('ver').textContent=T('Firmware %s · ligado há %s',s.version,up(s.uptime));
+ $('lupd').textContent=s.updating?T('Atualizando agora…'):T('%s domínios · atualizadas %s',fmt(s.hashes),ago(s.last_update));
+ $('updnow').disabled=!!s.updating;paintWarn();paintPairs();
+ const kv=[['IP',s.ip],['Upstream',s.fallback?T('Contingência'):s.upstream],[T('Consultas'),fmt(st.queries)],[T('Repassadas'),fmt(st.forwarded)],['SafeSearch',fmt(st.safesearch)],[T('Contornos'),fmt(st.bypass)],['Timeouts',fmt(st.timeouts)],['SERVFAIL',fmt(st.servfail)]];
+ paintFw();$('kv').innerHTML=kv.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
+ if(C)paintLists();
+ $('recent').innerHTML=R.length?R.map(x=>'<li><span class="d">'+esc(x.d)+'</span>'+(x.u?'<button class="btn g" data-allow="'+esc(x.d)+'">'+T('Liberar')+'</button>':'')+'</li>').join(''):'<li class="empty">'+T('Nada bloqueado ainda. Silêncio é bom sinal.')+'</li>';
+}
+function paintFw(){const f=S.fw||{},b=$('fwbtn');let t=T('Versão %s',S.version),bt=T('Em dia'),dis=true;
+ if(f.state==='updating'){t=T('Baixando a versão %s. O LUMEN reinicia sozinho.',f.latest);bt=T('Atualizando...')}
+ else if(f.available&&f.state==='error'){t=T('Versão %s. A %s não foi instalada: %s',S.version,f.latest,T(f.error));bt=T('Tentar de novo');dis=false}
+ else if(f.available){t=T('Versão %s. Nova versão: %s',S.version,f.latest);bt=T('Atualizar para %s',f.latest);dis=false}
+ else if(f.state==='checking')t+=' · '+T('verificando...');
+ else if(f.state==='error')t+=' · '+T('não deu para verificar: %s',T(f.error));
+ else if(f.latest)t+=' · '+T('é a mais recente');
+ $('fwtxt').textContent=t;b.textContent=bt;b.disabled=dis}
+$('fwbtn').onclick=async()=>{const f=S.fw||{};if(!f.available)return;
+ if(!await ask(T('Atualizar firmware?'),T('O LUMEN baixa a versão %s do GitHub e reinicia. A internet para por uns 10 segundos.',f.latest),false,T('Atualizar')))return;
+ try{await api('/api/fwupdate',{});toast(T('Baixando atualização...'));S.fw.state='updating';paintFw()}catch(e){toast(T('Erro: ')+e.message)}};
+const nameOf=u=>/hagezi/i.test(u)?(/nsfw/i.test(u)?'HaGeZi NSFW':'HaGeZi DoH/VPN'):/StevenBlack/i.test(u)?'StevenBlack':/oisd/i.test(u)?'OISD':u;
+function paintWarn(){const L=S.lists||[],bad=L.filter(l=>l.url&&l.on&&!l.ok).map(l=>nameOf(l.url)).join(', '),m=[];
+ if(!S.updating&&S.hashes&&bad)m.push(S.kept?T('Não consegui baixar: %s. Continuo com a versão de %s e tento de novo sozinho.',bad,S.last_update?new Date(S.last_update*1000).toLocaleString(loc(),{dateStyle:'short',timeStyle:'short'}):'-'):T('Não consegui baixar: %s. Tento de novo sozinho.',bad));
+ else if(!S.updating&&S.error)m.push(T(S.error));
+ L.forEach(l=>{if(l.ok&&l.prev&&l.count<l.prev*.7)m.push(T('%s encolheu de %s para %s domínios. Pode ser de propósito.',nameOf(l.url),fmt(l.prev),fmt(l.count)))});
+ $('lwarn').classList.toggle('hide',!m.length);$('lwarn').textContent=m.join(' ')}
+let P=[],codeN=-1;
+const seen=s=>s<0?T('ainda não visto desde que o LUMEN ligou'):s<120?T('visto agora'):s<7200?T('visto há %s min',Math.round(s/60)):s<172800?T('visto há %s h',Math.round(s/3600)):T('visto há %s dias',Math.round(s/86400));
+const alive=p=>p.seen>=0&&p.seen<90;   // the app reports every 20 seconds
+function paintPairs(){if(codeN>=0&&P.length>codeN){codeN=-1;$('pcode').classList.add('hide')}
+ const on=P.filter(alive).length;$('pcn').textContent=P.length?T('%s ligados agora, de %s. Ver em Aparelho',on,P.length):T('Nenhum computador ligado ainda.');
+ $('pairs').innerHTML=P.length?P.map(p=>'<div class="row" style="margin-bottom:6px"><div class="t"><b>'+esc(p.name||T('Computador')+' '+p.id.slice(0,4).toUpperCase())+'</b><span>'+esc(p.ver?T('App Windows %s',p.ver):T('App Windows antigo, atualize para ver a versão'))+(alive(p)?'':' · '+esc(seen(p.seen)))+'</span></div><span class="tag'+(alive(p)?'':' n')+'">'+T(alive(p)?'Ligado':'Sem sinal')+'</span><button class="btn g" data-unpair="'+esc(p.id)+'">'+T('Remover')+'</button></div>').join('')+
+  (on<P.length?'<p class="hint">'+T('Sem sinal: desligado ou fora de casa, onde o app filtra sozinho. Se o computador está em uso aqui e continua sem sinal, confira se o app ainda está instalado.')+'</p>':''):'<p class="hint">'+T('Nenhum computador ligado ainda.')+'</p>'}
+$('pnew').onclick=async()=>{try{const r=await api('/api/pair/new',{});codeN=P.length;$('pcv').textContent=r.code;$('pcode').classList.remove('hide')}catch(e){toast(T('Erro: ')+T(e.message))}};
+$('pairs').onclick=async e=>{const id=e.target.dataset.unpair;if(!id)return;
+ if(!await ask(T('Remover este computador?'),T('O filtro do computador continua ligado. Ele só deixa de falar com este LUMEN.'),false,T('Remover')))return;
+ try{await api('/api/pair/remove',{id});toast(T('Computador removido'));refresh()}catch(x){toast(T('Erro: ')+x.message)}};
+function paintLists(){
+ $('lists').innerHTML=C.lists.map((l,i)=>{if(!l.url)return '';const li=(S.lists||[])[i]||{};
+  const tag=!l.on?'<span class="tag n">'+T('Desligada')+'</span>':li.ok?'<span class="tag">'+fmt(li.count)+'</span>':S.hashes&&!S.updating?'<span class="tag n" style="color:var(--bad)">'+T('Falhou')+'</span>':'<span class="tag n">'+T('Aguardando')+'</span>';
+  let name=l.url;try{const u=new URL(l.url);name=u.pathname.split('/').filter(Boolean).slice(-1)[0]||u.hostname}catch(e){}
+  const pj=/hagezi/i.test(l.url)?['HaGeZi','https://github.com/hagezi/dns-blocklists']:/StevenBlack/i.test(l.url)?['StevenBlack','https://github.com/StevenBlack/hosts']:/oisd/i.test(l.url)?['OISD','https://oisd.nl']:null;
+  return '<div class="row" style="margin-bottom:6px"><div class="t" style="min-width:0"><b style="font-size:13px">'+(pj?'<a class="lk" href="'+pj[1]+'" target="_blank" rel="noopener">'+pj[0]+' ↗</a> · ':'')+esc(name)+'</b><a class="mono lk" style="display:block" href="'+esc(l.url)+'" target="_blank" rel="noopener" title="'+esc(l.url)+'">'+esc(l.url)+'</a></div>'+tag+'</div>'}).join('');
+}
+async function refresh(){
+ try{S=await api('/api/status')}catch(e){$('hst').textContent=T('Sem conexão');$('hdot').style.background='var(--bad)';return}
+ $('hst').textContent='Online';$('hdot').style.background='var(--ok)';
+ $('lsub').textContent='lumen.local'+(S.ip?' · '+S.ip:'');
+ const wz=drawWiz();$('lock').classList.toggle('hide',wz||!!S.authed);$('app').classList.toggle('hide',wz||!S.authed);
+ if(S.lockout)$('lerr').textContent=T('Muitas tentativas. Aguarde %s s.',S.lockout);
+ if(!S.authed){C=null;return}
+ if(!C){C=await api('/api/config');loadCfg();instKey=''}
+ if(drawWiz())return;
+ [R,P]=await Promise.all(['/api/recent','/api/pair'].map(u=>api(u).catch(()=>[])));
+ paint();
+}
+function ipFields(on){$('ipf').classList.toggle('hide',!on);
+ if(on&&!$('ip_a').value&&S.ip){$('ip_a').value=S.ip;$('ip_g').value=C.gw_now||S.ip.replace(/\.\d+$/,'.1');$('ip_m').value=C.mask_now||'255.255.255.0'}}
+const RES={'1.1.1.3':['Cloudflare for Families','https://developers.cloudflare.com/1.1.1.1/setup/#1111-for-families'],'1.0.0.3':['Cloudflare for Families','https://developers.cloudflare.com/1.1.1.1/setup/#1111-for-families'],
+'185.228.168.168':['CleanBrowsing Family','https://cleanbrowsing.org/filters/'],'185.228.169.168':['CleanBrowsing Family','https://cleanbrowsing.org/filters/'],'185.228.168.10':['CleanBrowsing Adult','https://cleanbrowsing.org/filters/'],'185.228.169.11':['CleanBrowsing Adult','https://cleanbrowsing.org/filters/'],
+'94.140.14.15':['AdGuard DNS Family','https://adguard-dns.io/en/public-dns.html'],'94.140.15.16':['AdGuard DNS Family','https://adguard-dns.io/en/public-dns.html']};
+function upLinks(){[0,1,2].forEach(i=>{const r=RES[$('u'+i).value.trim()],a=$('l'+i);a.textContent=r?r[0]+' ↗':'';r?a.href=r[1]:a.removeAttribute('href')})}
+['u0','u1','u2'].forEach(k=>$(k).addEventListener('input',upLinks));
+function taColor(){$('ta').className='in '+tab}
+function loadCfg(){$('cat').checked=!!C.catholic;
+ $('sip').checked=!!C.static_ip;$('ip_a').value=C.ip||'';$('ip_g').value=C.gw||'';$('ip_m').value=C.mask||'';ipFields(!!C.static_ip);
+ document.querySelectorAll('[data-k]').forEach(e=>e.checked=!!C[e.dataset.k]);
+ ['u0','u1','u2'].forEach((k,i)=>$(k).value=C.upstream[i]||'');upLinks();taColor();
+ $('uh').value=C.update_hours;$('ta').value=C[tab]||'';
+}
+
+document.addEventListener('click',e=>{
+ if(e.target.closest("[data-tg=theme]")){theme=theme==='light'?'dark':'light';store.set('lumen.theme',theme);applyTheme()}
+ if(e.target.closest("[data-tg=lang]")){lang=lang==='en'?'pt':'en';store.set('lumen.lang',lang);i18n();drawWiz();paint()}});
+$('lf').onsubmit=async e=>{e.preventDefault();const pin=$('pin').value;
+ try{try{await api('/api/login',{pin})}catch(x){if(x.message!=='pin_curto')throw x;
+   const np=await ask(T('Novo PIN'),T('Seu PIN está certo, mas é curto. Crie um de 6 a 12 dígitos.'),true,T('Trocar'));if(!np)return;
+   if(!/^\d{6,12}$/.test(np))throw new Error('PIN precisa ter 6 a 12 dígitos');
+   await api('/api/login',{pin,newpin:np});toast(T('PIN alterado'))}
+  $('lerr').textContent='';$('pin').value='';refresh()}catch(x){$('lerr').textContent=T(x.message);$('pin').select();refresh()}};
+$('forgot').onclick=e=>{e.preventDefault();$('recov').classList.toggle('hide')};
+$('recb').onclick=async()=>{try{await api('/api/login',{recovery:$('rec').value,newpin:$('npin').value});refresh()}catch(x){$('lerr').textContent=T(x.message);refresh()}};
+$('logout').onclick=()=>api('/api/logout',{}).then(()=>location.reload());
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.k){const k=t.dataset.k,v=t.checked;if(await save({[k]:v},T(v?'Ligado':'Desligado')))C[k]=v;else t.checked=!v}
+ if(t.dataset.l){const i=+t.dataset.l;const L=C.lists.map((l,j)=>({on:j===i?t.checked:l.on}));
+  if(await save({lists:L},T(t.checked?'Lista ligada, vale na próxima atualização':'Lista desligada, vale na próxima atualização'))){C.lists[i].on=t.checked;paintLists()}else t.checked=!t.checked}
+ if(t.id==='uh')save({update_hours:+t.value}).then(ok=>ok&&(C.update_hours=+t.value))});
+$('sip').onchange=e=>ipFields(e.target.checked);
+$('cat').onchange=async e=>{const on=e.target.checked;
+ try{await api('/api/profile',{catholic:on});C.catholic=on;toast(T('Salvo'))}catch(x){e.target.checked=!on;toast(T('Erro: ')+x.message)}};
+$('saveip').onclick=async()=>{const b={static_ip:$('sip').checked,ip:$('ip_a').value.trim(),gw:$('ip_g').value.trim(),mask:$('ip_m').value.trim()};
+ const pin=await ask(T('Confirme com o PIN'),T('Mudar o endereço mexe com a internet da casa toda.'),true);if(!pin)return;
+ if(await save({...b,pin},T('Salvo. Reinicie para aplicar')))Object.assign(C,b)};
+$('saveup').onclick=()=>{const u=['u0','u1','u2'].map(k=>$(k).value.trim());save({upstream:u}).then(ok=>ok&&(C.upstream=u))};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===tab)return;C[tab]=$('ta').value;tab=b.dataset.v;
+ [...$('seg').children].forEach(x=>x.classList.toggle('on',x===b));$('ta').value=C[tab]||'';$('tahint').textContent=T(hints[tab]);taColor()};
+$('saveta').onclick=()=>{const v=$('ta').value;save({[tab]:v}).then(ok=>ok&&(C[tab]=v))};
+$('recent').onclick=async e=>{const d=e.target.dataset.allow;if(!d)return;
+ if(!await ask(T('Liberar %s?',d),T('Ele passa a abrir em todos os aparelhos da casa. Dá pra desfazer em Exceções.'),false,T('Liberar')))return;
+ // only the family's own deny list shows this button: take the entry out of it
+ const dn=(C.deny||'').split('\n').filter(l=>{const t=l.trim().toLowerCase().replace(/^\*\./,'');return t&&t!==d&&!d.endsWith('.'+t)}).join('\n');
+ if(await save({deny:dn},T('%s liberado',d))){C.deny=dn;if(tab==='deny')$('ta').value=dn}};
+$('updnow').onclick=()=>api('/api/update',{}).then(()=>{toast(T('Atualização iniciada'));setTimeout(refresh,800)}).catch(e=>toast(T('Erro: ')+e.message));
+$('chpin').onclick=async()=>{const cur=await ask(T('PIN atual'),T('Digite o PIN que você usa hoje.'),true,T('Continuar'));if(!cur)return;
+ const p=await ask(T('Novo PIN'),T('De 6 a 12 dígitos.'),true,T('Trocar'));if(!p)return;
+ try{await api('/api/pin',{current:cur,pin:p});toast(T('PIN alterado'))}catch(e){toast(T('Erro: ')+T(e.message))}};
+$('newrec').onclick=async()=>{const pin=await ask(T('Gerar novo código?'),T('O código antigo para de valer. Digite o PIN.'),true);if(!pin)return;
+ try{const r=await api('/api/recovery',{pin});await ask(r.recovery,T('Anote e guarde fora do alcance de quem está protegido. Ele não aparece de novo.'),false,T('Já anotei'))}catch(e){toast(T('Erro: ')+T(e.message))}};
+$('rbt').onclick=async()=>{if(!await ask(T('Reiniciar o LUMEN?'),T('A internet da casa para por uns 10 segundos.'),false,T('Reiniciar')))return;
+ api('/api/reboot',{}).then(()=>toast(T('Reiniciando…'))).catch(e=>toast(T('Erro: ')+e.message))};
+applyTheme();i18n();route();refresh();setInterval(()=>{if(!document.hidden)refresh()},5000);
+</script>
+<script src="/qr.js" defer onload="drawQR()"></script>
+</body>
+</html>

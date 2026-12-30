@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadIdentifier</key>
+	<string>lumen.dns.celular</string>
+	<key>PayloadUUID</key>
+	<string>6B0C2D0E-5C1B-4E0B-9B53-2A7E9D1F4C61</string>
+	<key>PayloadDisplayName</key>
+	<string>LUMEN: proteção no celular</string>
+	<key>PayloadOrganization</key>
+	<string>LUMEN</string>
+	<key>PayloadDescription</key>
+	<string>Filtra pornografia no Wi-Fi e nos dados móveis, com busca segura no Google, Bing e YouTube. Usa o filtro familiar da CleanBrowsing.</string>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>lumen.dns.celular.doh</string>
+			<key>PayloadUUID</key>
+			<string>D3A4F7B2-8E61-4C5D-A0F9-71C6E25B9384</string>
+			<key>PayloadDisplayName</key>
+			<string>LUMEN DNS</string>
+			<key>PayloadOrganization</key>
+			<string>LUMEN</string>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://doh.cleanbrowsing.org/doh/family-filter/</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>185.228.168.168</string>
+					<string>185.228.169.168</string>
+					<string>2a0d:2a00:1::</string>
+					<string>2a0d:2a00:2::</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

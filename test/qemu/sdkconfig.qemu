@@ -1,0 +1,11 @@
+# Extra defaults for running the whole firmware in Espressif's QEMU (test only).
+CONFIG_ETH_USE_OPENETH=y
+CONFIG_MBEDTLS_CUSTOM_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CUSTOM_CERTIFICATE_BUNDLE_PATH="../test/qemu/certs/ca.pem"
+CONFIG_ESP_TASK_WDT_EN=n
+CONFIG_ESP_INT_WDT=n
+# QEMU does not emulate these accelerators faithfully
+CONFIG_MBEDTLS_HARDWARE_MPI=n
+# throwaway key made by run.sh, so the emulated board starts
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
+CONFIG_SECURE_BOOT_SIGNING_KEY="../test/qemu/certs/sign.pem"

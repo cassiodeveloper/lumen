@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR" data-catholic="0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>LUMEN</title>
+<style>
+:root{color-scheme:light only;--ink:#22302a;--soft:#5b6a63;--line:#e4ebe7;--ok:#2f7f57}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:72px 24px 40px;background:#fff;color:var(--ink);font:18px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+main{width:100%;max-width:540px}
+.lang{position:absolute;top:20px;right:20px;display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:600 14px/1 inherit;font-family:inherit;padding:9px 14px;border:0;border-radius:99px;background:none;color:var(--soft);cursor:pointer}
+.lang [aria-pressed=true]{background:#edf4f0;color:var(--ink)}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.1;letter-spacing:-.03em;font-weight:650;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 20px;color:var(--soft)}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{padding:18px 0;border-bottom:1px solid var(--line)}
+b{display:block;font-weight:600}
+li span{color:var(--soft)}
+#t.on{color:var(--ok);font-variant-numeric:tabular-nums}
+.go{display:block;font:inherit;font-weight:600;margin-top:12px;padding:10px 22px;border:0;border-radius:99px;background:var(--ok);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+small{display:block;margin-top:24px;color:var(--soft);font-size:15px}
+#cross{margin:0 0 36px;text-align:center}
+#cross svg{display:block;width:min(210px,54vw);height:auto;margin:0 auto 18px}
+#cross p{margin:0 auto;max-width:24em;color:var(--ink);font-size:20px;text-wrap:balance}
+#cross blockquote{margin:22px auto 0;max-width:27em;color:var(--soft);font:italic 19px/1.5 Georgia,serif;text-wrap:balance}
+#cross cite{display:block;margin-top:4px;font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+#prayer{display:block;margin:2px 0 8px;color:var(--ink);font:italic 22px/1.4 Georgia,serif}
+summary{padding:8px 0;color:var(--ok);font-weight:600;cursor:pointer}
+summary:focus-visible{outline:3px solid var(--ok);outline-offset:3px;border-radius:4px}
+details p{margin:4px 0 12px;color:var(--ink)}
+details .how{color:var(--soft)}
+</style>
+<div class="lang" role="group" aria-label="Idioma / Language"><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+<main>
+<section id="cross" hidden>
+<!--CRUCIFIX-->
+<p data-t="cross"></p>
+<blockquote><span id="v"></span><cite id="ref"></cite></blockquote>
+</section>
+<h1 data-t="h"></h1>
+<p data-t="p"></p>
+<ol>
+<li id="pray" hidden><b data-t="pray"></b><span id="prayer"></span>
+<details><summary data-t="hail"></summary><p class="how" data-t="hailHow"></p><p data-t="hailText"></p><p data-t="hailAsk"></p></details>
+<details><summary data-t="mich"></summary><p data-t="michText"></p></details></li>
+<li><b data-t="a1"></b><span data-t="a2"></span></li>
+<li><b data-t="b1"></b><span id="t"></span><button class="go" id="b" data-t="go"></button></li>
+<li><b data-t="c1"></b><span data-t="c2"></span></li>
+</ol>
+<small data-t="f"></small>
+<small id="credit" data-t="credit" hidden></small>
+</main>
+<script>
+const T={pt:{h:'Respira. Esse momento passa.',p:'O LUMEN bloqueou um site adulto. Se foi sem querer, pode fechar esta página. Se não foi, faça uma destas coisas agora.',
+a1:'Levante e saia de perto da tela.',a2:'Beba água, abra a janela, vá para onde tem gente.',
+b1:'Respire por um minuto.',b2:'Puxe o ar, segure, solte devagar.',go:'Começar',steps:['Puxe o ar','Segure','Solte devagar'],done:'Um minuto. Você conseguiu.',
+c1:'Mande mensagem para alguém de confiança.',c2:'Pode ser só: "tá difícil agora, fala comigo?"',
+f:'Esta página está salva no seu computador. O nome do site bloqueado só vai para o LUMEN da sua casa, se este computador estiver ligado a um.',
+cross:'Jesus morreu na cruz pelos seus pecados. Ele não desistiu de você.',alt:'Jesus crucificado'},
+en:{h:'Breathe. This moment will pass.',p:'LUMEN blocked an adult site. If it was an accident, you can close this page. If it wasn\'t, do one of these things now.',
+a1:'Stand up and step away from the screen.',a2:'Drink some water, open a window, go where there are people.',
+b1:'Breathe for one minute.',b2:'Breathe in, hold, let it out slowly.',go:'Start',steps:['Breathe in','Hold','Breathe out slowly'],done:'One minute. You did it.',
+c1:'Text someone you trust.',c2:'It can be as short as: "I\'m having a hard time, can you talk?"',
+f:'This page is saved on your computer. The name of the blocked site only goes to the LUMEN in your home, if this computer is linked to one.',
+cross:'Jesus died on the cross for your sins. He has not given up on you.',alt:'Jesus crucified'}};
+const $=i=>document.getElementById(i),t=$('t'),b=$('b');
+let L='en',s=-1,faith=()=>{};
+/*FAITH*/
+try{L=localStorage.getItem('lumen.lang')}catch(e){}
+if(!T[L])L=/^pt/i.test(navigator.language)?'pt':'en';
+const breath=()=>{const x=T[L];t.className=s<0?'':'on';t.textContent=s<0?x.b2:s>=60?x.done:x.steps[Math.floor(s%12/4)]+' · '+(60-s)+' s'};
+const draw=()=>{document.documentElement.lang=L==='pt'?'pt-BR':'en';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]||'');
+document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.l===L));
+document.querySelector('#cross svg')?.setAttribute('aria-label',T[L].alt);breath();faith()};
+document.querySelectorAll('[data-l]').forEach(e=>e.onclick=()=>{L=e.dataset.l;try{localStorage.setItem('lumen.lang',L)}catch(e){}draw()});
+b.onclick=()=>{b.hidden=true;s=0;breath();const k=setInterval(()=>{s++;breath();if(s>=60)clearInterval(k)},1000)};
+for(const i of ['cross','pray','credit'])$(i).hidden=document.documentElement.dataset.catholic!=='1';
+draw();
+</script>
+</html>
