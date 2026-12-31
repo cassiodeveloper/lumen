@@ -1,4 +1,4 @@
-# LUMEN for Windows 0.1.9
+# LUMEN for Windows 0.1.10
 
 *[Leia em português](README.pt-BR.md)*
 
@@ -45,7 +45,7 @@ If the service stops, the PC's internet stops with it. That is on purpose: when 
     go test -race ./...
     LUMEN_LIVE=1 go test -run Live -v ./core
     LUMEN_IP=192.168.1.50 LUMEN_CODE=<code from the panel> go test -run Board -v ./core   # against a board
-    cd cmd/lumen && go run github.com/tc-hib/go-winres@v0.3.3 simply --manifest cli --admin --arch amd64 --product-name LUMEN --file-description "LUMEN para Windows" --product-version 0.1.9 --file-version 0.1.9
+    cd cmd/lumen && go run github.com/tc-hib/go-winres@v0.3.3 simply --manifest cli --admin --arch amd64 --product-name LUMEN --file-description "LUMEN para Windows" --product-version 0.1.10 --file-version 0.1.10
     GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o LUMEN-Windows.exe .
 
 ## Credits

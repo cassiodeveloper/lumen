@@ -33,6 +33,7 @@ static bool net_down;
 static const char *page = "";
 static const char *gone = "";  // addresses with this in them answer 404
 static int asked_reserve;
+static bool cut;                 // the connection drops before the end
 static void (*during)(void);   // runs in the middle of a download
 esp_http_client_handle_t esp_http_client_init(const esp_http_client_config_t *c)
 { struct fake_http *h = calloc(1, sizeof *h); h->c = *c; return h; }
@@ -48,7 +49,7 @@ esp_err_t esp_http_client_perform(esp_http_client_handle_t h)
     return h->c.event_handler(&e);
 }
 int esp_http_client_get_status_code(esp_http_client_handle_t h) { return h->status; }
-bool esp_http_client_is_complete_data_received(esp_http_client_handle_t h) { return h->status == 200; }
+bool esp_http_client_is_complete_data_received(esp_http_client_handle_t h) { return h->status == 200 && !(cut && !strstr(h->c.url, "/b")); }
 void esp_http_client_cleanup(esp_http_client_handle_t h) { free(h); }
 
 static const char *reserve;     // second address of list 0
@@ -118,6 +119,10 @@ int main(void)
     CHECK(run_update() && asked_reserve == 0);
     gone = "list.example/a";
     CHECK(run_update() && asked_reserve == 1 && blocked("four.example"));
+
+    // a download cut in the middle of a name: half a name could block too much
+    gone = ""; cut = true; page = "five.example\nsix.exam";
+    CHECK(!run_update() && s_info.kept && blocked("four.example") && !blocked("six.exam"));
 
     printf("blocklist: %d/%d checks passed\n", checks - fails, checks);
     return fails ? 1 : 0;

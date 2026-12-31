@@ -277,7 +277,7 @@ static bool download(const char *url, lumen_set_t *set, uint32_t *count, uint32_
     int status = esp_http_client_get_status_code(h);
     bool whole = esp_http_client_is_complete_data_received(h);
     esp_http_client_cleanup(h);
-    lumen_linebuf_flush(&c->lb, on_line, c);
+    if (whole) lumen_linebuf_flush(&c->lb, on_line, c);   // cut short, the last line may be half a name
     // No minimum size: a list may shrink on purpose. But an empty one is a failure.
     bool ok = err == ESP_OK && status == 200 && whole && c->added > 0;
     if (ok) ESP_LOGI(TAG, "%s -> %lu domains%s", url, (unsigned long)c->added,
