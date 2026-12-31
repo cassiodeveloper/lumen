@@ -53,7 +53,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </ul>
 </li>
 <li><strong>The panel opened?</strong> The site isn't on the lists yet. Add the address to <a href="../../docs/exceptions/#block">Always block</a> and tell the people who maintain the lists, so everyone is protected:<ul>
-<li><a href="https://github.com/hagezi/dns-blocklists/issues">HaGeZi</a></li>
+<li><a href="https://gitlab.com/hagezi/mirror">HaGeZi</a></li>
 <li><a href="https://github.com/StevenBlack/hosts/issues">StevenBlack</a></li>
 <li><a href="https://oisd.nl">OISD</a></li>
 </ul>
@@ -70,7 +70,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <h2 id="cache">I blocked a site and it still opens</h2>
 <p>The device kept the old answer. Wait 5 minutes, turn Wi-Fi off and on or, on Windows, run <code>ipconfig /flushdns</code>. If it's an app, it probably uses <a href="../../docs/exceptions/#block">other domains</a>.</p>
 <h2 id="lists">The lists failed</h2>
-<p>The light turns amber and the panel says which list failed. The previous version stays in use. LUMEN tries again after 1, 2, 4 hours, up to a maximum of 24. You usually don't need to do anything.</p>
+<p>The light turns amber and the panel says which list failed. Everything it already blocked stays blocked, and the other lists update normally. LUMEN tries again after 1, 2, 4 hours, up to a maximum of 24. You usually don't need to do anything.</p>
 <h2 id="youtube">YouTube without comments and with missing videos</h2>
 <p>That's YouTube's restricted mode, part of forced SafeSearch. It's always on.</p>
 <h2 id="windows">Windows app</h2>
@@ -109,6 +109,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <div class="admonition warning">
 <p class="admonition-title">Don't send secrets</p>
 <p>Remove the PIN, the recovery code, the pairing code and the Wi-Fi password from your text and photos. Security flaws have <a href="../../docs/security/#report">another path</a>.</p>
-</div><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/light-and-buttons/"><small>Previous</small>Light and buttons</a><a class="next" href="../../docs/faq/"><small>Next</small>Frequently asked questions</a></nav></main>
+</div><p class="meta">Updated December 31, 2026. Firmware 0.1.18, Windows app 0.1.10.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/light-and-buttons/"><small>Previous</small>Light and buttons</a><a class="next" href="../../docs/faq/"><small>Next</small>Frequently asked questions</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#no-internet">The home has no internet</a></li><li><a href="#panel">The panel won&#x27;t open</a></li><li><a href="#no-devices">The panel says “Connect your devices”</a></li><li><a href="#leak">An adult site opened</a></li><li><a href="#false-positive">A good site got blocked</a></li><li><a href="#cache">I blocked a site and it still opens</a></li><li><a href="#lists">The lists failed</a></li><li><a href="#youtube">YouTube without comments and with missing videos</a></li><li><a href="#windows">Windows app</a></li><li><a href="#reset">Nothing worked</a></li><li><a href="#bug">Found a bug?</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

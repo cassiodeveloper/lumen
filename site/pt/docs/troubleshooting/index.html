@@ -53,7 +53,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </ul>
 </li>
 <li><strong>Abriu o painel?</strong> O site ainda não está nas listas. Coloque o endereço em <a href="../../../pt/docs/exceptions/#block">Sempre bloquear</a> e avise quem mantém as listas, para proteger todo mundo:<ul>
-<li><a href="https://github.com/hagezi/dns-blocklists/issues">HaGeZi</a></li>
+<li><a href="https://gitlab.com/hagezi/mirror">HaGeZi</a></li>
 <li><a href="https://github.com/StevenBlack/hosts/issues">StevenBlack</a></li>
 <li><a href="https://oisd.nl">OISD</a></li>
 </ul>
@@ -70,7 +70,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <h2 id="cache">Bloqueei um site e ele ainda abre</h2>
 <p>O aparelho guardou a resposta antiga. Espere 5 minutos, religue o Wi-Fi ou, no Windows, rode <code>ipconfig /flushdns</code>. Se for um app, ele provavelmente usa <a href="../../../pt/docs/exceptions/#block">outros domínios</a>.</p>
 <h2 id="lists">As listas falharam</h2>
-<p>A luz fica âmbar e o painel diz qual lista falhou. A versão anterior continua valendo. O LUMEN tenta de novo em 1, 2, 4 horas, até o máximo de 24. Normalmente não precisa fazer nada.</p>
+<p>A luz fica âmbar e o painel diz qual lista falhou. Tudo o que ela já bloqueava continua bloqueado, e as outras listas se atualizam normalmente. O LUMEN tenta de novo em 1, 2, 4 horas, até o máximo de 24. Normalmente não precisa fazer nada.</p>
 <h2 id="youtube">YouTube sem comentários e com vídeos faltando</h2>
 <p>É o modo restrito do YouTube, parte do SafeSearch forçado. Fica sempre ligado.</p>
 <h2 id="windows">App do Windows</h2>
@@ -109,6 +109,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <div class="admonition warning">
 <p class="admonition-title">Não mande segredos</p>
 <p>Tire do texto e das fotos o PIN, o código de recuperação, o código de pareamento e a senha do Wi-Fi. Falha de segurança tem <a href="../../../pt/docs/security/#report">outro caminho</a>.</p>
-</div><p class="meta">Atualizado em 30 de dezembro de 2026. Firmware 0.1.17, app Windows 0.1.9.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/light-and-buttons/"><small>Anterior</small>Luz e botões</a><a class="next" href="../../../pt/docs/faq/"><small>Próxima</small>Perguntas frequentes</a></nav></main>
+</div><p class="meta">Atualizado em 31 de dezembro de 2026. Firmware 0.1.18, app Windows 0.1.10.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/light-and-buttons/"><small>Anterior</small>Luz e botões</a><a class="next" href="../../../pt/docs/faq/"><small>Próxima</small>Perguntas frequentes</a></nav></main>
 <aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#no-internet">A casa ficou sem internet</a></li><li><a href="#panel">O painel não abre</a></li><li><a href="#no-devices">O painel diz “Falta ligar os aparelhos”</a></li><li><a href="#leak">Um site adulto abriu</a></li><li><a href="#false-positive">Um site bom foi bloqueado</a></li><li><a href="#cache">Bloqueei um site e ele ainda abre</a></li><li><a href="#lists">As listas falharam</a></li><li><a href="#youtube">YouTube sem comentários e com vídeos faltando</a></li><li><a href="#windows">App do Windows</a></li><li><a href="#reset">Nada resolveu</a></li><li><a href="#bug">Encontrou um bug?</a></li></ul></aside></div>
 <script src="../../../docs/assets/site.js"></script></body></html>
