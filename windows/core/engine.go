@@ -31,13 +31,24 @@ var FamilyDoH = []DoH{
 	{"https://family.cloudflare-dns.com/dns-query", []string{"1.1.1.3", "1.0.0.3"}},
 }
 
+// HaGeZi's lists: his GitHub account has been suspended more than once (all of it
+// answers 404), so they come from his GitLab. The reserve is his other official
+// mirror, which asks for at most one request an hour.
+const (
+	hagezi        = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/"
+	hageziReserve = "https://hagezi-mirror.dnsbunker.org/wildcard/"
+)
+
+// reserves: a list whose address starts with the key is also tried at the value.
+var reserves = map[string]string{hagezi: hageziReserve}
+
 var AdultLists = []string{
 	"https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts",
-	"https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/nsfw-onlydomains.txt",
+	hagezi + "nsfw-onlydomains.txt",
 	"https://nsfw.oisd.nl/domainswild",
 }
 var BypassLists = []string{
-	"https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt",
+	hagezi + "doh-vpn-proxy-bypass-onlydomains.txt",
 }
 
 type lists struct{ adult, bypass Set }
@@ -463,6 +474,11 @@ func (e *Engine) fetch(ctx context.Context, urls []string, old Set) (Set, error)
 		go func() {
 			defer wg.Done()
 			h, err := getList(ctx, c, u)
+			for from, to := range reserves {
+				if name, ok := strings.CutPrefix(u, from); ok && err != nil {
+					h, err = getList(ctx, c, to+name)
+				}
+			}
 			mu.Lock()
 			defer mu.Unlock()
 			if err != nil {
@@ -485,6 +501,7 @@ func getList(ctx context.Context, c *http.Client, u string) ([]uint64, error) {
 	if err != nil {
 		return nil, err
 	}
+	req.Header.Set("User-Agent", "lumen-windows")
 	resp, err := c.Do(req)
 	if err != nil {
 		return nil, err

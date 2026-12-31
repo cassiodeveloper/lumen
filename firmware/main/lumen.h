@@ -46,6 +46,8 @@ void config_load(void);
 esp_err_t config_save(void);
 void config_defaults(lumen_config_t *c);
 void config_enforce(lumen_config_t *c);
+// Second address of public list i, NULL if it has none.
+const char *config_list_reserve(int i);
 bool config_is_family_resolver(const char *ip);
 // Encrypted side (DNS over HTTPS) of a family resolver, NULL if unknown.
 typedef struct {
@@ -88,7 +90,7 @@ typedef struct {
     uint32_t list_count[LUMEN_MAX_LISTS];
     uint32_t list_prev[LUMEN_MAX_LISTS];   // size before the last update, 0 = unknown
     bool list_ok[LUMEN_MAX_LISTS];         // false = failed in the last update
-    bool kept;                 // last update failed, the previous list was kept
+    bool kept;                 // last update was incomplete, nothing from the previous list was dropped
 } blocklist_info_t;
 
 void blocklist_init(void);                 // loads the saved list from flash

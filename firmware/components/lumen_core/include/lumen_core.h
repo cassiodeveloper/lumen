@@ -36,6 +36,8 @@ void lumen_set_init(lumen_set_t *s, uint64_t *buf, size_t capacity);
 bool lumen_set_push(lumen_set_t *s, uint64_t h);
 // Sorts and removes duplicates. Must run before lookups.
 void lumen_set_finalize(lumen_set_t *s);
+// Adds src to dst, both finalized. False (dst untouched) if it does not fit.
+bool lumen_set_merge(lumen_set_t *dst, const lumen_set_t *src);
 bool lumen_set_contains(const lumen_set_t *s, uint64_t h);
 
 // True if `name` or any parent suffix of it is in the set

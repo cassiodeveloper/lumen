@@ -114,6 +114,23 @@ static void test_set(void)
     CHECK(!lumen_set_push(&tiny, 2));
 }
 
+static void test_set_merge(void)
+{
+    uint64_t a[6] = {2, 4, 6}, b[] = {1, 4, 5, 9};
+    lumen_set_t d = {a, 3, 5}, s = {b, 4, 4};
+    CHECK(!lumen_set_merge(&d, &s) && d.count == 3 && a[0] == 2 && a[2] == 6);   // no room: untouched
+    d.capacity = 6;
+    CHECK(lumen_set_merge(&d, &s) && d.count == 6);
+    uint64_t want[] = {1, 2, 4, 5, 6, 9};
+    CHECK(memcmp(a, want, sizeof want) == 0);
+    CHECK(lumen_set_merge(&d, &s) && d.count == 6 && memcmp(a, want, sizeof want) == 0);   // nothing new
+    lumen_set_t none = {b, 0, 0};
+    CHECK(lumen_set_merge(&d, &none) && d.count == 6);
+    uint64_t e[4];
+    lumen_set_t empty = {e, 0, 4};
+    CHECK(lumen_set_merge(&empty, &s) && empty.count == 4 && memcmp(e, b, sizeof b) == 0);
+}
+
 static void test_set_large(void)
 {
     const size_t N = 500000;
@@ -448,6 +465,7 @@ int main(void)
     test_parse_lines();
     test_linebuf();
     test_set();
+    test_set_merge();
     test_set_large();
     test_dns();
     test_safesearch_rewrite();

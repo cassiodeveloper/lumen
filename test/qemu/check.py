@@ -227,7 +227,7 @@ check('packet from before the update: answered, version and name stay', P.send(o
 n = blk(); r = P.ask('nsfw12.v1.test', ctr=time.time_ns()); check('new packet: seen and counted', A(r) == ['0.0.0.0'] and blk() == n + 1 and pr()['seen'] < 3, (n, blk(), pr()))
 r = P.send(P.sent); check('the same one again: blocked, not counted', A(r) == ['0.0.0.0'] and blk() == n + 1, (n, blk()))
 json.dump({'key': (P.id + P.c + P.s).hex(), 'old': first.hex()}, open(ST + 'pair.json', 'w'))
-# --- lists: all or nothing
+# --- lists: a failed one never opens anything
 def update(*flags):
     for f in flags: st(f)
     http_('POST', '/api/update', {}, cookie=ck); time.sleep(.3); bad = n = 0
@@ -240,9 +240,10 @@ def update(*flags):
     return s, n, bad
 for f, i in (('fail_nsfw', 2), ('cut_oisd', 3), ('empty_bypass', 0)):
     s, n, bad = update('v2', f)
-    check('%s: old list kept' % f, s['kept'] and not s['lists'][i]['ok'] and s['lists'][i - 1]['ok'] and s['hashes'] == 240000 and s['error'], s)
+    check('%s: old list kept, the others added' % f, s['kept'] and not s['lists'][i]['ok'] and s['lists'][i - 1]['ok'] and s['lists'][i]['count'] == 60000 and s['hashes'] > 240000 and s['error'] == '1 lista(s) falharam', s)
     check('%s: protected all along (%d lookups)' % (f, n), bad == 0, bad)
-    check('%s: still blocking v1, v2 not in' % f, A(q('porn5.v1.test')) == ['0.0.0.0'] and A(q('porn5.v2.test')) != ['0.0.0.0'])
+    check('%s: still blocking v1, v2 already in' % f, A(q('porn5.v1.test')) == ['0.0.0.0'] and A(q('%s5.v1.test' % f.split('_')[1])) == ['0.0.0.0'] and A(q('porn5.v2.test')) == ['0.0.0.0'])
+s, n, bad = update('v2', 'gitlab_down'); seen = open(ST + 'log').read(); check('the reserve was asked', 'hagezi-mirror.dnsbunker.org /wildcard/nsfw-onlydomains.txt' in seen); check('GitLab gone: the reserve answers', not s['kept'] and s['hashes'] == 240000 and A(q('nsfw5.v2.test')) == ['0.0.0.0'], s)
 s, n, bad = update('v2', 'small_porn')
 check('small list accepted, new version in', not s['kept'] and s['hashes'] == 180050 and s['lists'][1]['prev'] == 60000 and A(q('porn5.v2.test')) == ['0.0.0.0'] and A(q('nsfw5.v1.test')) != ['0.0.0.0'], s)
 check('PIN change', http_('POST', '/api/pin', {'current': PIN, 'pin': PIN}, cookie=ck)[0] == 200)

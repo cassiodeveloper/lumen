@@ -298,8 +298,9 @@ static void finish(const char *error)
     xSemaphoreGive(s_mutex);
 }
 
-// Rebuilds the list from the internet. All or nothing: if any source fails, the
-// saved list stays in charge. Returns true when nothing is left to retry.
+// Rebuilds the list from the internet. A source that fails never opens anything:
+// the others are refreshed and every old entry stays until all of them answer.
+// Returns true when nothing is left to retry.
 static bool run_update(void)
 {
     int64_t t0 = esp_timer_get_time();
@@ -333,17 +334,22 @@ static bool run_update(void)
     for (int i = 0; i < LUMEN_MAX_LISTS; i++) {
         if (!g_cfg.list_on[i] || !g_cfg.list_url[i][0]) { oks[i] = true; continue; }
         enabled++;
-        for (int attempt = 0; attempt < 2 && !oks[i]; attempt++) {
+        const char *from[] = {g_cfg.list_url[i], g_cfg.list_url[i], config_list_reserve(i)};
+        for (int attempt = 0; attempt < 3 && from[attempt] && !oks[i]; attempt++) {
             if (attempt) vTaskDelay(pdMS_TO_TICKS(3000));
             // what a failed attempt left behind belongs to the same list: harmless
-            oks[i] = download(g_cfg.list_url[i], &fresh, &counts[i], &dropped);
+            oks[i] = download(from[attempt], &fresh, &counts[i], &dropped);
         }
         ok_lists += oks[i];
     }
     bool all = ok_lists == enabled;
 
-    // 3. something failed: back to the list we had
-    if (!all && (had || !ok_lists)) {
+    lumen_set_finalize(&fresh);
+
+    // 3. something failed: what we had stays, plus whatever arrived. If nothing
+    // did, or both do not fit together, back to the list we had
+    bool merged = !all && had && ok_lists && !dropped && lumen_set_merge(&fresh, &s_public);
+    if (!all && !merged && (had || !ok_lists)) {
         ESP_LOGE(TAG, "%d list(s) failed, keeping the previous version", enabled - ok_lists);
         bool back = !had || store_load();
         xSemaphoreTake(s_mutex, portMAX_DELAY);
@@ -356,10 +362,13 @@ static bool run_update(void)
         return false;
     }
 
-    lumen_set_finalize(&fresh);
     fresh.capacity = fresh.count;
     time_t now = time(NULL);
     int64_t built = now > 1700000000 ? (int64_t)now : 0;
+    if (merged) {   // the date of the last complete update: a restart tries again soon
+        built = s_info.last_update;
+        for (int i = 0; i < LUMEN_MAX_LISTS; i++) if (!oks[i]) counts[i] = s_info.list_count[i];
+    }
 
     xSemaphoreTake(s_mutex, portMAX_DELAY);
     s_public = fresh;
@@ -368,7 +377,7 @@ static bool run_update(void)
     memcpy(s_info.list_prev, s_info.list_count, sizeof(counts));
     memcpy(s_info.list_count, counts, sizeof(counts));
     memcpy(s_info.list_ok, oks, sizeof(oks));
-    s_info.kept = false;
+    s_info.kept = merged;
     xSemaphoreGive(s_mutex);
     leave_flash();
 

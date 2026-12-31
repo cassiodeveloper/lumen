@@ -7,7 +7,7 @@ build)
   if [ ! -f certs/ca.pem ]; then
     openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -days 3650 -subj "/CN=LUMEN test CA" -keyout certs/ca.key -out certs/ca.pem 2>/dev/null
     openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj "/CN=t" -keyout certs/srv.key -out certs/srv.csr 2>/dev/null
-    printf 'subjectAltName=DNS:family.cloudflare-dns.com,DNS:cloudflare-dns.com,DNS:doh.cleanbrowsing.org,DNS:raw.githubusercontent.com,DNS:nsfw.oisd.nl,DNS:api.github.com,DNS:github.com,DNS:release-assets.githubusercontent.com' > certs/ext
+    printf 'subjectAltName=DNS:family.cloudflare-dns.com,DNS:cloudflare-dns.com,DNS:doh.cleanbrowsing.org,DNS:raw.githubusercontent.com,DNS:gitlab.com,DNS:hagezi-mirror.dnsbunker.org,DNS:nsfw.oisd.nl,DNS:api.github.com,DNS:github.com,DNS:release-assets.githubusercontent.com' > certs/ext
     openssl x509 -req -in certs/srv.csr -CA certs/ca.pem -CAkey certs/ca.key -CAcreateserial -days 3650 -extfile certs/ext -out certs/srv.pem 2>/dev/null
     printf 'subjectAltName=DNS:evil.example' > certs/ext2
     openssl x509 -req -in certs/srv.csr -CA certs/ca.pem -CAkey certs/ca.key -CAcreateserial -days 3650 -extfile certs/ext2 -out certs/bad.pem 2>/dev/null
