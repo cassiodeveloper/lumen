@@ -77,6 +77,28 @@ void lumen_set_finalize(lumen_set_t *s)
     s->count = w;
 }
 
+bool lumen_set_merge(lumen_set_t *dst, const lumen_set_t *src)
+{
+    size_t missing = 0;
+    for (size_t i = 0, j = 0; j < src->count; j++) {
+        while (i < dst->count && dst->items[i] < src->items[j]) i++;
+        if (i == dst->count || dst->items[i] != src->items[j]) missing++;
+    }
+    if (missing > dst->capacity - dst->count) return false;
+    // from the end, so nothing is overwritten before it is read
+    size_t i = dst->count, j = src->count, w = i + missing;
+    dst->count = w;
+    while (j) {
+        if (i && dst->items[i - 1] >= src->items[j - 1]) {
+            if (dst->items[i - 1] == src->items[j - 1]) j--;
+            dst->items[--w] = dst->items[--i];
+        } else {
+            dst->items[--w] = src->items[--j];
+        }
+    }
+    return true;
+}
+
 bool lumen_set_contains(const lumen_set_t *s, uint64_t h)
 {
     if (!s || s->count == 0) return false;

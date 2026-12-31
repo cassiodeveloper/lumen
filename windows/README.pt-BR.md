@@ -1,4 +1,4 @@
-# LUMEN para Windows 0.1.9
+# LUMEN para Windows 0.1.10
 
 *[Read this in English](README.md)*
 
@@ -46,7 +46,7 @@ Se o serviço para, a internet do PC para junto. É de propósito: na dúvida, b
     go test -race ./...
     LUMEN_LIVE=1 go test -run Live -v ./core
     LUMEN_IP=192.168.1.50 LUMEN_CODE=<código do painel> go test -run Board -v ./core   # contra uma placa
-    cd cmd/lumen && go run github.com/tc-hib/go-winres@v0.3.3 simply --manifest cli --admin --arch amd64 --product-name LUMEN --file-description "LUMEN para Windows" --product-version 0.1.9 --file-version 0.1.9
+    cd cmd/lumen && go run github.com/tc-hib/go-winres@v0.3.3 simply --manifest cli --admin --arch amd64 --product-name LUMEN --file-description "LUMEN para Windows" --product-version 0.1.10 --file-version 0.1.10
     GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o LUMEN-Windows.exe .
 
 ## Créditos

@@ -59,6 +59,19 @@ void config_enforce(lumen_config_t *c)
     if (!ok) memcpy(c->upstream, def.upstream, sizeof(def.upstream));
 }
 
+// HaGeZi's lists: his GitHub account has been suspended more than once (all of it
+// answers 404), so they come from his GitLab. The reserve is his other official
+// mirror, which asks for at most one request an hour.
+#define HAGEZI_MAIN    "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/"
+#define HAGEZI_RESERVE "https://hagezi-mirror.dnsbunker.org/wildcard/"
+#define HAGEZI_BYPASS  "doh-vpn-proxy-bypass-onlydomains.txt"
+#define HAGEZI_NSFW    "nsfw-onlydomains.txt"
+
+const char *config_list_reserve(int i)
+{
+    return i == 0 ? HAGEZI_RESERVE HAGEZI_BYPASS : i == 2 ? HAGEZI_RESERVE HAGEZI_NSFW : NULL;
+}
+
 void config_defaults(lumen_config_t *c)
 {
     memset(c, 0, sizeof(*c));
@@ -71,13 +84,10 @@ void config_defaults(lumen_config_t *c)
     c->update_hours = 24;
     // Order matters: if the hash table fills up, the lists at the end lose
     // entries first. Small, critical lists go first, the biggest one last.
-    strcpy(c->list_url[0],
-           "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/"
-           "doh-vpn-proxy-bypass-onlydomains.txt");
+    strcpy(c->list_url[0], HAGEZI_MAIN HAGEZI_BYPASS);
     strcpy(c->list_url[1],
            "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts");
-    strcpy(c->list_url[2],
-           "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/nsfw-onlydomains.txt");
+    strcpy(c->list_url[2], HAGEZI_MAIN HAGEZI_NSFW);
     strcpy(c->list_url[3], "https://nsfw.oisd.nl/domainswild");
     for (int i = 0; i < LUMEN_MAX_LISTS; i++) c->list_on[i] = true;
 }

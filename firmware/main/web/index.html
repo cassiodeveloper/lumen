@@ -519,7 +519,7 @@ function paintLists(){
  $('lists').innerHTML=C.lists.map((l,i)=>{if(!l.url)return '';const li=(S.lists||[])[i]||{};
   const tag=!l.on?'<span class="tag n">'+T('Desligada')+'</span>':li.ok?'<span class="tag">'+fmt(li.count)+'</span>':S.hashes&&!S.updating?'<span class="tag n" style="color:var(--bad)">'+T('Falhou')+'</span>':'<span class="tag n">'+T('Aguardando')+'</span>';
   let name=l.url;try{const u=new URL(l.url);name=u.pathname.split('/').filter(Boolean).slice(-1)[0]||u.hostname}catch(e){}
-  const pj=/hagezi/i.test(l.url)?['HaGeZi','https://github.com/hagezi/dns-blocklists']:/StevenBlack/i.test(l.url)?['StevenBlack','https://github.com/StevenBlack/hosts']:/oisd/i.test(l.url)?['OISD','https://oisd.nl']:null;
+  const pj=/hagezi/i.test(l.url)?['HaGeZi','https://gitlab.com/hagezi/mirror']:/StevenBlack/i.test(l.url)?['StevenBlack','https://github.com/StevenBlack/hosts']:/oisd/i.test(l.url)?['OISD','https://oisd.nl']:null;
   return '<div class="row" style="margin-bottom:6px"><div class="t" style="min-width:0"><b style="font-size:13px">'+(pj?'<a class="lk" href="'+pj[1]+'" target="_blank" rel="noopener">'+pj[0]+' ↗</a> · ':'')+esc(name)+'</b><a class="mono lk" style="display:block" href="'+esc(l.url)+'" target="_blank" rel="noopener" title="'+esc(l.url)+'">'+esc(l.url)+'</a></div>'+tag+'</div>'}).join('');
 }
 async function refresh(){

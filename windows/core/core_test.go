@@ -199,6 +199,27 @@ func TestUpdateKeepsOldOnFailure(t *testing.T) {
 	}
 }
 
+func TestListReserve(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/main/") {
+			w.WriteHeader(404)
+			return
+		}
+		_, _ = w.Write([]byte("fresh.example\n"))
+	}))
+	defer srv.Close()
+	defer func(a, b []string, m map[string]string) { AdultLists, BypassLists, reserves = a, b, m }(AdultLists, BypassLists, reserves)
+	reserves = map[string]string{srv.URL + "/main/": srv.URL + "/reserve/"}
+	AdultLists, BypassLists = []string{srv.URL + "/main/a"}, []string{srv.URL + "/other"}
+	e, _ := testEngine(t)
+	if err := e.Update(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if r := query(e, "fresh.example", dns.TypeA); !r.Answer[0].(*dns.A).A.IsUnspecified() {
+		t.Fatal("the reserve was not used")
+	}
+}
+
 func TestListenRealSockets(t *testing.T) {
 	e, _ := testEngine(t)
 	addrs := []string{"127.0.0.1:15353"}

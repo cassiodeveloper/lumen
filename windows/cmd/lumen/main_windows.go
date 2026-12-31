@@ -28,7 +28,7 @@ import (
 )
 
 const (
-	version = "0.1.9"
+	version = "0.1.10"
 	svcName = "LUMEN"
 )
 
@@ -626,6 +626,9 @@ func upgrade(s *mgr.Service) error {
 		err = writeHelp(st.Catholic)
 	}
 	if err == nil {
+		// Lists that look old are downloaded in a minute: a new version may bring new addresses.
+		old := time.Now().Add(-48 * time.Hour)
+		_ = os.Chtimes(filepath.Join(home(), "listas", "adulto.bin"), old, old)
 		if err = s.Start(); err == nil {
 			err = waitProtected()
 		}
