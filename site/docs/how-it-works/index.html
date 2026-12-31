@@ -78,7 +78,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hagezi/dns-blocklists">HaGeZi DoH/VPN/Proxy Bypass</a></td>
+<td><a href="https://gitlab.com/hagezi/mirror">HaGeZi DoH/VPN/Proxy Bypass</a></td>
 <td>Bypasses</td>
 </tr>
 <tr>
@@ -86,7 +86,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td>Adult content</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hagezi/dns-blocklists">HaGeZi NSFW</a></td>
+<td><a href="https://gitlab.com/hagezi/mirror">HaGeZi NSFW</a></td>
 <td>Adult content</td>
 </tr>
 <tr>
@@ -96,13 +96,15 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </tbody>
 </table></div>
 <p>Each domain becomes a 64-bit number (FNV-1a with a splitmix finalizer). The numbers sit sorted in PSRAM, and the lookup is a binary search. For <code>cdn.video.example.com</code>, LUMEN looks for the full name, then <code>video.example.com</code>, <code>example.com</code> and <code>com</code>. So one line covers every subdomain.</p>
-<h3 id="atomic">The swap is all or nothing</h3>
+<h3 id="atomic">Updating never opens a gap</h3>
 <ol>
 <li>The current list is secured in flash, with a checksum.</li>
 <li>Questions are now answered from that copy.</li>
 <li>The four new lists are downloaded into PSRAM.</li>
-<li>Did everything work? The new one takes over and is saved. Did any fail? The previous one comes back.</li>
+<li>Did everything work? The new one takes over and is saved.</li>
+<li>Did any list fail? What arrived is added to the previous one, and every domain that was already blocked stays, until all the lists answer again. If nothing arrived, or it doesn't fit, the previous one stays as it was.</li>
 </ol>
+<p>HaGeZi's lists come from the GitLab mirror. If it fails twice in a row, LUMEN tries the other official mirror, at <code>hagezi-mirror.dnsbunker.org</code>.</p>
 <p>So the filter is never empty in the middle of an update. At startup, it already filters from the flash copy, even before it has a network.</p>
 <h2 id="upstream">The internet filter</h2>
 <p>What gets past the lists is asked over <strong>DNS over HTTPS</strong> (RFC 8484), with the certificate verified. Each of the 5 workers keeps a connection open. LUMEN tries the services in the panel's order and, if they all fail, the factory ones. A service that fails rests for 30 seconds before it's called again.</p>
@@ -141,6 +143,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td><code>safe.duckduckgo.com</code></td>
 </tr>
 </tbody>
-</table></div><p class="meta">Updated December 30, 2026. Firmware 0.1.17, Windows app 0.1.9.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/specs/"><small>Previous</small>Specifications</a><a class="next" href="../../docs/http-api/"><small>Next</small>HTTP API</a></nav></main>
+</table></div><p class="meta">Updated December 31, 2026. Firmware 0.1.18, Windows app 0.1.10.</p><nav class="pn" aria-label="Previous / Next"><a class="prev" href="../../docs/specs/"><small>Previous</small>Specifications</a><a class="next" href="../../docs/http-api/"><small>Next</small>HTTP API</a></nav></main>
 <aside id="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#idea">The idea</a></li><li><a href="#order">The order of decision</a></li><li><a href="#answers">What each block answers</a></li><li><a href="#lists">The lists</a></li><li><a href="#upstream">The internet filter</a></li><li><a href="#safesearch">SafeSearch</a></li></ul></aside></div>
 <script src="../../docs/assets/site.js"></script></body></html>

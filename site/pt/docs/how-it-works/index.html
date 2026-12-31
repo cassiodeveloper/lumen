@@ -78,7 +78,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hagezi/dns-blocklists">HaGeZi DoH/VPN/Proxy Bypass</a></td>
+<td><a href="https://gitlab.com/hagezi/mirror">HaGeZi DoH/VPN/Proxy Bypass</a></td>
 <td>Contornos</td>
 </tr>
 <tr>
@@ -86,7 +86,7 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td>Conteúdo adulto</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hagezi/dns-blocklists">HaGeZi NSFW</a></td>
+<td><a href="https://gitlab.com/hagezi/mirror">HaGeZi NSFW</a></td>
 <td>Conteúdo adulto</td>
 </tr>
 <tr>
@@ -96,13 +96,15 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 </tbody>
 </table></div>
 <p>Cada domínio vira um número de 64 bits (FNV-1a com um finalizador splitmix). Os números ficam ordenados na PSRAM, e a busca é binária. Para <code>cdn.video.exemplo.com</code>, o LUMEN procura o nome inteiro, depois <code>video.exemplo.com</code>, <code>exemplo.com</code> e <code>com</code>. Assim, uma linha pega todos os subdomínios.</p>
-<h3 id="atomic">A troca é tudo ou nada</h3>
+<h3 id="atomic">A atualização nunca abre brecha</h3>
 <ol>
 <li>A lista atual é garantida na flash, com soma de verificação.</li>
 <li>As perguntas passam a ser respondidas por essa cópia.</li>
 <li>As quatro listas novas são baixadas para a PSRAM.</li>
-<li>Deu tudo certo? A nova assume e é gravada. Alguma falhou? A anterior volta.</li>
+<li>Deu tudo certo? A nova assume e é gravada.</li>
+<li>Alguma lista falhou? O que chegou se junta à anterior, e todo domínio que já estava bloqueado continua, até todas as listas responderem de novo. Se nada chegou, ou se não couber, a anterior fica como estava.</li>
 </ol>
+<p>As listas da HaGeZi vêm do espelho no GitLab. Se ele falhar duas vezes seguidas, o LUMEN tenta o outro espelho oficial, em <code>hagezi-mirror.dnsbunker.org</code>.</p>
 <p>Por isso o filtro nunca fica vazio no meio de uma atualização. Ao ligar, ele já filtra com a cópia da flash, antes mesmo de ter rede.</p>
 <h2 id="upstream">O filtro da internet</h2>
 <p>O que passa pelas listas é perguntado por <strong>DNS sobre HTTPS</strong> (RFC 8484), com o certificado conferido. Cada um dos 5 trabalhadores mantém uma conexão aberta. O LUMEN tenta os serviços na ordem do painel e, se todos falharem, os de fábrica. Quem falha descansa 30 segundos antes de ser chamado de novo.</p>
@@ -141,6 +143,6 @@ var w=s||(c==='en'&&/^pt\b/i.test(navigator.language||'')?'pt':c);if(w!==c&&(w==
 <td><code>safe.duckduckgo.com</code></td>
 </tr>
 </tbody>
-</table></div><p class="meta">Atualizado em 30 de dezembro de 2026. Firmware 0.1.17, app Windows 0.1.9.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/specs/"><small>Anterior</small>Especificações</a><a class="next" href="../../../pt/docs/http-api/"><small>Próxima</small>API HTTP</a></nav></main>
+</table></div><p class="meta">Atualizado em 31 de dezembro de 2026. Firmware 0.1.18, app Windows 0.1.10.</p><nav class="pn" aria-label="Anterior / Próxima"><a class="prev" href="../../../pt/docs/specs/"><small>Anterior</small>Especificações</a><a class="next" href="../../../pt/docs/http-api/"><small>Próxima</small>API HTTP</a></nav></main>
 <aside id="toc" aria-label="Nesta página"><h2>Nesta página</h2><ul><li><a href="#idea">A ideia</a></li><li><a href="#order">A ordem de decisão</a></li><li><a href="#answers">O que cada bloqueio responde</a></li><li><a href="#lists">As listas</a></li><li><a href="#upstream">O filtro da internet</a></li><li><a href="#safesearch">SafeSearch</a></li></ul></aside></div>
 <script src="../../../docs/assets/site.js"></script></body></html>
